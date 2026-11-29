@@ -4,6 +4,11 @@
   "direction": "bearish",
   "ts": 1795833377.6034863
  },
+ "BICO/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1795977684.6574337
+ },
  "CYBR": {
   "conviction": "low",
   "direction": "bullish",
@@ -23,6 +28,11 @@
   "conviction": "high",
   "direction": "bullish",
   "ts": 1795712302.700271
+ },
+ "SPCX/USDT": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1795977681.472828
  },
  "SSV/USDT": {
   "conviction": "low",
