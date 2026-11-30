@@ -9,10 +9,20 @@
   "direction": "bullish",
   "ts": 1795977684.6574337
  },
+ "CSMI": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796001334.9845555
+ },
  "CYBR": {
   "conviction": "low",
   "direction": "bullish",
   "ts": 1795743622.278618
+ },
+ "DSSA": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796001337.7744722
  },
  "GULA": {
   "conviction": "high",
@@ -38,6 +48,11 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1795712305.5325763
+ },
+ "TRIN": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796001340.500841
  },
  "UNITREE/USDT": {
   "conviction": "low",
