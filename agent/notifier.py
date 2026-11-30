@@ -69,17 +69,22 @@ def _creds():
     return token, chat
 
 
-def send_telegram(text: str, reply_to: int | None = None) -> bool:
+def send_telegram(text: str, reply_to: int | None = None) -> int | None:
+    """Kirim pesan. Mengembalikan message_id (atau None jika gagal)."""
     token, chat = _creds()
     if not token or not chat:
-        return False
+        return None
     payload = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
     if reply_to:
         payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
     r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
     if not r.ok:
         log.error("Telegram error %s: %s", r.status_code, r.text[:200])
-    return r.ok
+        return None
+    try:
+        return r.json().get("result", {}).get("message_id") or -1
+    except Exception:
+        return -1
 
 
 def send_telegram_photo(png: bytes, caption: str) -> int | None:

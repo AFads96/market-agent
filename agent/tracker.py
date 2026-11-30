@@ -1,0 +1,240 @@
+"""Pelacak sinyal: memantau setiap sinyal yang sudah dikirim sampai menyentuh TP3 atau SL.
+
+Setiap putaran bot:
+  1. Ambil candle 15 menit sejak pengecekan terakhir (crypto dari exchange, saham dari Yahoo Finance).
+  2. Telusuri candle satu per satu secara berurutan:
+       - SL dicek lebih dulu (konservatif): jika dalam satu candle SL dan TP sama-sama tersentuh,
+         dianggap SL yang kena duluan.
+       - TP1 -> TP2 -> TP3 berurutan.
+       - Setelah TP1, SL digeser ke entry (break-even). Setelah TP2, SL digeser ke TP1. (bisa diatur)
+  3. Kirim update ke Telegram sebagai BALASAN pesan sinyal aslinya.
+  4. Setelah TP3 / SL / kedaluwarsa / sinyal berbalik arah: sinyal ditutup, tidak ada update lanjutan.
+"""
+from __future__ import annotations
+
+import html
+import json
+import logging
+import time
+import uuid
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+log = logging.getLogger(__name__)
+WIB = timezone(timedelta(hours=7))
+TF_MS = 15 * 60 * 1000
+
+
+def _f(v: float) -> str:
+    if v is None:
+        return "-"
+    if v >= 1000:
+        return f"{v:,.0f}".replace(",", ".")
+    if v >= 1:
+        return f"{v:,.2f}" if v < 100 else f"{v:,.1f}"
+    return f"{v:.4g}"
+
+
+def _when(ms: int) -> str:
+    return datetime.fromtimestamp(ms / 1000, WIB).strftime("%d %b %H:%M WIB")
+
+
+def _age(ms_from: int, ms_to: int) -> str:
+    mins = max(0, (ms_to - ms_from) // 60000)
+    d, h, m = mins // 1440, (mins % 1440) // 60, mins % 60
+    return (f"{d} hari " if d else "") + (f"{h} jam" if h or d else f"{m} menit")
+
+
+class TradeBook:
+    def __init__(self, path: str = "state/trades.json"):
+        self.path = Path(path)
+        self.data: dict = json.loads(self.path.read_text()) if self.path.exists() else {"open": [], "closed": []}
+
+    # ---------- daftar ----------
+    def open_for(self, symbol: str) -> list[dict]:
+        return [t for t in self.data["open"] if t["symbol"] == symbol]
+
+    def add(self, sig: dict, cand: dict, msg_id: int | None, exchange: str | None):
+        p = sig["plan"]
+        a = cand["asset"]
+        now = int(time.time() * 1000)
+        self.data["open"].append({
+            "id": uuid.uuid4().hex[:8], "symbol": a.symbol, "market": a.market, "data_symbol": a.yf_symbol,
+            "exchange": exchange if a.is_crypto else None,
+            "direction": sig["direction"], "conviction": sig["conviction"],
+            "entry": p["entry"], "sl_initial": p["sl"], "sl": p["sl"], "sl_kind": "awal",
+            "tps": [tp["price"] for tp in p["tps"]], "tp_rr": [tp["rr"] for tp in p["tps"]],
+            "hit": [False, False, False], "sent_ms": now, "checked_ms": now, "msg_id": msg_id,
+        })
+
+    def close(self, t: dict, reason: str, price: float | None, when_ms: int):
+        t.update({"closed_reason": reason, "closed_price": price, "closed_ms": when_ms})
+        self.data["open"] = [x for x in self.data["open"] if x["id"] != t["id"]]
+        self.data["closed"] = (self.data["closed"] + [t])[-200:]   # simpan 200 riwayat terakhir
+
+    def save(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.data, indent=1))
+
+
+# ---------- logika TP / SL ----------
+def walk(t: dict, bars: list[list], cfg: dict) -> list[dict]:
+    """bars = [[ts_ms, open, high, low, close, ...], ...] berurutan. Mengubah t, mengembalikan daftar kejadian."""
+    bull = t["direction"] == "bullish"
+    events = []
+    first_full = -(-int(t["sent_ms"]) // TF_MS) * TF_MS   # candle pertama yang dimulai SETELAH sinyal dikirim
+    for b in bars:
+        ts, hi, lo = int(b[0]), float(b[2]), float(b[3])
+        if ts < first_full:   # candle ini memuat harga sebelum sinyal ada: lewati
+            continue
+        nxt = next((i for i, h in enumerate(t["hit"]) if not h), None)
+        sl_hit = lo <= t["sl"] if bull else hi >= t["sl"]
+        tp_touch = nxt is not None and (hi >= t["tps"][nxt] if bull else lo <= t["tps"][nxt])
+        if sl_hit:
+            events.append({"type": "sl", "price": t["sl"], "kind": t["sl_kind"], "ts": ts,
+                           "same_bar_tp": tp_touch, "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+            return events
+        while nxt is not None and (hi >= t["tps"][nxt] if bull else lo <= t["tps"][nxt]):
+            t["hit"][nxt] = True
+            ev = {"type": "tp", "n": nxt + 1, "price": t["tps"][nxt], "ts": ts}
+            if nxt == 0 and cfg.get("move_sl_to_entry_after_tp1", True):
+                t["sl"], t["sl_kind"] = t["entry"], "break-even"
+                ev["new_sl"] = (t["sl"], "entry (break-even)")
+            elif nxt == 1 and cfg.get("move_sl_to_tp1_after_tp2", True):
+                t["sl"], t["sl_kind"] = t["tps"][0], "trailing TP1"
+                ev["new_sl"] = (t["sl"], "TP1")
+            ev["snap"] = {"hit": list(t["hit"]), "sl": t["sl"]}   # status PADA SAAT kejadian ini
+            events.append(ev)
+            if nxt == 2:
+                return events
+            nxt = next((i for i, h in enumerate(t["hit"]) if not h), None)
+    return events
+
+
+# ---------- data harga ----------
+def fetch_bars(t: dict, cx=None) -> list[list]:
+    since = int(t["checked_ms"]) - TF_MS   # candle terakhir diproses ulang (bisa belum selesai saat itu)
+    if t["market"] == "crypto":
+        ex = None
+        if cx is not None and cx.name == t.get("exchange"):
+            ex = cx.ex
+        if ex is None:
+            import ccxt
+            ex = getattr(ccxt, t["exchange"])({"enableRateLimit": True, "timeout": 20000})
+            ex.load_markets()
+        return ex.fetch_ohlcv(t["data_symbol"], "15m", since=since, limit=1000) or []
+    import yfinance as yf
+    days = max(2, min(59, int((time.time() * 1000 - since) / 86400000) + 2))
+    df = yf.download(t["data_symbol"], period=f"{days}d", interval="15m", progress=False, auto_adjust=False)
+    if df is None or df.empty:
+        return []
+    if hasattr(df.columns, "levels"):
+        df.columns = df.columns.get_level_values(0)
+    idx = df.index.tz_convert("UTC") if df.index.tz is not None else df.index.tz_localize("UTC")
+    rows = []
+    for ts, (_, r) in zip(idx, df.iterrows()):
+        ms = int(ts.timestamp() * 1000)
+        if ms >= since:
+            rows.append([ms, float(r["Open"]), float(r["High"]), float(r["Low"]), float(r["Close"])])
+    return rows
+
+
+# ---------- pesan ----------
+def _pct(t: dict, price: float) -> float:
+    return ((price / t["entry"] - 1) if t["direction"] == "bullish" else (1 - price / t["entry"])) * 100
+
+
+def _status(t: dict, snap: dict | None = None) -> str:
+    hit, sl = (snap["hit"], snap["sl"]) if snap else (t["hit"], t["sl"])
+    parts = [("✅" if h else "⏳") + f" TP{i + 1} {_f(p)}" for i, (h, p) in enumerate(zip(hit, t["tps"]))]
+    return " · ".join(parts) + f" · 🛑 SL {_f(sl)}"
+
+
+def format_event(t: dict, ev: dict, now_ms: int) -> str:
+    label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
+    sym = html.escape(t["symbol"])
+    age = _age(t["sent_ms"], ev.get("ts", now_ms))
+    if ev["type"] == "tp":
+        n = ev["n"]
+        lines = [f"🎯 <b>TP{n} TERCAPAI</b> · <b>{sym}</b> · {label}",
+                 f"Target {_f(ev['price'])} tersentuh {_when(ev['ts'])}",
+                 f"📈 <b>{_pct(t, ev['price']):+.1f}%</b> dari entry {_f(t['entry'])} (R:R 1:{t['tp_rr'][n - 1]:.1f})"]
+        if n == 3:
+            lines += ["", "🏁 <b>Semua target tercapai. Sinyal selesai.</b>", "Tidak ada update lanjutan untuk sinyal ini."]
+        else:
+            if ev.get("new_sl"):
+                lines.append(f"🔒 SL digeser ke {ev['new_sl'][1]}: <b>{_f(ev['new_sl'][0])}</b>")
+            lines.append("💡 " + ("Ambil sebagian profit." if n == 1 else "Ambil profit sebagian lagi, sisakan posisi untuk TP3."))
+            lines.append(f"📋 {_status(t, ev.get('snap'))}")
+    elif ev["type"] == "sl":
+        pct = _pct(t, ev["price"])
+        if ev["kind"] == "awal":
+            head = "🛑 <b>STOP LOSS TERSENTUH</b>"
+            res = f"📉 <b>{pct:+.1f}%</b> dari entry {_f(t['entry'])}"
+        elif ev["kind"] == "break-even":
+            head = "🔒 <b>KELUAR DI BREAK-EVEN</b> (SL di entry tersentuh)"
+            res = f"Sisa posisi keluar di entry {_f(t['entry'])}, setelah TP1 ✅ tercapai"
+        else:
+            head = "🔒 <b>KELUAR DI TRAILING STOP</b> (SL di TP1 tersentuh)"
+            res = f"📈 Sisa posisi keluar di <b>{pct:+.1f}%</b>, setelah TP1 ✅ dan TP2 ✅ tercapai"
+        lines = [f"{head} · <b>{sym}</b> · {label}", f"SL {_f(ev['price'])} tersentuh {_when(ev['ts'])}", res]
+        if ev.get("same_bar_tp"):
+            lines.append("<i>Catatan: TP dan SL tersentuh dalam candle 15 menit yang sama; dianggap SL lebih dulu.</i>")
+        lines += ["", "⛔ <b>Sinyal ditutup.</b> Tidak ada update lanjutan untuk sinyal ini."]
+    elif ev["type"] == "expired":
+        lines = [f"⌛ <b>SINYAL KEDALUWARSA</b> · <b>{sym}</b> · {label}",
+                 f"Sudah {ev['days']} hari tanpa menyentuh TP3 atau SL.",
+                 f"Harga terakhir {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry)",
+                 f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
+    else:   # reversed
+        lines = [f"🔄 <b>SINYAL BERBALIK ARAH</b> · <b>{sym}</b> · {label}",
+                 f"Muncul sinyal baru ke arah sebaliknya. Harga sekarang {_f(ev['price'])} "
+                 f"({_pct(t, ev['price']):+.1f}% dari entry).",
+                 f"📋 {_status(t)}", "", "⛔ <b>Sinyal lama ditutup.</b> Lihat sinyal baru."]
+    lines.append(f"<i>⏱️ {age} sejak sinyal dikirim</i>")
+    return "\n".join(lines)
+
+
+# ---------- putaran pelacakan ----------
+def run(book: TradeBook, cfg: dict, send, cx=None) -> dict:
+    """send(text, reply_to) -> message_id|None. Mengembalikan ringkasan untuk log."""
+    stats = {"dicek": 0, "update": 0, "ditutup": 0, "gagal": 0}
+    now = int(time.time() * 1000)
+    for t in list(book.data["open"]):
+        stats["dicek"] += 1
+        try:
+            bars = fetch_bars(t, cx)
+        except Exception as e:
+            stats["gagal"] += 1
+            log.warning("Pelacak %s: data harga gagal (%s)", t["symbol"], str(e)[:120])
+            continue
+        events = walk(t, bars, cfg)
+        if bars:
+            t["checked_ms"] = int(bars[-1][0])
+        last_price = float(bars[-1][4]) if bars else None
+        if not events and last_price is not None and now - t["sent_ms"] > cfg.get("max_days", 30) * 86400000:
+            events = [{"type": "expired", "price": last_price, "days": cfg.get("max_days", 30), "ts": now}]
+        for ev in events:
+            text = format_event(t, ev, now)
+            send(text, t.get("msg_id"))
+            stats["update"] += 1
+            log.info("PELACAK %s: %s%s", t["symbol"], ev["type"].upper(), f" {ev['n']}" if ev.get("n") else
+                     f" ({ev.get('kind', '')})")
+        final = next((e for e in events if e["type"] in ("sl", "expired") or (e["type"] == "tp" and e["n"] == 3)), None)
+        if final:
+            reason = "TP3" if final["type"] == "tp" else ("SL " + final["kind"] if final["type"] == "sl" else "kedaluwarsa")
+            book.close(t, reason, final["price"], final.get("ts", now))
+            stats["ditutup"] += 1
+    return stats
+
+
+def close_reversed(book: TradeBook, symbol: str, new_direction: str, price: float, send) -> bool:
+    """Sinyal baru berlawanan arah: tutup sinyal lama dengan pemberitahuan."""
+    closed = False
+    for t in book.open_for(symbol):
+        if t["direction"] != new_direction:
+            now = int(time.time() * 1000)
+            send(format_event(t, {"type": "reversed", "price": price, "ts": now}, now), t.get("msg_id"))
+            book.close(t, "berbalik arah", price, now)
+            closed = True
+    return closed

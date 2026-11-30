@@ -58,6 +58,26 @@ Setiap sinyal disertai rencana trading yang dihitung otomatis (juga digambar di 
 Target yang tidak realistis (> 5R, turun > 60%, atau naik > 200%) dibuang otomatis.
 Saran manajemen: ambil sebagian profit di TP1, lalu geser SL ke harga entry (break-even).
 
+### Pelacak sinyal: update TP1 / TP2 / TP3 / SL
+Setiap sinyal yang terkirim dilacak otomatis di setiap putaran bot, memakai candle 15 menit sejak sinyal dikirim.
+Update dikirim sebagai **balasan langsung ke pesan sinyal aslinya** di Telegram.
+
+| Kejadian | Pesan | Lanjut dilacak? |
+|---|---|---|
+| TP1 tersentuh | 🎯 TP1 TERCAPAI + profit %, SL digeser ke **entry (break-even)** | Ya |
+| TP2 tersentuh | 🎯 TP2 TERCAPAI, SL digeser ke **TP1** (mengunci profit) | Ya |
+| TP3 tersentuh | 🏁 Semua target tercapai | **Tidak, sinyal selesai** |
+| SL awal tersentuh | 🛑 STOP LOSS + rugi % | **Tidak, sinyal ditutup** |
+| SL di entry / TP1 tersentuh | 🔒 Keluar di break-even / trailing stop | **Tidak, sinyal ditutup** |
+| Muncul sinyal arah sebaliknya | 🔄 Sinyal berbalik arah | **Tidak, diganti sinyal baru** |
+| 30 hari tanpa TP3/SL | ⌛ Kedaluwarsa | **Tidak** |
+
+Aturan penting:
+- Jika TP dan SL tersentuh dalam **candle 15 menit yang sama**, dianggap **SL lebih dulu** (konservatif).
+- Selama sinyal masih dilacak, sinyal baru untuk aset dan arah yang sama **tidak dikirim ulang**.
+- Pergeseran SL otomatis bisa dimatikan di `config.yaml` → `tracking`.
+- Data pelacakan disimpan di `state/trades.json` (jangan ditimpa saat mengunggah versi baru).
+
 ### Label sinyal & aturan konfluensi
 Setiap sinyal diperiksa terhadap beberapa **sumber independen**. Tiap sumber diberi ✅ (mendukung),
 ❌ (berlawanan), atau ➖ (netral / tidak ada data).
@@ -238,6 +258,7 @@ Saham dengan rata-rata transaksi di bawah Rp 5 miliar per hari otomatis diabaika
 | Setting | Fungsi |
 |---|---|
 | `provider` | `claude` (pakai Claude, cadangan aturan) atau `rules` (selalu tanpa AI) |
+| `tracking.*` | pelacak TP/SL: geser SL otomatis, batas hari pelacakan |
 | `charts.enabled` / `charts.bars` | kirim gambar chart & jumlah candle yang ditampilkan |
 | `model` | `claude-haiku-5-5` (murah) atau `claude-sonnet-5-5` (lebih tajam) |
 | `send_low_conviction` | `false` = hanya kirim HIGH BUY / HIGH SELL |
@@ -253,6 +274,7 @@ Saham dengan rata-rata transaksi di bawah Rp 5 miliar per hari otomatis diabaika
 | `volume_spike_ratio`, `big_move_pct_*` | sensitivitas screener |
 | `general_feeds` | tambahkan RSS berita favorit Anda |
 | `universe.us.enabled` | nyalakan untuk saham AS |
+| `tracking.*` | pelacak TP/SL: geser SL otomatis, batas hari pelacakan |
 | `charts.enabled` / `charts.bars` | kirim gambar chart & jumlah candle yang ditampilkan |
 | `model` | model Claude yang dipakai |
 

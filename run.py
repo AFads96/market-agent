@@ -12,7 +12,7 @@ import sys
 
 import yaml
 
-from agent import analyst, confluence, news, notifier, smart_money, technicals, trade_plan, universe, x_sentiment
+from agent import analyst, confluence, news, notifier, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
 from agent.state import AlertState
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -31,6 +31,9 @@ def liquid_enough(a: universe.Asset, tech: dict, cfg: dict) -> bool:
     return True  # crypto sudah disaring berdasarkan volume 24 jam
 
 
+LAST_EXCHANGE = None   # exchange crypto yang dipakai putaran ini (dipakai ulang oleh pelacak sinyal)
+
+
 def load_crypto(cfg: dict):
     """Kembalikan (assets, prices, exchange|None, funding)."""
     ccfg = cfg["universe"]["crypto"]
@@ -41,6 +44,8 @@ def load_crypto(cfg: dict):
             from agent.crypto_market import CryptoExchange, coin_names
 
             ex = CryptoExchange(ccfg)
+            global LAST_EXCHANGE
+            LAST_EXCHANGE = ex
             assets = ex.assets(coin_names())
             prices = ex.ohlcv(assets)
             funding = ex.funding_rates() if cfg["derivatives"]["enabled"] else {}
@@ -194,6 +199,22 @@ def main():
     cfg = yaml.safe_load(open(args.config))
 
     cands, context = find_candidates(cfg)
+
+    # Pelacak: cek sinyal yang sudah dikirim (TP1/TP2/TP3/SL) sebelum mencari sinyal baru
+    tcfg = cfg.get("tracking", {})
+    book = tracker.TradeBook()
+    if tcfg.get("enabled", True) and not args.no_llm:
+        def send_update(text, reply_to):
+            if args.dry_run:
+                print("[UPDATE]", text, "\n" + "-" * 40)
+                return -1
+            return notifier.send_telegram(text, reply_to=reply_to)
+        st = tracker.run(book, tcfg, send_update, LAST_EXCHANGE)
+        log.info("Pelacak sinyal: %d dicek, %d update terkirim, %d ditutup, %d gagal ambil data",
+                 st["dicek"], st["update"], st["ditutup"], st["gagal"])
+        if not args.dry_run:
+            book.save()
+
     if args.no_llm:
         print("Konteks:", context)
         for c in cands:
@@ -227,6 +248,13 @@ def main():
         if sent >= alcfg["max_alerts_per_run"]:
             break
         label = f"{s['conviction'].upper()} {'BUY' if s['direction'] == 'bullish' else 'SELL'}"
+        if tcfg.get("enabled", True):
+            same = [t for t in book.open_for(s["symbol"]) if t["direction"] == s["direction"]]
+            if same:
+                hits = " ".join(f"TP{i + 1}✅" for i, h in enumerate(same[0]["hit"]) if h) or "belum ada TP"
+                log.info("TERTAHAN posisi berjalan: %s %s (sinyal sebelumnya masih dilacak, %s)",
+                         s["symbol"], label, hits)
+                continue
         if not state.should_send(s["symbol"], s["direction"], s["conviction"], alcfg["cooldown_hours"]):
             log.info("TERTAHAN cooldown: %s %s (%s)", s["symbol"], label, state.why_blocked(s["symbol"]))
             continue
@@ -248,8 +276,15 @@ def main():
                 log.info("Chart disimpan: %s", path)
             ok = True
         else:
+            if tcfg.get("enabled", True):   # sinyal lama berlawanan arah ditutup dengan pemberitahuan
+                tracker.close_reversed(book, s["symbol"], s["direction"], cand["tech"]["price"],
+                                       lambda text, rid: notifier.send_telegram(text, reply_to=rid))
             photo_id = notifier.send_telegram_photo(png, notifier.photo_caption(s, cand)) if png else None
-            ok = notifier.send_telegram(msg, reply_to=photo_id)   # tanpa chart pun analisis tetap terkirim
+            text_id = notifier.send_telegram(msg, reply_to=photo_id)   # tanpa chart pun analisis tetap terkirim
+            ok = bool(text_id)
+            if ok and tcfg.get("enabled", True) and s.get("plan"):
+                book.add(s, cand, photo_id or (text_id if text_id and text_id > 0 else None),
+                         LAST_EXCHANGE.name if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
         log.info("%s: %s %s", "DIKIRIM" if ok else "GAGAL KIRIM", s["symbol"], label)
         if ok:
             sent += 1
@@ -257,6 +292,7 @@ def main():
                 state.record(s["symbol"], s["direction"], s["conviction"])
     if not args.dry_run:
         state.save()
+        book.save()
     log.info("Alert terkirim: %d dari %d sinyal", sent, len(picks))
 
 

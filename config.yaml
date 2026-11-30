@@ -104,6 +104,12 @@ charts:
   enabled: true                 # kirim gambar chart (candlestick, MA, RSI, volume, MACD) bersama sinyal
   bars: 120                     # jumlah candle harian yang ditampilkan
 
+tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 atau SL
+  enabled: true
+  move_sl_to_entry_after_tp1: true   # setelah TP1, SL digeser ke entry (break-even)
+  move_sl_to_tp1_after_tp2: true     # setelah TP2, SL digeser ke TP1 (mengunci profit)
+  max_days: 30                       # berhenti melacak jika 30 hari belum menyentuh TP3/SL
+
 alerts:
   cooldown_hours: 12                    # jangan kirim alert yang sama untuk aset yang sama dalam X jam
   max_alerts_per_run: 10
