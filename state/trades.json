@@ -1,0 +1,98 @@
+{
+ "open": [
+  {
+   "id": "4916d429",
+   "symbol": "VANA/USDT",
+   "market": "crypto",
+   "data_symbol": "VANA/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.7785,
+   "sl_initial": 0.618616,
+   "sl": 0.618616,
+   "sl_kind": "awal",
+   "tps": [
+    1.01485,
+    1.1878,
+    1.3727328
+   ],
+   "tp_rr": [
+    1.478259237947513,
+    2.5599809862150074,
+    3.7166495709389333
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796045999925,
+   "checked_ms": 1796045999925,
+   "msg_id": 59
+  },
+  {
+   "id": "00f1152a",
+   "symbol": "ROBO/USDT",
+   "market": "crypto",
+   "data_symbol": "ROBO/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 0.003157,
+   "sl_initial": 0.00400039,
+   "sl": 0.00400039,
+   "sl_kind": "awal",
+   "tps": [
+    0.00231361,
+    0.0014702199999999995,
+    0.0012628000000000001
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    2.2459360438231415
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796046005285,
+   "checked_ms": 1796046005285,
+   "msg_id": 61
+  },
+  {
+   "id": "a9196770",
+   "symbol": "LIGHT/USDT",
+   "market": "crypto",
+   "data_symbol": "LIGHT/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.2308,
+   "sl_initial": 0.176612,
+   "sl": 0.176612,
+   "sl_kind": "awal",
+   "tps": [
+    0.2861692,
+    0.3299,
+    0.3803016
+   ],
+   "tp_rr": [
+    1.0217981840998005,
+    1.8288181885288255,
+    2.7589429393961757
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796046010343,
+   "checked_ms": 1796046010343,
+   "msg_id": 63
+  }
+ ],
+ "closed": []
+}

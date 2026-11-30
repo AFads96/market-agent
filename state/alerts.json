@@ -1,1 +1,17 @@
-{}
+{
+ "LIGHT/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796046010.3437104
+ },
+ "ROBO/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796046005.2855115
+ },
+ "VANA/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796045999.9255047
+ }
+}
