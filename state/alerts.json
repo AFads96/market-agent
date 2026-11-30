@@ -9,6 +9,11 @@
   "direction": "bullish",
   "ts": 1795977684.6574337
  },
+ "CASHCAT/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796037862.429431
+ },
  "CSMI": {
   "conviction": "low",
   "direction": "bearish",
@@ -29,6 +34,11 @@
   "direction": "bullish",
   "ts": 1795743618.9783921
  },
+ "KORU/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796037865.2076292
+ },
  "LAB/USDT": {
   "conviction": "low",
   "direction": "bullish",
@@ -38,6 +48,16 @@
   "conviction": "high",
   "direction": "bullish",
   "ts": 1795712302.700271
+ },
+ "SKDD/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796037870.4363682
+ },
+ "SKUU/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796037867.8225396
  },
  "SPCX/USDT": {
   "conviction": "high",
