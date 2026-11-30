@@ -15,9 +15,8 @@ def _fmt_price(p, market: str) -> str:
         return "-"
     if market == "idx":
         return f"Rp{p:,.0f}".replace(",", ".")
-    if p >= 1:
-        return f"${p:,.2f}"
-    return f"${p:.4g}" if p >= 0.01 else f"${p:.3e}".replace("e-0", "e-")
+    from .fmt import price
+    return "$" + price(p, thousands=",")
 
 
 def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
@@ -117,6 +116,8 @@ def photo_caption(sig: dict, cand: dict) -> str:
 def _plan_line(plan: dict | None) -> str:
     if not plan:
         return ""
-    from .trade_plan import _f
+    from .fmt import price
+    _f = lambda v: price(v, "." if plan.get("market") == "idx" else ",")
     tps = " · ".join(f"TP{i} {_f(tp['price'])}" for i, tp in enumerate(plan["tps"], 1))
-    return f"\n🛑 SL {_f(plan['sl'])} · {tps}"
+    head = f"\n⏳ Entry limit {_f(plan['entry'])} · " if plan.get("entry_mode") == "limit" else "\n"
+    return f"{head}🛑 SL {_f(plan['sl'])} · {tps}"

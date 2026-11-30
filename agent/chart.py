@@ -65,7 +65,10 @@ def render(df: pd.DataFrame, title: str, subtitle: str, levels: dict | None = No
             lines.append(("SL", plan["sl"], "#ff5252", "-", 1.3))
             for i, tp in enumerate(plan["tps"], 1):
                 lines.append((f"TP{i}", tp["price"], "#00e676", "-", 1.1))
-            lines.append(("Entry ideal", plan["entry_zone"][0], "#90caf9", ":", 1.0))
+            if plan.get("entry_mode") == "limit":
+                lines.append(("Entry limit", plan["entry"], "#90caf9", "--", 1.2))
+            else:
+                lines.append(("Entry ideal", plan["entry_zone"][0], "#90caf9", ":", 1.0))
         else:
             lines += [("Resisten", levels.get("resistance"), "#ef9a9a", "--", 0.9),
                       ("Support", levels.get("support"), "#80cbc4", "--", 0.9)]

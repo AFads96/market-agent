@@ -106,16 +106,14 @@ def x_sentiment(x: dict | None) -> tuple[str, int] | None:
     return f"{label} ({pos} kata bullish vs {neg} bearish di {len(x['posts'])} postingan)", bal
 
 
-def _fmt(v):
-    if v is None:
-        return "-"
-    if v >= 100:
-        return f"{v:,.0f}".replace(",", ".")
-    return f"{v:.4g}" if v >= 0.01 else f"{v:.3e}".replace("e-0", "e-")
+def _fmt(v, market: str = "crypto"):
+    from .fmt import price
+    return price(v, "." if market == "idx" else ",")
 
 
 def analyze_one(c: dict, dcfg: dict) -> dict | None:
     a, t = c["asset"], c["tech"]
+    fmt = lambda v: _fmt(v, a.market)
     ns = news_sentiment(c["news"])
     xs = x_sentiment(c.get("x"))
 
@@ -160,15 +158,15 @@ def analyze_one(c: dict, dcfg: dict) -> dict | None:
     technical = f"Tren {t.get('trend')}, RSI {t.get('rsi14')}, {macd}" + (
         f", volume {t['volume_ratio']}x rata-rata" if t.get("volume_ratio") else "")
     kl = technicals.key_levels(t, direction)
-    lv = lambda pairs, none="-": ", lalu ".join(f"{_fmt(v)} ({n})" for v, n in pairs) or none
+    lv = lambda pairs, none="-": ", lalu ".join(f"{fmt(v)} ({n})" for v, n in pairs) or none
     if direction == "bullish":
         levels = (f"Resisten terdekat {lv(kl.get('above', []), 'tidak ada (breakout ke area harga baru)')} · "
                   f"Support {lv(kl.get('below', []))} · "
-                  f"Invalid jika tutup < {_fmt(kl.get('invalid'))}")
+                  f"Invalid jika tutup < {fmt(kl.get('invalid'))}")
     else:
         levels = (f"Support terdekat {lv(kl.get('below', []), 'tidak ada (breakdown ke area harga baru)')} · "
                   f"Resisten {lv(kl.get('above', []))} · "
-                  f"Invalid jika tutup > {_fmt(kl.get('invalid'))}")
+                  f"Invalid jika tutup > {fmt(kl.get('invalid'))}")
 
     risks = []
     if direction == "bullish" and (t.get("rsi14") or 0) >= 72:
@@ -187,12 +185,12 @@ def analyze_one(c: dict, dcfg: dict) -> dict | None:
     if direction == "bearish" and chg <= -big:
         risks.append(f"sudah turun {chg:+.1f}% hari ini, rawan pantulan; hindari mengejar")
     if direction == "bullish" and t.get("sma50") and p < t["sma50"]:
-        risks.append(f"masih downtrend (harga di bawah MA50 {_fmt(t['sma50'])}); sinyal melawan tren besar")
+        risks.append(f"masih downtrend (harga di bawah MA50 {fmt(t['sma50'])}); sinyal melawan tren besar")
     if direction == "bearish" and t.get("sma50") and p > t["sma50"]:
-        risks.append(f"masih uptrend (harga di atas MA50 {_fmt(t['sma50'])}); sinyal melawan tren besar")
+        risks.append(f"masih uptrend (harga di atas MA50 {fmt(t['sma50'])}); sinyal melawan tren besar")
     near = technicals.key_levels(t, direction).get("above" if direction == "bullish" else "below", [])
     if near and p and abs(near[0][0] / p - 1) <= 0.03:
-        risks.append(f"{'resisten' if direction == 'bullish' else 'support'} {near[0][1]} {_fmt(near[0][0])} "
+        risks.append(f"{'resisten' if direction == 'bullish' else 'support'} {near[0][1]} {fmt(near[0][0])} "
                      f"sangat dekat ({(near[0][0] / p - 1) * 100:+.1f}%)")
     if not risks:
         risks.append("Sinyal berbasis aturan; konfirmasi manual berita dan grafik sebelum bertindak")

@@ -56,6 +56,16 @@ Setiap sinyal disertai rencana trading yang dihitung otomatis (juga digambar di 
 | **Ukuran posisi** | Saran ukuran posisi jika risiko maksimal 1% modal per trade |
 
 Target yang tidak realistis (> 5R, turun > 60%, atau naik > 200%) dibuang otomatis.
+
+**Entry limit (volatilitas tinggi).** Jika SL dari harga sekarang lebih dari **15%** (misalnya koin yang baru
+naik/turun 20% dalam sehari), rencana otomatis memakai **entry limit** di area entry ideal (pullback untuk BUY,
+pantulan untuk SELL), dengan SL, TP1–TP3, dan R:R dihitung ulang dari harga limit itu. Syaratnya, SL dari
+entry limit harus ≤ 15% dan cukup jauh di balik level entry. Pelacak lalu menunggu harga menyentuh entry
+(✅ ENTRY LIMIT TERISI), dan membatalkan sinyal (❎) jika harga sudah mencapai TP1 tanpa menyentuh entry,
+atau entry tidak tercapai dalam 3 hari.
+
+**Sinyal dilewati** jika SL rencana terbaik masih lebih dari **25%**: volatilitas terlalu tinggi untuk dikelola.
+Di log tercatat `DILEWATI SL terlalu lebar`. Semua ambang ini diatur di `config.yaml` → `tracking`.
 Saran manajemen: ambil sebagian profit di TP1, lalu geser SL ke harga entry (break-even).
 
 ### Pelacak sinyal: update TP1 / TP2 / TP3 / SL
@@ -69,6 +79,8 @@ Update dikirim sebagai **balasan langsung ke pesan sinyal aslinya** di Telegram.
 | TP3 tersentuh | 🏁 Semua target tercapai | **Tidak, sinyal selesai** |
 | SL awal tersentuh | 🛑 STOP LOSS + rugi % | **Tidak, sinyal ditutup** |
 | SL di entry / TP1 tersentuh | 🔒 Keluar di break-even / trailing stop | **Tidak, sinyal ditutup** |
+| Entry limit tersentuh | ✅ ENTRY LIMIT TERISI, sinyal aktif | Ya |
+| Entry limit tidak tercapai (TP1 duluan / 3 hari) | ❎ Sinyal dibatalkan | **Tidak** |
 | Muncul sinyal arah sebaliknya | 🔄 Sinyal berbalik arah | **Tidak, diganti sinyal baru** |
 | 30 hari tanpa TP3/SL | ⌛ Kedaluwarsa | **Tidak** |
 

@@ -109,6 +109,9 @@ tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 a
   move_sl_to_entry_after_tp1: true   # setelah TP1, SL digeser ke entry (break-even)
   move_sl_to_tp1_after_tp2: true     # setelah TP2, SL digeser ke TP1 (mengunci profit)
   max_days: 30                       # berhenti melacak jika 30 hari belum menyentuh TP3/SL
+  max_sl_pct: 15                     # SL dari harga sekarang > 15% -> rencana pakai ENTRY LIMIT di area ideal
+  limit_fill_days: 3                 # entry limit tidak tersentuh dalam 3 hari -> sinyal dibatalkan
+  skip_sl_over_pct: 25               # SL rencana terbaik masih > 25% -> sinyal TIDAK dikirim (terlalu berisiko)
 
 alerts:
   cooldown_hours: 12                    # jangan kirim alert yang sama untuk aset yang sama dalam X jam

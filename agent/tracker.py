@@ -25,14 +25,8 @@ WIB = timezone(timedelta(hours=7))
 TF_MS = 15 * 60 * 1000
 
 
-def _f(v: float) -> str:
-    if v is None:
-        return "-"
-    if v >= 1000:
-        return f"{v:,.0f}".replace(",", ".")
-    if v >= 1:
-        return f"{v:,.2f}" if v < 100 else f"{v:,.1f}"
-    return f"{v:.4g}"
+from .fmt import price as _fp  # noqa: E402
+_f = _fp
 
 
 def _when(ms: int) -> str:
@@ -65,6 +59,7 @@ class TradeBook:
             "entry": p["entry"], "sl_initial": p["sl"], "sl": p["sl"], "sl_kind": "awal",
             "tps": [tp["price"] for tp in p["tps"]], "tp_rr": [tp["rr"] for tp in p["tps"]],
             "hit": [False, False, False], "sent_ms": now, "checked_ms": now, "msg_id": msg_id,
+            "entry_mode": p.get("entry_mode", "market"), "filled": p.get("entry_mode", "market") != "limit",
         })
 
     def close(self, t: dict, reason: str, price: float | None, when_ms: int):
@@ -86,6 +81,21 @@ def walk(t: dict, bars: list[list], cfg: dict) -> list[dict]:
     for b in bars:
         ts, hi, lo = int(b[0]), float(b[2]), float(b[3])
         if ts < first_full:   # candle ini memuat harga sebelum sinyal ada: lewati
+            continue
+        if not t.get("filled", True):   # ENTRY LIMIT: tunggu harga menyentuh entry
+            tp1 = t["tps"][0]
+            if (hi >= t["entry"]) if not bull else (lo <= t["entry"]):
+                t["filled"], t["filled_ms"] = True, ts
+                events.append({"type": "filled", "price": t["entry"], "ts": ts,
+                               "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+                if (hi >= t["sl"]) if not bull else (lo <= t["sl"]):   # SL kena di candle yang sama
+                    events.append({"type": "sl", "price": t["sl"], "kind": "awal", "ts": ts, "same_bar_tp": False,
+                                   "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+                    return events
+                continue   # TP mulai dicek dari candle berikutnya
+            if (hi >= tp1) if bull else (lo <= tp1):
+                events.append({"type": "cancelled", "why": "tp1_before_fill", "price": tp1, "ts": ts})
+                return events
             continue
         nxt = next((i for i, h in enumerate(t["hit"]) if not h), None)
         sl_hit = lo <= t["sl"] if bull else hi >= t["sl"]
@@ -145,12 +155,15 @@ def _pct(t: dict, price: float) -> float:
 
 
 def _status(t: dict, snap: dict | None = None) -> str:
+    _f = lambda v: _fp(v, "." if t.get("market") == "idx" else ",")
     hit, sl = (snap["hit"], snap["sl"]) if snap else (t["hit"], t["sl"])
     parts = [("✅" if h else "⏳") + f" TP{i + 1} {_f(p)}" for i, (h, p) in enumerate(zip(hit, t["tps"]))]
-    return " · ".join(parts) + f" · 🛑 SL {_f(sl)}"
+    head = "" if t.get("filled", True) else f"⏳ Entry {_f(t['entry'])} · "
+    return head + " · ".join(parts) + f" · 🛑 SL {_f(sl)}"
 
 
 def format_event(t: dict, ev: dict, now_ms: int) -> str:
+    _f = lambda v: _fp(v, "." if t.get("market") == "idx" else ",")
     label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
     sym = html.escape(t["symbol"])
     age = _age(t["sent_ms"], ev.get("ts", now_ms))
@@ -181,6 +194,16 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
         if ev.get("same_bar_tp"):
             lines.append("<i>Catatan: TP dan SL tersentuh dalam candle 15 menit yang sama; dianggap SL lebih dulu.</i>")
         lines += ["", "⛔ <b>Sinyal ditutup.</b> Tidak ada update lanjutan untuk sinyal ini."]
+    elif ev["type"] == "filled":
+        lines = [f"✅ <b>ENTRY LIMIT TERISI</b> · <b>{sym}</b> · {label}",
+                 f"Harga menyentuh entry {_f(ev['price'])} pada {_when(ev['ts'])}. Sinyal sekarang AKTIF.",
+                 f"📋 {_status(t, ev.get('snap'))}"]
+    elif ev["type"] == "cancelled":
+        why = ("harga sudah mencapai TP1 tanpa menyentuh entry limit" if ev["why"] == "tp1_before_fill"
+               else f"entry limit {_f(t['entry'])} tidak tersentuh dalam {ev.get('days')} hari")
+        lines = [f"❎ <b>SINYAL DIBATALKAN</b> · <b>{sym}</b> · {label}",
+                 f"Alasan: {why}.", "Tidak ada posisi yang terbuka dari sinyal ini.",
+                 "", "⛔ <b>Pelacakan dihentikan.</b>"]
     elif ev["type"] == "expired":
         lines = [f"⌛ <b>SINYAL KEDALUWARSA</b> · <b>{sym}</b> · {label}",
                  f"Sudah {ev['days']} hari tanpa menyentuh TP3 atau SL.",
@@ -212,7 +235,11 @@ def run(book: TradeBook, cfg: dict, send, cx=None) -> dict:
         if bars:
             t["checked_ms"] = int(bars[-1][0])
         last_price = float(bars[-1][4]) if bars else None
-        if not events and last_price is not None and now - t["sent_ms"] > cfg.get("max_days", 30) * 86400000:
+        if not events and not t.get("filled", True) and \
+                now - t["sent_ms"] > cfg.get("limit_fill_days", 3) * 86400000:
+            events = [{"type": "cancelled", "why": "not_filled", "days": cfg.get("limit_fill_days", 3), "ts": now,
+                       "price": last_price}]
+        elif not events and last_price is not None and now - t["sent_ms"] > cfg.get("max_days", 30) * 86400000:
             events = [{"type": "expired", "price": last_price, "days": cfg.get("max_days", 30), "ts": now}]
         for ev in events:
             text = format_event(t, ev, now)
@@ -220,9 +247,11 @@ def run(book: TradeBook, cfg: dict, send, cx=None) -> dict:
             stats["update"] += 1
             log.info("PELACAK %s: %s%s", t["symbol"], ev["type"].upper(), f" {ev['n']}" if ev.get("n") else
                      f" ({ev.get('kind', '')})")
-        final = next((e for e in events if e["type"] in ("sl", "expired") or (e["type"] == "tp" and e["n"] == 3)), None)
+        final = next((e for e in events if e["type"] in ("sl", "expired", "cancelled")
+                      or (e["type"] == "tp" and e["n"] == 3)), None)
         if final:
-            reason = "TP3" if final["type"] == "tp" else ("SL " + final["kind"] if final["type"] == "sl" else "kedaluwarsa")
+            reason = {"tp": "TP3", "expired": "kedaluwarsa", "cancelled": "dibatalkan"}.get(final["type"]) \
+                or "SL " + final["kind"]
             book.close(t, reason, final["price"], final.get("ts", now))
             stats["ditutup"] += 1
     return stats

@@ -260,7 +260,15 @@ def main():
             continue
         cand = by_sym[s["symbol"]]
         try:
-            s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"])
+            s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
+                                         max_sl_pct=cfg.get("tracking", {}).get("max_sl_pct", 15))
+            if s["plan"]:
+                s["plan"]["market"] = cand["asset"].market
+                skip = cfg.get("tracking", {}).get("skip_sl_over_pct", 25)
+                if skip and abs(s["plan"]["sl_pct"]) > skip:
+                    log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > %s%%, volatilitas terlalu tinggi)",
+                             s["symbol"], label, s["plan"]["sl_pct"], skip)
+                    continue
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
             s["plan"] = None
