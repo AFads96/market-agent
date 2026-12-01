@@ -9,6 +9,11 @@
   "direction": "bearish",
   "ts": 1796089282.6095035
  },
+ "CBRS/USDT": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796136264.3753767
+ },
  "CTRA": {
   "conviction": "low",
   "direction": "bearish",
@@ -24,6 +29,11 @@
   "direction": "bullish",
   "ts": 1796046010.3437104
  },
+ "NKE/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796136267.1893122
+ },
  "PERAK (XAG)": {
   "conviction": "high",
   "direction": "bearish",
@@ -33,6 +43,11 @@
   "conviction": "low",
   "direction": "bearish",
   "ts": 1796046005.2855115
+ },
+ "SKY/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796136269.9588687
  },
  "SPCX": {
   "conviction": "low",
