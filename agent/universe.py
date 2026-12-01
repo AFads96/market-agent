@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -119,13 +120,18 @@ def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
         # Hanya bursa utama AS (NYSE, Nasdaq, NYSE American, Cboe). Saham OTC/pink sheet (mis. ASMLF,
         # salinan OTC dari ASML) dibuang: datanya kurang andal dan sering duplikat perusahaan yang sama.
         major = {"NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BTS", "NAS", "NYS"}
-        syms, skipped, dupes, seen = [], [], [], set()
+        syms, skipped, dupes, prefs, seen = [], [], [], [], set()
         for x in quotes:
             s = x.get("symbol")
             if not s or x.get("quoteType", "EQUITY") != "EQUITY":
                 continue
             if x.get("exchange") and x["exchange"] not in major:
                 skipped.append(s)
+                continue
+            # saham preferen (JPM-PC, BAC-PK, BML-PG ...) bukan saham biasa: market cap-nya ikut
+            # perusahaan induk sehingga bisa "menang" dari saham biasanya. Selalu dibuang.
+            if re.search(r"-P[A-Z]?$", s):
+                prefs.append(s)
                 continue
             # satu perusahaan cukup satu saham: GOOG/GOOGL, BRK-A/BRK-B -> ambil yang pertama (market cap terbesar)
             company = _company_key(x.get("longName") or x.get("shortName") or s)
@@ -136,6 +142,8 @@ def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
             syms.append(s)
         if skipped:
             log.info("Saham AS di luar bursa utama dilewati (OTC): %s", ", ".join(skipped[:10]))
+        if prefs:
+            log.info("Saham preferen dilewati: %s", ", ".join(prefs))
         if dupes:
             log.info("Kelas saham ganda dilewati (perusahaan sama): %s", ", ".join(dupes))
         if len(syms) >= 10:
