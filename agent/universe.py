@@ -96,6 +96,16 @@ def idx_assets(cfg: dict) -> list[Asset]:
     return [Asset(c, f"{c}.JK", "idx") for c in codes]
 
 
+def _company_key(name: str) -> str:
+    """Nama perusahaan yang dinormalisasi: 'Alphabet Inc. Class C' -> 'alphabet'."""
+    import re
+
+    n = re.sub(r"\b(class|cl)\s+[a-z]\b", " ", name.lower())
+    n = re.sub(r"\b(inc|corp|corporation|co|ltd|plc|company|holdings?|group|the|n\.?v|s\.?a|ag|se)\b\.?", " ", n)
+    n = re.sub(r"[^a-z0-9 ]", " ", n)
+    return " ".join(n.split()[:3])   # 3 kata: "bank of america" != "bank of new york"
+
+
 def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
     """Saham AS berkapitalisasi besar dari screener Yahoo Finance, urut market cap terbesar."""
     try:
@@ -109,7 +119,7 @@ def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
         # Hanya bursa utama AS (NYSE, Nasdaq, NYSE American, Cboe). Saham OTC/pink sheet (mis. ASMLF,
         # salinan OTC dari ASML) dibuang: datanya kurang andal dan sering duplikat perusahaan yang sama.
         major = {"NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BTS", "NAS", "NYS"}
-        syms, skipped = [], []
+        syms, skipped, dupes, seen = [], [], [], set()
         for x in quotes:
             s = x.get("symbol")
             if not s or x.get("quoteType", "EQUITY") != "EQUITY":
@@ -117,11 +127,20 @@ def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
             if x.get("exchange") and x["exchange"] not in major:
                 skipped.append(s)
                 continue
+            # satu perusahaan cukup satu saham: GOOG/GOOGL, BRK-A/BRK-B -> ambil yang pertama (market cap terbesar)
+            company = _company_key(x.get("longName") or x.get("shortName") or s)
+            if company in seen:
+                dupes.append(s)
+                continue
+            seen.add(company)
             syms.append(s)
         if skipped:
             log.info("Saham AS di luar bursa utama dilewati (OTC): %s", ", ".join(skipped[:10]))
+        if dupes:
+            log.info("Kelas saham ganda dilewati (perusahaan sama): %s", ", ".join(dupes))
         if len(syms) >= 10:
-            log.info("Saham AS big cap dari Yahoo screener: %d (market cap >= $%.0f miliar)", len(syms), min_cap / 1e9)
+            log.info("Saham AS big cap dari Yahoo screener: %d lolos, dipakai %d teratas (market cap >= $%.0f miliar)",
+                     len(syms), min(top_n, len(syms)), min_cap / 1e9)
             return syms[:top_n]
     except Exception as e:
         log.warning("Screener saham AS gagal (%s), memakai file lokal", str(e)[:100])
