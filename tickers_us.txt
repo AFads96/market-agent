@@ -1,8 +1,33 @@
-# Saham AS, satu ticker per baris (contoh). Lengkapi sesuai kebutuhan.
+# Cadangan jika screener Yahoo gagal: saham AS big cap (market cap besar). Satu ticker per baris.
 AAPL
 MSFT
 NVDA
-AMZN
 GOOGL
+AMZN
 META
+AVGO
 TSLA
+BRK-B
+JPM
+LLY
+V
+MA
+ORCL
+WMT
+XOM
+UNH
+COST
+NFLX
+HD
+PG
+JNJ
+ABBV
+BAC
+KO
+CRM
+AMD
+PLTR
+CVX
+MRK
+TSM
+ASML

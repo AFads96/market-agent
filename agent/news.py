@@ -57,9 +57,14 @@ def match_assets(items: list[dict], assets: list[Asset]) -> dict[str, list[dict]
     """Cocokkan judul berita umum ke aset (kode saham 4 huruf / nama crypto)."""
     by_code = {a.symbol: a for a in assets if a.market == "idx"}
     crypto = [a for a in assets if a.is_crypto]
+    commodities = [a for a in assets if a.market == "commodity"]
     hits: dict[str, list[dict]] = {}
     for it in items:
         text = f"{it['title']} {it['summary']}"
+        low_text = text.lower()
+        for a in commodities:   # emas / gold, perak / silver, minyak / crude oil
+            if any(re.search(rf"\b{re.escape(al.lower())}\b", low_text) for al in a.aliases[1:]):
+                hits.setdefault(a.yf_symbol, []).append(it)
         for code in set(re.findall(r"\b[A-Z]{4}\b", text)):
             if code in by_code:
                 hits.setdefault(by_code[code].yf_symbol, []).append(it)
@@ -80,6 +85,8 @@ def asset_news(a: Asset, max_items: int, max_age_hours: float) -> list[dict]:
         q, hl, gl, ceid = f"saham {a.symbol}", "id", "ID", "ID:id"
     elif a.is_crypto:
         q, hl, gl, ceid = f"{a.name or a.base or a.symbol} crypto", "en-US", "US", "US:en"
+    elif a.market == "commodity":
+        q, hl, gl, ceid = a.name, "en-US", "US", "US:en"     # mis. "gold price", "crude oil price"
     else:
         q, hl, gl, ceid = f"{a.symbol} stock", "en-US", "US", "US:en"
     url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}"

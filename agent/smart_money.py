@@ -187,6 +187,55 @@ def evaluate(sm: dict, direction: str) -> tuple[bool | None, str]:
             bear += 1
             parts.append(f"distribusi {dist} hari, OBV turun")
 
+    # ---- komoditas: CFTC Commitments of Traders, posisi Managed Money (hedge fund)
+    if sm.get("cot_mm_net") is not None:
+        oi = sm.get("cot_oi") or 1
+        w1, w4 = sm.get("cot_mm_net_chg_1w", 0), sm.get("cot_mm_net_chg_4w", 0)
+        if w1 > 0.005 * oi and w4 > 0:
+            bull += 2   # data resmi & langsung tentang posisi smart money: bobot 2
+        elif w1 < -0.005 * oi and w4 < 0:
+            bear += 2
+        elif w1 > 0:
+            bull += 1
+        elif w1 < 0:
+            bear += 1
+        side = "net long" if sm["cot_mm_net"] >= 0 else "net short"
+        parts.append(f"CFTC managed money {side} {abs(sm['cot_mm_net']) / 1e3:.1f}rb kontrak "
+                     f"({w1 / 1e3:+.1f}rb seminggu, {w4 / 1e3:+.1f}rb 4 minggu; laporan {sm.get('cot_date')})")
+    # ---- saham AS: insider, institusi 13F, short interest
+    if sm.get("insider_buy_count_90d"):
+        if sm.get("insider_buy_value_90d", 0) >= 100_000:
+            bull += 1
+        parts.append(f"insider membeli {sm['insider_buy_count_90d']}x senilai {_usd(sm.get('insider_buy_value_90d'))} "
+                     f"(90 hari, SEC Form 4)")
+    if sm.get("inst_change_pct") is not None:
+        ic = sm["inst_change_pct"]
+        if ic >= 1:
+            bull += 1
+        elif ic <= -1:
+            bear += 1
+        parts.append(f"institusi besar {ic:+.1f}% (13F" + (f" {sm['inst_report_date']}" if sm.get('inst_report_date') else "") + ")")
+    if sm.get("short_change_pct") is not None:
+        sc = sm["short_change_pct"]
+        if sc <= -10:
+            bull += 1
+        elif sc >= 10:
+            bear += 1
+        parts.append(f"short interest {sc:+.0f}%" + (f" ({sm['short_pct_float']}% float)" if sm.get("short_pct_float") else ""))
+    # ---- saham IDX: net beli/jual investor asing (BEI)
+    if sm.get("foreign_days"):
+        fn, fd, fb = sm["foreign_net_shares"], sm["foreign_days"], sm["foreign_buy_days"]
+        if fn > 0 and fb >= max(3, fd - 1):
+            bull += 2
+        elif fn < 0 and fb <= 1:
+            bear += 2
+        elif fn > 0:
+            bull += 1
+        elif fn < 0:
+            bear += 1
+        parts.append(f"asing net {'beli' if fn >= 0 else 'jual'} {abs(fn) / 1e6:.1f}jt lembar "
+                     f"({fb}/{fd} hari net beli, data BEI)")
+
     # Deteksi DINI: uang masuk/keluar sementara harga belum bergerak (divergensi volume vs harga).
     p10 = sm.get("price_chg_10d")
     if p10 is not None and abs(p10) <= 3:

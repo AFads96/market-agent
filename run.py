@@ -69,11 +69,10 @@ def stock_market_open(cfg: dict) -> bool:
 
 def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     scr, dcfg = cfg["screener"], cfg["derivatives"]
-    if stock_market_open(cfg):
-        stocks = universe.stock_universe(cfg)
-    else:
-        log.info("Di luar jam bursa saham (WIB); hanya memindai crypto")
-        stocks = []
+    idx_open = stock_market_open(cfg)
+    if not idx_open:
+        log.info("Di luar jam bursa IDX (WIB); saham IDX dilewati, saham AS & komoditas tetap dipindai")
+    stocks = universe.stock_universe(cfg, idx_open=idx_open)
     prices = universe.download_prices(stocks) if stocks else {}
     crypto, cprices, ex, funding = load_crypto(cfg)
     prices.update(cprices)
@@ -99,27 +98,29 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     mentioned = news.match_assets(general, [a for a in assets if a.yf_symbol in snaps])
     log.info("Berita umum: %d item, %d aset disebut", len(general), len(mentioned))
 
-    scr_crypto = {**scr, "funding_extreme": dcfg["funding_extreme"]}
-    pools = {"stock": [], "crypto": []}
+    scr_by = {"crypto": {**scr, "funding_extreme": dcfg["funding_extreme"]},
+              "commodity": {**scr, "big_move_pct_stock": scr.get("big_move_pct_commodity", 2.0)}}
+    pools = {"idx": [], "us": [], "commodity": [], "crypto": []}
     for a in assets:
         t = snaps.get(a.yf_symbol)
         if not t:
             continue
-        score, why = technicals.trigger_score(t, a.is_crypto, scr_crypto if a.is_crypto else scr)
+        score, why = technicals.trigger_score(t, a.is_crypto, scr_by.get(a.market, scr))
         hits = mentioned.get(a.yf_symbol, [])
         if hits:
             score += min(len(hits), 3) * 1.5
             why.append(f"disebut di {len(hits)} berita")
-        if score > 0:
-            pools["crypto" if a.is_crypto else "stock"].append(
-                {"asset": a, "tech": t, "score": score, "triggers": why, "news": hits})
+        # komoditas jumlahnya sedikit & penting: selalu dianalisis
+        if score > 0 or a.market == "commodity":
+            pools[a.market].append({"asset": a, "tech": t, "score": score, "triggers": why, "news": hits})
 
     cands = []
-    for kind, key in (("stock", "max_candidates_stock"), ("crypto", "max_candidates_crypto")):
-        pool = sorted(pools[kind], key=lambda c: c["score"], reverse=True)[: scr[key]]
-        cands += pool
-    log.info("Kandidat: %d saham, %d crypto", sum(not c["asset"].is_crypto for c in cands),
-             sum(c["asset"].is_crypto for c in cands))
+    limits = {"idx": scr["max_candidates_stock"], "us": scr.get("max_candidates_us", 15),
+              "commodity": 99, "crypto": scr["max_candidates_crypto"]}
+    for kind, pool in pools.items():
+        cands += sorted(pool, key=lambda c: c["score"], reverse=True)[: limits[kind]]
+    log.info("Kandidat: %d saham IDX, %d saham AS, %d komoditas, %d crypto",
+             *(sum(c["asset"].market == m for c in cands) for m in ("idx", "us", "commodity", "crypto")))
 
     # Open Interest untuk kandidat crypto perpetual
     if ex and dcfg["enabled"]:
@@ -135,15 +136,34 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
 
     # Smart money / whale: arus volume dari grafik (semua), plus whale trades & top trader (crypto)
     smcfg = cfg["smart_money"]
+    from agent import flows
+
+    foreign = {}
+    if smcfg.get("idx_foreign_flow", True) and any(c["asset"].market == "idx" for c in cands):
+        foreign = flows.idx_foreign({c["asset"].symbol for c in cands if c["asset"].market == "idx"})
     for c in cands:
         a = c["asset"]
         sm = smart_money.volume_flow(prices[a.yf_symbol]) if a.yf_symbol in prices else {}
-        if a.is_crypto and ex and smcfg["enabled"]:
-            sm.update(smart_money.exchange_flow(ex, a, smcfg))
+        if smcfg["enabled"]:
+            try:
+                if a.is_crypto and ex:
+                    sm.update(smart_money.exchange_flow(ex, a, smcfg))
+                elif a.market == "commodity" and a.base:
+                    sm.update(flows.cot(a.base))
+                elif a.market == "us":
+                    sm.update(flows.us(a.yf_symbol))
+                elif a.market == "idx" and a.symbol in foreign:
+                    sm.update(foreign[a.symbol])
+            except Exception as e:
+                log.warning("Data aliran dana %s gagal: %s", a.symbol, str(e)[:100])
         c["smart"] = sm
         c["df"] = prices.get(a.yf_symbol)
-    log.info("Data smart money: %d kandidat (whale trades: %d)", sum(bool(c["smart"]) for c in cands),
-             sum("whale_count" in c["smart"] for c in cands))
+    log.info("Data smart money: %d kandidat | whale crypto %d, CFTC COT %d, SEC/13F saham AS %d, asing BEI %d",
+             sum(bool(c["smart"]) for c in cands), sum("whale_count" in c["smart"] for c in cands),
+             sum("cot_mm_net" in c["smart"] for c in cands),
+             sum(any(k in c["smart"] for k in ("insider_buy_count_90d", "inst_change_pct", "short_change_pct"))
+                 for c in cands),
+             sum("foreign_days" in c["smart"] for c in cands))
 
     # Sentimen X untuk kandidat crypto
     x_sentiment.enrich([c for c in cands if c["asset"].is_crypto], cfg["x_sentiment"])
@@ -195,8 +215,14 @@ def main():
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--test-telegram", action="store_true",
+                    help="kirim contoh sinyal + simulasi update TP/SL ke Telegram, tanpa menyimpan apa pun")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
+    if args.test_telegram:
+        from agent import telegram_test
+        telegram_test.run(cfg, dry_run=args.dry_run)
+        return
 
     cands, context = find_candidates(cfg)
 
@@ -235,6 +261,18 @@ def main():
     signals = analyst.analyze(cands, acfg, cfg["derivatives"], context)
     by_sym = {c["asset"].symbol: c for c in cands}
     confluence.apply(signals, by_sym, cfg)
+    rules = cfg.get("signal_rules", {})
+    for s in signals:
+        c = by_sym.get(s.get("symbol"))
+        r = rules.get(c["asset"].market) if c else None
+        if r and s.get("conviction") in ("high", "low") and (
+                s.get("direction") not in r.get("directions", ["bullish", "bearish"])
+                or s.get("conviction") not in r.get("convictions", ["high", "low"])):
+            log.info("DIBUANG aturan pasar %s: %s %s %s (hanya %s %s)", c["asset"].market, s["symbol"],
+                     s["conviction"].upper(), "BUY" if s["direction"] == "bullish" else "SELL",
+                     "/".join(x.upper() for x in r.get("convictions", [])),
+                     "/".join("BUY" if d == "bullish" else "SELL" for d in r.get("directions", [])))
+            s["conviction"] = "skip"
 
     allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
     picks = [s for s in signals if s.get("conviction") in allowed and s.get("symbol") in by_sym

@@ -26,7 +26,7 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     bull = sig.get("direction") == "bullish"
     action = f"{'HIGH' if high else 'LOW'} {'BUY' if bull else 'SELL'}"
     icon = ("🟢🟢" if high else "🟢") if bull else ("🔴🔴" if high else "🔴")
-    mkt = {"idx": "Saham IDX", "us": "Saham AS", "crypto": "Crypto"}[a.market]
+    mkt = {"idx": "Saham IDX", "us": "Saham AS", "crypto": "Crypto", "commodity": "Komoditas"}[a.market]
     vr = f" | Vol {t['volume_ratio']}x" if t.get("volume_ratio") else ""
     cf = sig.get("confluence") or {}
     icon_of = {True: "✅", False: "❌", None: "➖"}

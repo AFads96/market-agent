@@ -29,6 +29,10 @@ Aturan:
   * Sentimen X: mention_ratio (>2 = ramai dibicarakan) dan contoh postingan. Waspadai shilling/pump
     terkoordinasi: sentimen sangat positif dari akun kecil tanpa berita nyata bukan alasan HIGH.
   * market_context.crypto_fear_greed: kondisi pasar crypto secara umum.
+- smart_money komoditas: cot_mm_net (posisi bersih hedge fund di laporan resmi CFTC) beserta perubahan
+  1 & 4 minggu. Saham AS: insider_buy_* (pembelian insider SEC Form 4), inst_change_pct (13F),
+  short_change_pct. Saham IDX: foreign_net_shares (net beli asing BEI) bila tersedia.
+- Saham IDX hanya boleh BUY (tidak ada short selling); jangan beri sinyal bearish untuk market "idx".
 - smart_money (saham & crypto): cmf (>0 = uang masuk), obv_trend, acc_days/dist_days (hari volume besar
   tutup dekat high/low); khusus crypto: whale_buy_usd vs whale_sell_usd (transaksi besar terbaru),
   top_trader_ls (+ perubahan 24 jam) dan taker_buy_share_24h. Whale yang berlawanan dengan arah sinyal

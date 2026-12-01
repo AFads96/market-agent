@@ -96,8 +96,38 @@ def idx_assets(cfg: dict) -> list[Asset]:
     return [Asset(c, f"{c}.JK", "idx") for c in codes]
 
 
+def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
+    """Saham AS berkapitalisasi besar dari screener Yahoo Finance, urut market cap terbesar."""
+    try:
+        import yfinance as yf
+        from yfinance import EquityQuery
+
+        q = EquityQuery("and", [EquityQuery("eq", ["region", "us"]),
+                                EquityQuery("gte", ["intradaymarketcap", min_cap])])
+        res = yf.screen(q, size=min(250, top_n), sortField="intradaymarketcap", sortAsc=False)
+        syms = [x["symbol"] for x in (res.get("quotes", []) if isinstance(res, dict) else [])
+                if x.get("symbol") and x.get("quoteType", "EQUITY") == "EQUITY"]
+        if len(syms) >= 10:
+            log.info("Saham AS big cap dari Yahoo screener: %d (market cap >= $%.0f miliar)", len(syms), min_cap / 1e9)
+            return syms[:top_n]
+    except Exception as e:
+        log.warning("Screener saham AS gagal (%s), memakai file lokal", str(e)[:100])
+    return []
+
+
 def us_assets(cfg: dict) -> list[Asset]:
-    return [Asset(c, c.replace(".", "-"), "us") for c in _read_list(cfg["tickers_file"])]
+    syms = _us_big_caps(cfg.get("min_market_cap_usd", 2e11), cfg.get("top_n", 50)) if cfg.get("use_screener", True) else []
+    syms = syms or _read_list(cfg["tickers_file"])
+    return [Asset(c, c.replace(".", "-"), "us") for c in syms]
+
+
+def commodity_assets(cfg: dict) -> list[Asset]:
+    out = []
+    for c in cfg.get("items", []):
+        a = Asset(c["symbol"], c["yahoo"], "commodity", c["name"], [c["name"]] + c.get("aliases", []))
+        a.base = c.get("cftc_code", "")    # kode kontrak CFTC untuk data COT
+        out.append(a)
+    return out
 
 
 def crypto_assets(cfg: dict) -> list[Asset]:
@@ -123,14 +153,19 @@ def crypto_assets(cfg: dict) -> list[Asset]:
     return out[: cfg["top_n"]]
 
 
-def stock_universe(cfg: dict) -> list[Asset]:
+def stock_universe(cfg: dict, idx_open: bool = True) -> list[Asset]:
+    """Saham IDX (hanya saat jam bursa), saham AS big cap, dan komoditas (selalu)."""
     u = cfg["universe"]
     assets: list[Asset] = []
-    if u["idx"]["enabled"]:
+    if u["idx"]["enabled"] and idx_open:
         assets += idx_assets(u["idx"])
     if u["us"]["enabled"]:
         assets += us_assets(u["us"])
-    log.info("Universe saham: %d", len(assets))
+    if u.get("commodity", {}).get("enabled"):
+        assets += commodity_assets(u["commodity"])
+    log.info("Universe non-crypto: %d (IDX %d, AS %d, komoditas %d)", len(assets),
+             sum(a.market == "idx" for a in assets), sum(a.market == "us" for a in assets),
+             sum(a.market == "commodity" for a in assets))
     return assets
 
 

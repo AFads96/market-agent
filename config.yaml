@@ -16,9 +16,18 @@ universe:
     try_yahoo_screener: true            # cadangan: daftar semua saham bursa Jakarta dari Yahoo Finance
     min_avg_value_idr: 5000000000      # likuiditas minimum: rata-rata nilai transaksi 20 hari (Rp 5 miliar)
   us:
-    enabled: false                      # nyalakan jika ingin saham AS juga
-    tickers_file: tickers_us.txt
+    enabled: true                       # saham AS big cap
+    use_screener: true                  # daftar dari Yahoo screener (market cap terbesar)
+    min_market_cap_usd: 200000000000    # >= $200 miliar
+    top_n: 50
+    tickers_file: tickers_us.txt        # cadangan jika screener gagal
     min_avg_value_usd: 20000000
+  commodity:
+    enabled: true
+    items:
+      - {symbol: "EMAS (XAU)", yahoo: "GC=F", name: "gold price", cftc_code: "088691", aliases: [gold, emas]}
+      - {symbol: "PERAK (XAG)", yahoo: "SI=F", name: "silver price", cftc_code: "084691", aliases: [silver, perak]}
+      - {symbol: "MINYAK (WTI)", yahoo: "CL=F", name: "crude oil price", cftc_code: "067651", aliases: [crude oil, minyak]}
   crypto:
     enabled: true
     # exchange  = SEMUA koin yang bisa ditradingkan di exchange (spot + perpetual), plus OI & funding.
@@ -50,11 +59,13 @@ screener:
   volume_spike_ratio: 2.5              # volume hari ini vs rata-rata 20 hari
   big_move_pct_stock: 4.0
   big_move_pct_crypto: 7.0
+  big_move_pct_commodity: 2.0
   breakout_lookback: 20
   rsi_oversold: 30
   rsi_overbought: 72
   max_candidates_stock: 20              # batas kandidat saham per putaran (mengontrol biaya API)
   max_candidates_crypto: 20             # batas kandidat crypto per putaran
+  max_candidates_us: 15                 # batas kandidat saham AS per putaran (komoditas selalu dianalisis)
 
 news:
   # Feed umum untuk menemukan aset yang sedang diberitakan.
@@ -97,12 +108,19 @@ confluence:
 
 smart_money:
   enabled: true
+  idx_foreign_flow: true         # coba ambil net beli/jual asing dari BEI (diblokir dari server luar negeri)
   whale_min_usd: 50000           # transaksi >= $50 ribu dihitung sebagai whale
   whale_vol_fraction: 0.0001     # atau >= 0,01% volume 24 jam koin itu (mana yang lebih besar)
 
 charts:
   enabled: true                 # kirim gambar chart (candlestick, MA, RSI, volume, MACD) bersama sinyal
   bars: 120                     # jumlah candle harian yang ditampilkan
+
+signal_rules:                    # sinyal apa yang boleh dikirim per pasar
+  idx: {directions: [bullish], convictions: [high]}   # saham IDX: hanya HIGH BUY (tidak ada short selling)
+  us: {directions: [bullish, bearish], convictions: [high, low]}
+  commodity: {directions: [bullish, bearish], convictions: [high, low]}
+  crypto: {directions: [bullish, bearish], convictions: [high, low]}
 
 tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 atau SL
   enabled: true

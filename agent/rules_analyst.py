@@ -25,6 +25,10 @@ POSITIVE = [
     (["listing", "listed on", "will list", "etf approved", "etf approval", "inflows", "adoption", "mainnet",
       "integration", "token burn", "buyback program", "protocol upgrade", "network upgrade", "mainnet upgrade",
       "hard fork", "staking launch"], 3, "crypto_catalyst"),
+    # komoditas & makro
+    (["rate cut", "cuts rates", "pemangkasan suku bunga", "safe haven", "central bank buying", "central banks buy",
+      "opec cut", "output cut", "production cut", "supply disruption", "inventory draw", "stockpiles fell",
+      "crude draw", "weaker dollar", "dollar weakens", "record high", "geopolitical tension"], 3, "macro_bull"),
     # umum
     (["naik", "menguat", "melonjak", "meroket", "rally", "surge", "soars", "jumps", "bullish", "all-time high",
       "rekor tertinggi", "breakout"], 1, "general"),
@@ -37,6 +41,9 @@ NEGATIVE = [
     (["hack", "hacked", "exploit", "rug pull", "token unlock", "unlock", "outflows", "depeg", "drained", "scam"], 3, "crypto_risk"),
     (["downgraded to sell", "rating downgrade", "target harga turun", "rekomendasi jual", "sell rating",
       "underperform", "price target cut", "menurunkan target harga", "downgrade"], 3, "downgrade"),
+    (["rate hike", "raises rates", "kenaikan suku bunga", "stronger dollar", "dollar strengthens", "opec raises",
+      "output increase", "production increase", "inventory build", "stockpiles rose", "crude build", "oversupply",
+      "demand concerns", "demand worries", "ceasefire"], 3, "macro_bear"),
     (["turun", "melemah", "anjlok", "ambles", "jatuh", "tumbang", "plunge", "drops", "slump", "bearish", "crash",
       "breakdown"], 1, "general"),
 ]
@@ -50,6 +57,8 @@ POTENTIAL = {
     ("bullish", "upgrade"): "Kenaikan rekomendasi analis sering diikuti aliran dana institusi.",
     ("bullish", "crypto_catalyst"): "Katalis on-chain/listing/ETF/upgrade jaringan bisa memicu lonjakan volume dan harga, namun sering diikuti aksi ambil untung setelah berita tersebar.",
     ("bullish", "general"): "Sentimen positif mendukung kelanjutan kenaikan selama volume tetap tinggi.",
+    ("bullish", "macro_bull"): "Faktor makro/pasokan (suku bunga, dolar, OPEC, stok) mendukung kenaikan; biasanya berdampak beberapa hari sampai minggu.",
+    ("bearish", "macro_bear"): "Faktor makro/pasokan (suku bunga, dolar, produksi, stok) menekan harga; tekanan bisa berlanjut sampai ada data baru.",
     ("bearish", "earnings"): "Kinerja melemah berisiko memicu aksi jual lanjutan dan penurunan target harga.",
     ("bearish", "legal"): "Masalah hukum/regulasi bisa menekan harga dalam waktu lama dan memicu suspensi.",
     ("bearish", "crypto_risk"): "Hack/unlock/outflow menambah tekanan jual; pemulihan biasanya butuh waktu.",

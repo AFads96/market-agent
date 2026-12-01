@@ -90,6 +90,43 @@ Aturan penting:
 - Pergeseran SL otomatis bisa dimatikan di `config.yaml` → `tracking`.
 - Data pelacakan disimpan di `state/trades.json` (jangan ditimpa saat mengunggah versi baru).
 
+### Pasar yang dipantau
+| Pasar | Daftar aset | Sinyal yang dikirim |
+|---|---|---|
+| Saham IDX | Semua saham likuid (Senin–Jumat 08:00–17:00 WIB) | **Hanya HIGH BUY** (short selling BEI sedang ditiadakan) |
+| Saham AS | Big cap ≥ $200 miliar, 50 terbesar (Yahoo screener) | HIGH/LOW BUY & SELL |
+| Komoditas | Emas (GC=F), Perak (SI=F), Minyak WTI (CL=F) | HIGH/LOW BUY & SELL |
+| Crypto | Semua koin likuid di exchange | HIGH/LOW BUY & SELL |
+
+Aturan per pasar bisa diubah di `config.yaml` → `signal_rules`.
+
+### Smart money: sumber data per pasar
+| Pasar | Data uang masuk/keluar | Sumber | Keterlambatan |
+|---|---|---|---|
+| Komoditas | Posisi bersih **Managed Money** (hedge fund/CTA), perubahan 1 & 4 minggu, open interest | **CFTC Commitments of Traders** (resmi pemerintah AS) | Data Selasa, terbit Jumat |
+| Saham AS | **Pembelian insider** di pasar terbuka (90 hari) | SEC Form 4 (via Yahoo Finance) | 2 hari kerja |
+| Saham AS | Perubahan kepemilikan **institusi besar** | SEC 13F (via Yahoo Finance) | Per kuartal, s.d. 45 hari |
+| Saham AS | Perubahan **short interest** | FINRA (via Yahoo Finance) | 2x sebulan |
+| Saham IDX | **Net beli/jual asing** 5 hari | Situs BEI | Harian, *hanya jika situs BEI bisa diakses* |
+| Crypto | Whale trades, top trader L/S, taker flow | Exchange (OKX/Binance) | Real-time |
+| Semua | CMF, OBV, hari akumulasi/distribusi | Harga & volume harian | Harian |
+
+Catatan jujur:
+- **Data asing BEI biasanya diblokir dari server GitHub (luar negeri).** Di GitHub, smart money saham IDX
+  memakai proxy volume (CMF/OBV). Jalankan bot di komputer/VPS di Indonesia agar data asing BEI terbaca.
+- Penjualan insider saham AS sengaja diabaikan: di saham big cap kebanyakan terjadwal (10b5-1), bukan sinyal.
+- Data CFTC dan 13F memang terlambat; dipakai sebagai konfirmasi arah posisi besar, bukan pemicu harian.
+
+### Mode tes Telegram
+Untuk melihat contoh sinyal dan update TP/SL tanpa menunggu pasar: **Actions → market-agent → Run workflow**,
+pilih **mode: tes-telegram**, lalu **Run workflow**. Bot mengirim (semua diberi label 🧪 TES):
+1. Contoh sinyal dari data BTC saat ini (chart + analisis + rencana trading)
+2. Skenario A: (entry limit terisi →) TP1 → TP2 → TP3, sebagai balasan pesan contoh
+3. Skenario B: SL tersentuh
+
+Mode tes tidak menyimpan apa pun, jadi cooldown dan pelacakan sinyal sungguhan tidak terpengaruh.
+Di komputer sendiri: `python run.py --test-telegram` (tambahkan `--dry-run` untuk mencetak tanpa mengirim).
+
 ### Label sinyal & aturan konfluensi
 Setiap sinyal diperiksa terhadap beberapa **sumber independen**. Tiap sumber diberi ✅ (mendukung),
 ❌ (berlawanan), atau ➖ (netral / tidak ada data).
@@ -285,7 +322,9 @@ Saham dengan rata-rata transaksi di bawah Rp 5 miliar per hari otomatis diabaika
 | `cooldown_hours` | jeda sebelum aset yang sama boleh di-alert lagi |
 | `volume_spike_ratio`, `big_move_pct_*` | sensitivitas screener |
 | `general_feeds` | tambahkan RSS berita favorit Anda |
-| `universe.us.enabled` | nyalakan untuk saham AS |
+| `universe.us.*` | saham AS big cap: batas market cap, jumlah |
+| `universe.commodity.items` | daftar komoditas (simbol Yahoo + kode kontrak CFTC) |
+| `signal_rules` | sinyal yang boleh dikirim per pasar (IDX: hanya HIGH BUY) |
 | `tracking.*` | pelacak TP/SL: geser SL otomatis, batas hari pelacakan |
 | `charts.enabled` / `charts.bars` | kirim gambar chart & jumlah candle yang ditampilkan |
 | `model` | model Claude yang dipakai |
