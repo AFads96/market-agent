@@ -1,37 +1,6 @@
 {
  "open": [
   {
-   "id": "4916d429",
-   "symbol": "VANA/USDT",
-   "market": "crypto",
-   "data_symbol": "VANA/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 0.7785,
-   "sl_initial": 0.618616,
-   "sl": 0.618616,
-   "sl_kind": "awal",
-   "tps": [
-    1.01485,
-    1.1878,
-    1.3727328
-   ],
-   "tp_rr": [
-    1.478259237947513,
-    2.5599809862150074,
-    3.7166495709389333
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796045999925,
-   "checked_ms": 1796047200000,
-   "msg_id": 59
-  },
-  {
    "id": "00f1152a",
    "symbol": "ROBO/USDT",
    "market": "crypto",
@@ -59,7 +28,7 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796047200000,
+   "checked_ms": 1796088600000,
    "msg_id": 61
   },
   {
@@ -90,9 +59,176 @@
     false
    ],
    "sent_ms": 1796046010343,
-   "checked_ms": 1796047200000,
+   "checked_ms": 1796088600000,
    "msg_id": 63
+  },
+  {
+   "id": "e9441bff",
+   "symbol": "UNVR",
+   "market": "idx",
+   "data_symbol": "UNVR.JK",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "high",
+   "entry": 1690.0,
+   "sl_initial": 1531.31,
+   "sl": 1531.31,
+   "sl_kind": "awal",
+   "tps": [
+    1994.6,
+    2184.9,
+    2395.0
+   ],
+   "tp_rr": [
+    1.919465624803074,
+    3.118659020732245,
+    4.442623983867917
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089274176,
+   "checked_ms": 1796089274176,
+   "msg_id": 66,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "6d8cf30c",
+   "symbol": "GGRM",
+   "market": "idx",
+   "data_symbol": "GGRM.JK",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 17100.0,
+   "sl_initial": 16335.4,
+   "sl": 16335.4,
+   "sl_kind": "awal",
+   "tps": [
+    18037.5,
+    18931.35,
+    20203.95
+   ],
+   "tp_rr": [
+    1.226131310489144,
+    2.395173947161912,
+    4.059573633272298
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089277068,
+   "checked_ms": 1796089277068,
+   "msg_id": 68,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "1f0725e2",
+   "symbol": "CTRA",
+   "market": "idx",
+   "data_symbol": "CTRA.JK",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 460.0,
+   "sl_initial": 500.44,
+   "sl": 500.44,
+   "sl_kind": "awal",
+   "tps": [
+    406.96000000000004,
+    339.48999999999995,
+    265.0
+   ],
+   "tp_rr": [
+    1.311572700296735,
+    2.979970326409497,
+    4.821958456973294
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089279883,
+   "checked_ms": 1796089279883,
+   "msg_id": 70,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "ece18ee7",
+   "symbol": "BSSR",
+   "market": "idx",
+   "data_symbol": "BSSR.JK",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 4800.0,
+   "sl_initial": 5038.06,
+   "sl": 5038.06,
+   "sl_kind": "awal",
+   "tps": [
+    4478.2,
+    4200.0,
+    3846.3999999999996
+   ],
+   "tp_rr": [
+    1.3517600604889508,
+    2.5203730152062462,
+    4.005712845501129
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089282609,
+   "checked_ms": 1796089282609,
+   "msg_id": 72,
+   "entry_mode": "market",
+   "filled": true
   }
  ],
- "closed": []
+ "closed": [
+  {
+   "id": "4916d429",
+   "symbol": "VANA/USDT",
+   "market": "crypto",
+   "data_symbol": "VANA/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.7785,
+   "sl_initial": 0.618616,
+   "sl": 0.618616,
+   "sl_kind": "awal",
+   "tps": [
+    1.01485,
+    1.1878,
+    1.3727328
+   ],
+   "tp_rr": [
+    1.478259237947513,
+    2.5599809862150074,
+    3.7166495709389333
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796045999925,
+   "checked_ms": 1796088600000,
+   "msg_id": 59,
+   "closed_reason": "SL awal",
+   "closed_price": 0.618616,
+   "closed_ms": 1796083200000
+  }
+ ]
 }

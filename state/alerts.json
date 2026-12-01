@@ -1,4 +1,19 @@
 {
+ "BSSR": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796089282.6095035
+ },
+ "CTRA": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796089279.8841238
+ },
+ "GGRM": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796089277.0683653
+ },
  "LIGHT/USDT": {
   "conviction": "low",
   "direction": "bullish",
@@ -8,6 +23,11 @@
   "conviction": "low",
   "direction": "bearish",
   "ts": 1796046005.2855115
+ },
+ "UNVR": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796089274.1770372
  },
  "VANA/USDT": {
   "conviction": "low",
