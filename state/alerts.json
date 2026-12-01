@@ -19,6 +19,11 @@
   "direction": "bullish",
   "ts": 1796046010.3437104
  },
+ "PERAK (XAG)": {
+  "conviction": "high",
+  "direction": "bearish",
+  "ts": 1796090769.7911096
+ },
  "ROBO/USDT": {
   "conviction": "low",
   "direction": "bearish",

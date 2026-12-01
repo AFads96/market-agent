@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796088600000,
+   "checked_ms": 1796090400000,
    "msg_id": 61
   },
   {
@@ -59,7 +59,7 @@
     false
    ],
    "sent_ms": 1796046010343,
-   "checked_ms": 1796088600000,
+   "checked_ms": 1796090400000,
    "msg_id": 63
   },
   {
@@ -191,6 +191,39 @@
    "sent_ms": 1796089282609,
    "checked_ms": 1796089282609,
    "msg_id": 72,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "adc1843c",
+   "symbol": "PERAK (XAG)",
+   "market": "commodity",
+   "data_symbol": "SI=F",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "high",
+   "entry": 43.01,
+   "sl_initial": 47.515,
+   "sl": 47.515,
+   "sl_kind": "awal",
+   "tps": [
+    31.590620635986326,
+    20.827250724792478,
+    19.96291981971359
+   ],
+   "tp_rr": [
+    2.5348233882383275,
+    4.924028695939513,
+    5.115889052227835
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796090769790,
+   "checked_ms": 1796090769790,
+   "msg_id": 74,
    "entry_mode": "market",
    "filled": true
   }
