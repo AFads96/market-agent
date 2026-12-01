@@ -104,9 +104,22 @@ def _us_big_caps(min_cap: float, top_n: int) -> list[str]:
 
         q = EquityQuery("and", [EquityQuery("eq", ["region", "us"]),
                                 EquityQuery("gte", ["intradaymarketcap", min_cap])])
-        res = yf.screen(q, size=min(250, top_n), sortField="intradaymarketcap", sortAsc=False)
-        syms = [x["symbol"] for x in (res.get("quotes", []) if isinstance(res, dict) else [])
-                if x.get("symbol") and x.get("quoteType", "EQUITY") == "EQUITY"]
+        res = yf.screen(q, size=min(250, top_n * 2), sortField="intradaymarketcap", sortAsc=False)
+        quotes = res.get("quotes", []) if isinstance(res, dict) else []
+        # Hanya bursa utama AS (NYSE, Nasdaq, NYSE American, Cboe). Saham OTC/pink sheet (mis. ASMLF,
+        # salinan OTC dari ASML) dibuang: datanya kurang andal dan sering duplikat perusahaan yang sama.
+        major = {"NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BTS", "NAS", "NYS"}
+        syms, skipped = [], []
+        for x in quotes:
+            s = x.get("symbol")
+            if not s or x.get("quoteType", "EQUITY") != "EQUITY":
+                continue
+            if x.get("exchange") and x["exchange"] not in major:
+                skipped.append(s)
+                continue
+            syms.append(s)
+        if skipped:
+            log.info("Saham AS di luar bursa utama dilewati (OTC): %s", ", ".join(skipped[:10]))
         if len(syms) >= 10:
             log.info("Saham AS big cap dari Yahoo screener: %d (market cap >= $%.0f miliar)", len(syms), min_cap / 1e9)
             return syms[:top_n]
