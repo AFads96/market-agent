@@ -19,6 +19,16 @@
   "direction": "bullish",
   "ts": 1796136264.3753767
  },
+ "COAI/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796166562.112107
+ },
+ "CRDO/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796166559.132506
+ },
  "CTRA": {
   "conviction": "low",
   "direction": "bearish",
