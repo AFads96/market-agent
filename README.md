@@ -55,7 +55,8 @@ Setiap sinyal disertai rencana trading yang dihitung otomatis (juga digambar di 
 | **TP1 / TP2 / TP3** | Level **Fibonacci** (retracement & extension dari swing 90 hari) dan level struktur (MA20/50/200, high/low 20 hari). TP1 = level pertama dengan **R:R ≥ 1**, TP2 **≥ 2**, TP3 **≥ 3**. Jika tidak ada level yang cukup jauh, dipakai proyeksi kelipatan risiko |
 | **Ukuran posisi** | Saran ukuran posisi jika risiko maksimal 1% modal per trade |
 
-Target yang tidak realistis (> 5R, turun > 60%, atau naik > 200%) dibuang otomatis.
+Target dibatasi volatilitas agar realistis: **TP1 ≤ 4x ATR, TP2 ≤ 6x ATR, TP3 ≤ 8x ATR** dari entry, dan
+jarak antar-TP minimal 0,5R. Target turun > 60% atau naik > 200% dibuang.
 
 **Entry limit (volatilitas tinggi).** Jika SL dari harga sekarang lebih dari **15%** (misalnya koin yang baru
 naik/turun 20% dalam sehari), rencana otomatis memakai **entry limit** di area entry ideal (pullback untuk BUY,
@@ -103,7 +104,8 @@ Aturan per pasar bisa diubah di `config.yaml` → `signal_rules`.
 ### Smart money: sumber data per pasar
 | Pasar | Data uang masuk/keluar | Sumber | Keterlambatan |
 |---|---|---|---|
-| Komoditas | Posisi bersih **Managed Money** (hedge fund/CTA), perubahan 1 & 4 minggu, open interest | **CFTC Commitments of Traders** (resmi pemerintah AS) | Data Selasa, terbit Jumat |
+| Komoditas | Posisi bersih **Managed Money** (hedge fund/CTA), perubahan 1 & 4 minggu | **CFTC Commitments of Traders** (resmi pemerintah AS) | Data Selasa, terbit Jumat |
+| Komoditas | **Open Interest** mingguan (menggantikan sumber "Volume", karena volume futures di Yahoo tidak andal) | CFTC | Data Selasa, terbit Jumat |
 | Saham AS | **Pembelian insider** di pasar terbuka (90 hari) | SEC Form 4 (via Yahoo Finance) | 2 hari kerja |
 | Saham AS | Perubahan kepemilikan **institusi besar** | SEC 13F (via Yahoo Finance) | Per kuartal, s.d. 45 hari |
 | Saham AS | Perubahan **short interest** | FINRA (via Yahoo Finance) | 2x sebulan |

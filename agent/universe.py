@@ -212,7 +212,8 @@ def download_prices(assets: list[Asset], period: str = "1y", chunk: int = 150) -
         for s in part:
             try:
                 df = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
-                df = df.dropna(how="all")
+                # buang baris yang tidak lengkap (data futures Yahoo kadang tanpa Open/High/Low)
+                df = df.dropna(subset=[c for c in ("Open", "High", "Low", "Close") if c in df.columns])
                 if len(df):
                     data[s] = df
             except KeyError:

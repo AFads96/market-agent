@@ -93,16 +93,18 @@ confluence:
     stock:       [Smart money, Volume, Berita, RSI]
     crypto_perp: [Smart money, Open Interest, Berita, RSI]
     crypto_spot: [Smart money, Volume, Berita, RSI]
+    commodity:   [Smart money, Open Interest, Berita, RSI]   # OI & smart money dari laporan resmi CFTC
   # Bukti uang masuk/keluar: minimal SATU dari daftar ini wajib ✅ (untuk HIGH maupun LOW).
   money_flow_any:
     stock:       [Smart money, Volume]
     crypto_perp: [Smart money, Open Interest]
     crypto_spot: [Smart money, Volume]
+    commodity:   [Smart money, Open Interest]
   # LOW = minimal 3 indikator UTAMA ✅. MACD/MA boleh belum searah (tanda sinyal masih dini).
-  low_min_key_sources: {stock: 3, crypto_perp: 3, crypto_spot: 3}
-  low_max_key_contradictions: {stock: 1, crypto_perp: 1, crypto_spot: 1}
+  low_min_key_sources: {stock: 3, crypto_perp: 3, crypto_spot: 3, commodity: 3}
+  low_max_key_contradictions: {stock: 1, crypto_perp: 1, crypto_spot: 1, commodity: 1}
   # HIGH = minimal sekian sumber ✅ (crypto perpetual punya 7 sumber, saham & spot punya 6).
-  high_min_sources: {stock: 5, crypto_perp: 6, crypto_spot: 5}
+  high_min_sources: {stock: 5, crypto_perp: 6, crypto_spot: 5, commodity: 5}
   high_max_contradictions: 1
   veto_sources: [Funding, Smart money]  # jika ❌ (funding terlalu ramai / whale berlawanan), sinyal dibatalkan
 

@@ -112,6 +112,30 @@ def _volume(t: dict, d: str) -> tuple[bool | None, str]:
     return None, f"{txt} → belum ada lonjakan"
 
 
+def _oi_cftc(t: dict, sm: dict, d: str) -> tuple[bool | None, str]:
+    """Komoditas: perubahan open interest MINGGUAN dari laporan resmi CFTC vs harga 5 hari."""
+    oi, pw = sm.get("cot_oi_chg_1w_pct"), t.get("change_5d_pct")
+    if oi is None or pw is None:
+        return None, "tidak ada data CFTC"
+    txt = f"OI CFTC {oi:+.1f}% seminggu / harga {pw:+.1f}% 5 hari (laporan {sm.get('cot_date', '-')})"
+    up = pw > 0
+    if d == "bullish":
+        if oi >= 2 and up:
+            return True, f"{txt} → posisi baru masuk mengikuti kenaikan"
+        if oi >= 2 and not up:
+            return False, f"{txt} → posisi short bertambah"
+        if oi <= -2 and up:
+            return False, f"{txt} → naik karena short ditutup, bukan uang baru"
+    else:
+        if oi >= 2 and not up:
+            return True, f"{txt} → posisi baru masuk mengikuti penurunan"
+        if oi >= 2 and up:
+            return False, f"{txt} → posisi long bertambah"
+        if oi <= -2 and not up:
+            return None, f"{txt} → long ditutup (tekanan bisa mereda)"
+    return None, f"{txt} → belum signifikan"
+
+
 def _x(cand: dict, d: str) -> tuple[bool | None, str] | None:
     xs = rules_analyst.x_sentiment(cand.get("x"))
     if not xs:
@@ -135,6 +159,8 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     if a.is_crypto and a.has_perp and dcfg["enabled"]:
         checks.append(("Open Interest", *_oi(t, d, dcfg), True))
         checks.append(("Funding", *_funding(t, d, dcfg), True))
+    elif a.market == "commodity":   # volume futures Yahoo tidak andal -> pakai open interest resmi CFTC
+        checks.append(("Open Interest", *_oi_cftc(t, cand.get("smart") or {}, d), True))
     else:
         checks.append(("Volume", *_volume(t, d), True))
     sm_ok, sm_txt = smart_money.evaluate(cand.get("smart") or {}, d)
@@ -144,7 +170,8 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
         checks.append(("Sentimen X", x[0], x[1], False))
 
     ccfg = cfg["confluence"]
-    kind = "stock" if not a.is_crypto else ("crypto_perp" if a.has_perp else "crypto_spot")
+    kind = ("commodity" if a.market == "commodity" else "stock") if not a.is_crypto else \
+        ("crypto_perp" if a.has_perp else "crypto_spot")
     key_names = set(ccfg["key_sources"][kind])
     checks = [(n, ok, txt, n in key_names) for n, ok, txt, _ in checks]   # flag ke-4 = indikator utama
     ok = sum(c[1] is True for c in checks)

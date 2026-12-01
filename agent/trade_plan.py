@@ -38,14 +38,17 @@ def fib_levels(df: pd.DataFrame, lookback: int = 90) -> dict:
         levels[f"Fib {f}"] = hi - f * rng if up else lo + f * rng
     for f in FIB_EXT:   # extension ke atas & ke bawah
         levels[f"Fib ext {f}"] = lo + f * rng
-        levels[f"Fib ext -{f}"] = hi - f * rng
+        levels[f"Fib ext {f} (bawah)"] = hi - f * rng
     levels["Swing high"], levels["Swing low"] = hi, lo
     return {"levels": levels, "high": hi, "low": lo, "up": up}
 
 
 def _targets(p: float, sl: float, cands: list, bull: bool, atr: float) -> list[tuple[float, str]]:
-    """TP1-TP3 dari harga entry p dan SL. Mengikuti urutan level yang sebenarnya."""
+    """TP1-TP3 dari harga entry p dan SL. Mengikuti urutan level yang sebenarnya, dibatasi volatilitas:
+    TP1 <= 4x ATR, TP2 <= 6x ATR, TP3 <= 8x ATR dari entry (target lebih jauh jarang tercapai dalam satu
+    swing). TP1 tetap minimal 1R, dan tiap TP berjarak minimal 0,5R dari TP sebelumnya."""
     risk = abs(p - sl)
+    sign = 1 if bull else -1
     side = [c for c in cands if (c[0] > p * 1.003 if bull else c[0] < p * 0.997)]
     side.sort(key=lambda c: c[0] if bull else -c[0])
     merged = []   # gabungkan level yang berdekatan (<1,5%) menjadi satu "zona"
@@ -55,25 +58,30 @@ def _targets(p: float, sl: float, cands: list, bull: bool, atr: float) -> list[t
         else:
             merged.append((v, n))
     rr = lambda v: abs(v - p) / risk if risk else 0
-    # buang target yang tidak realistis: > 5R, atau turun > 60% / naik > 200%
-    merged = [(v, n) for v, n in merged if rr(v) <= 5 and (-60 <= (v / p - 1) * 100 <= 200)]
-    # TP1 = level pertama dengan R:R >= 1; TP2, TP3 = level BERIKUTNYA (tidak melompati
-    # resisten/support besar), berjarak minimal 0,5R dari TP sebelumnya
-    tps, need = [], [1.0, 2.0, 3.0]
+    merged = [(v, n) for v, n in merged if (-60 <= (v / p - 1) * 100 <= 200)]
+    caps = [max(4 * atr * p, 1.0 * risk), 6 * atr * p, 8 * atr * p]   # jarak maksimum dari entry
+    need = [1.0, 2.0, 3.0]
+    tps: list[tuple[float, str]] = []
     for v, n in merged:
         if len(tps) == 3:
             break
+        i = len(tps)
+        if abs(v - p) > max(caps[i], (abs(tps[-1][0] - p) + 0.5 * risk) if tps else 0):
+            break   # level berikutnya terlalu jauh -> sisanya pakai proyeksi terbatas
         if not tps:
             if rr(v) >= 1.0:
                 tps.append((v, n))
         elif abs(v - tps[-1][0]) >= 0.5 * risk:
             tps.append((v, n))
-    while len(tps) < 3:   # tidak ada level struktur yang cukup -> pakai kelipatan risiko
-        k = need[len(tps)] + (0.5 if tps and rr(tps[-1][0]) >= need[len(tps)] else 0)
-        v = p + k * risk if bull else p - k * risk
-        v = min(v, p * 3.0) if bull else max(v, p * 0.4)          # batas realistis
-        if tps and (v <= tps[-1][0] if bull else v >= tps[-1][0]):
-            v = tps[-1][0] * (1 + atr) if bull else tps[-1][0] * (1 - atr)
+    while len(tps) < 3:   # proyeksi kelipatan risiko, dibatasi ATR, tetap >= 0,5R dari TP sebelumnya
+        i = len(tps)
+        dist = min(need[i] * risk, caps[i])
+        if tps:
+            dist = max(dist, abs(tps[-1][0] - p) + 0.5 * risk)
+        else:
+            dist = max(dist, 1.0 * risk)
+        v = p + sign * dist
+        v = min(v, p * 3.0) if bull else max(v, p * 0.4)
         tps.append((v, f"{rr(v):.1f}R (proyeksi)"))
     return tps
 

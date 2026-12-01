@@ -143,7 +143,8 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         foreign = flows.idx_foreign({c["asset"].symbol for c in cands if c["asset"].market == "idx"})
     for c in cands:
         a = c["asset"]
-        sm = smart_money.volume_flow(prices[a.yf_symbol]) if a.yf_symbol in prices else {}
+        # komoditas: volume futures Yahoo tidak andal, jadi smart money hanya dari laporan resmi CFTC
+        sm = smart_money.volume_flow(prices[a.yf_symbol]) if (a.yf_symbol in prices and a.market != "commodity") else {}
         if smcfg["enabled"]:
             try:
                 if a.is_crypto and ex:
