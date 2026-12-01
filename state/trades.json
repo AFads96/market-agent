@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796090400000,
+   "checked_ms": 1796091300000,
    "msg_id": 61
   },
   {
@@ -41,8 +41,8 @@
    "conviction": "low",
    "entry": 0.2308,
    "sl_initial": 0.176612,
-   "sl": 0.176612,
-   "sl_kind": "awal",
+   "sl": 0.2308,
+   "sl_kind": "break-even",
    "tps": [
     0.2861692,
     0.3299,
@@ -54,12 +54,12 @@
     2.7589429393961757
    ],
    "hit": [
-    false,
+    true,
     false,
     false
    ],
    "sent_ms": 1796046010343,
-   "checked_ms": 1796090400000,
+   "checked_ms": 1796091300000,
    "msg_id": 63
   },
   {
@@ -90,7 +90,7 @@
     false
    ],
    "sent_ms": 1796089274176,
-   "checked_ms": 1796089274176,
+   "checked_ms": 1796091300000,
    "msg_id": 66,
    "entry_mode": "market",
    "filled": true
@@ -123,7 +123,7 @@
     false
    ],
    "sent_ms": 1796089277068,
-   "checked_ms": 1796089277068,
+   "checked_ms": 1796091300000,
    "msg_id": 68,
    "entry_mode": "market",
    "filled": true
@@ -156,7 +156,7 @@
     false
    ],
    "sent_ms": 1796089279883,
-   "checked_ms": 1796089279883,
+   "checked_ms": 1796091300000,
    "msg_id": 70,
    "entry_mode": "market",
    "filled": true
@@ -189,7 +189,7 @@
     false
    ],
    "sent_ms": 1796089282609,
-   "checked_ms": 1796089282609,
+   "checked_ms": 1796091300000,
    "msg_id": 72,
    "entry_mode": "market",
    "filled": true
@@ -222,8 +222,107 @@
     false
    ],
    "sent_ms": 1796090769790,
-   "checked_ms": 1796090769790,
+   "checked_ms": 1796091300000,
    "msg_id": 74,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "95199ecf",
+   "symbol": "WEN/USDT",
+   "market": "crypto",
+   "data_symbol": "WEN/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 9.029,
+   "sl_initial": 8.55401,
+   "sl": 8.55401,
+   "sl_kind": "awal",
+   "tps": [
+    9.50399,
+    9.97898,
+    10.45397
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796091944714,
+   "checked_ms": 1796091944714,
+   "msg_id": 77,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "bde53d55",
+   "symbol": "SPCX",
+   "market": "us",
+   "data_symbol": "SPCX",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 137.92,
+   "sl_initial": 112.365,
+   "sl": 112.365,
+   "sl_kind": "awal",
+   "tps": [
+    163.47499999999997,
+    189.02999999999997,
+    209.19705599999998
+   ],
+   "tp_rr": [
+    0.9999999999999994,
+    2.0,
+    2.7891628252788108
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796091947284,
+   "checked_ms": 1796091947284,
+   "msg_id": 79,
+   "entry_mode": "market",
+   "filled": true
+  },
+  {
+   "id": "dfb5283b",
+   "symbol": "AMAT",
+   "market": "us",
+   "data_symbol": "AMAT",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 331.63,
+   "sl_initial": 407.226,
+   "sl": 407.226,
+   "sl_kind": "awal",
+   "tps": [
+    256.034,
+    180.438,
+    132.65200000000002
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    2.632123392772104
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796091951060,
+   "checked_ms": 1796091951060,
+   "msg_id": 81,
    "entry_mode": "market",
    "filled": true
   }
