@@ -77,8 +77,8 @@ def run(cfg: dict, dry_run: bool = False) -> None:
     sig, res = best
     sig["confluence"] = res
     sig["conviction"] = res["conviction"] if res["conviction"] in ("high", "low") else "low"
-    sig["plan"] = trade_plan.build(cand["df"], t, sig["direction"],
-                                   max_sl_pct=cfg.get("tracking", {}).get("max_sl_pct", 15))
+    sig["plan"] = trade_plan.build(cand["df"], t, sig["direction"], market=cand["asset"].market,
+                                   pcfg=cfg.get("trade_plan", {}))
     sig["plan"]["market"] = a.market
 
     def send(text: str, reply_to=None):

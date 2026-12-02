@@ -100,9 +100,11 @@ def snapshot(df: pd.DataFrame, breakout_lookback: int = 20) -> dict | None:
     }
 
 
-def key_levels(s: dict, direction: str) -> dict:
-    """Resisten & support terdekat (MA20/50/200, high/low 20 hari) dan level invalidasi.
-    BUY : invalidasi SELALU di bawah harga. SELL: invalidasi SELALU di atas harga."""
+def key_levels(s: dict, direction: str, sl_atr: tuple = (1.0, 2.0), buffer_atr: float = 0.2) -> dict:
+    """Resisten & support terdekat (MA20/50/200, high/low 20 hari) dan level invalidasi (SL).
+    Standar profesional: SL di balik support/resisten terdekat yang berjarak 1x-2x ATR harian,
+    ditambah buffer 0,2x ATR (agar tidak kena "stop hunt" tepat di level). Jika tidak ada struktur
+    di rentang itu: SL 1,5x ATR. BUY: invalidasi SELALU di bawah harga. SELL: SELALU di atas harga."""
     p = s.get("price")
     if not p:
         return {}
@@ -112,16 +114,16 @@ def key_levels(s: dict, direction: str) -> dict:
     above = sorted((c for c in cands if c[0] > p * 1.002), key=lambda c: c[0])
     below = sorted((c for c in cands if c[0] < p * 0.998), key=lambda c: -c[0])
     atr = (s.get("atr_pct") or 5) / 100
-    # SL di balik support/resisten terdekat yang berjarak 1x-3x ATR. Lebih dekat = mudah kena noise,
-    # lebih jauh = risiko terlalu besar -> pakai batas 3x ATR.
+    lo_k, hi_k = sl_atr
+    buf = buffer_atr * atr * p
     if direction == "bullish":
-        near_lim, far_lim = p * (1 - atr), p * (1 - 3 * atr)
+        near_lim, far_lim = p * (1 - lo_k * atr), p * (1 - (hi_k - buffer_atr) * atr)
         sup = [v for v, n in below if far_lim <= v <= near_lim]
-        invalid = sup[0] * 0.995 if sup else max(far_lim, min(near_lim, p * (1 - 1.5 * atr)))
+        invalid = sup[0] - buf if sup else p * (1 - 1.5 * atr)
     else:
-        near_lim, far_lim = p * (1 + atr), p * (1 + 3 * atr)
+        near_lim, far_lim = p * (1 + lo_k * atr), p * (1 + (hi_k - buffer_atr) * atr)
         res = [v for v, n in above if near_lim <= v <= far_lim]
-        invalid = res[0] * 1.005 if res else min(far_lim, max(near_lim, p * (1 + 1.5 * atr)))
+        invalid = res[0] + buf if res else p * (1 + 1.5 * atr)
     return {"above": above[:2], "below": below[:2], "invalid": _p(invalid)}
 
 

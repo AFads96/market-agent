@@ -1,14 +1,13 @@
-"""Rencana trading: Entry, Stop Loss, TP1/TP2/TP3.
+"""Rencana trading: Entry, Stop Loss, TP1/TP2/TP3 dengan standar yang umum dipakai trader profesional.
 
-Cara menghitung:
-  * SL   : di balik support/resisten kuat terdekat yang berjarak minimal 1,5x ATR (agar tidak kena "noise").
-  * TP   : kandidat = level Fibonacci (retracement & extension dari swing 90 hari) + level struktur
-           (MA20/MA50/MA200, high/low 20 hari, high/low swing). Dipilih bertingkat:
-             TP1 = level pertama dengan Risk:Reward >= 1
-             TP2, TP3 = level BERIKUTNYA secara berurutan (tidak melompati resisten/support besar
-                        seperti MA50/MA200), berjarak minimal 0,5R dari TP sebelumnya
-             Jika level tidak cukup: proyeksi kelipatan risiko (2R, 3R).
-  * Entry: harga sekarang, plus area entry ideal saat pullback (berguna jika harga sudah lari jauh).
+  * SL   : di balik support/resisten terdekat yang berjarak 1x-2x ATR harian + buffer 0,2x ATR
+           (jika tidak ada struktur: 1,5x ATR). Dibatasi per pasar (crypto 12%, saham 8%, komoditas 7%).
+           Lebih lebar dari batas -> entry limit di area pullback; masih lebar -> sinyal tidak dikirim.
+  * TP   : kelipatan risiko (R) klasik 1R / 2R / 3R. Jika ada level struktur (Fibonacci, MA, swing
+           high/low) dekat target (-0,2R s/d +0,3R), TP diletakkan SEDIKIT SEBELUM level itu
+           (front-run 0,1x ATR), karena harga sering berbalik tepat sebelum level besar.
+  * Kelola: keluar bertahap 1/3 di tiap TP. Setelah TP1 SL ke entry (break-even), setelah TP2 SL ke TP1.
+  * Ukuran posisi: risiko maks 1% modal per sinyal.
 """
 from __future__ import annotations
 
@@ -43,57 +42,57 @@ def fib_levels(df: pd.DataFrame, lookback: int = 90) -> dict:
     return {"levels": levels, "high": hi, "low": lo, "up": up}
 
 
-def _targets(p: float, sl: float, cands: list, bull: bool, atr: float) -> list[tuple[float, str]]:
-    """TP1-TP3 dari harga entry p dan SL. Mengikuti urutan level yang sebenarnya, dibatasi volatilitas:
-    TP1 <= 4x ATR, TP2 <= 6x ATR, TP3 <= 8x ATR dari entry (target lebih jauh jarang tercapai dalam satu
-    swing). TP1 tetap minimal 1R, dan tiap TP berjarak minimal 0,5R dari TP sebelumnya."""
+def _targets(p: float, sl: float, cands: list, bull: bool, atr: float, tp_r=(1.0, 2.0, 3.0),
+             window=(0.2, 0.3)) -> list[tuple[float, str]]:
+    """TP1-TP3 = 1R/2R/3R dari entry p. Level struktur dalam jendela -0,2R..+0,3R dari target dipakai
+    (dikurangi 0,1x ATR agar tereksekusi sebelum level). Urutan dijaga dan jarak antar-TP >= 0,5R."""
     risk = abs(p - sl)
+    if not risk:
+        return []
     sign = 1 if bull else -1
-    side = [c for c in cands if (c[0] > p * 1.003 if bull else c[0] < p * 0.997)]
-    side.sort(key=lambda c: c[0] if bull else -c[0])
-    merged = []   # gabungkan level yang berdekatan (<1,5%) menjadi satu "zona"
-    for v, n in side:
-        if merged and abs(v / merged[-1][0] - 1) < 0.015:
-            merged[-1] = (merged[-1][0], merged[-1][1] + " / " + n)
-        else:
-            merged.append((v, n))
-    rr = lambda v: abs(v - p) / risk if risk else 0
-    merged = [(v, n) for v, n in merged if (-60 <= (v / p - 1) * 100 <= 200)]
-    caps = [max(4 * atr * p, 1.0 * risk), 6 * atr * p, 8 * atr * p]   # jarak maksimum dari entry
-    need = [1.0, 2.0, 3.0]
+    front = 0.1 * atr * p
+    rr = lambda v: abs(v - p) / risk
     tps: list[tuple[float, str]] = []
-    for v, n in merged:
-        if len(tps) == 3:
-            break
-        i = len(tps)
-        if abs(v - p) > max(caps[i], (abs(tps[-1][0] - p) + 0.5 * risk) if tps else 0):
-            break   # level berikutnya terlalu jauh -> sisanya pakai proyeksi terbatas
-        if not tps:
-            if rr(v) >= 1.0:
-                tps.append((v, n))
-        elif abs(v - tps[-1][0]) >= 0.5 * risk:
-            tps.append((v, n))
-    while len(tps) < 3:   # proyeksi kelipatan risiko, dibatasi ATR, tetap >= 0,5R dari TP sebelumnya
-        i = len(tps)
-        dist = min(need[i] * risk, caps[i])
-        if tps:
-            dist = max(dist, abs(tps[-1][0] - p) + 0.5 * risk)
+    for i, r in enumerate(tp_r):
+        lo_r, hi_r = r - window[0], r + window[1]
+        if i == 0:
+            lo_r = max(lo_r, 0.9)   # TP1 minimal 0,9R setelah front-run
+        floor = rr(tps[-1][0]) + 0.5 if tps else 0
+        lo_r = max(lo_r, floor)
+        best = None
+        for v, n in cands:
+            vv = v - sign * front           # sedikit sebelum level
+            if sign * (vv - p) <= 0:
+                continue
+            x = rr(vv)
+            if lo_r <= x <= hi_r and (best is None or abs(x - r) < abs(rr(best[0]) - r)):
+                best = (vv, n)
+        if best:
+            tps.append((best[0], f"{rr(best[0]):.1f}R · sebelum {best[1]}"))
         else:
-            dist = max(dist, 1.0 * risk)
-        v = p + sign * dist
-        v = min(v, p * 3.0) if bull else max(v, p * 0.4)
-        tps.append((v, f"{rr(v):.1f}R (proyeksi)"))
+            v = p + sign * max(r, lo_r) * risk
+            v = max(v, p * 0.05) if not bull else v
+            tps.append((v, f"{max(r, lo_r):.1f}R"))
     return tps
 
 
-def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_pct: float = 15.0) -> dict | None:
+def _cap(max_sl_pct, market: str | None) -> float:
+    if isinstance(max_sl_pct, dict):
+        return float(max_sl_pct.get(market or "crypto", max_sl_pct.get("crypto", 12)))
+    return float(max_sl_pct)
+
+
+def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_pct=15.0,
+          market: str | None = None, pcfg: dict | None = None) -> dict | None:
     """Rencana trading. Jika SL dari harga sekarang > max_sl_pct, rencana memakai ENTRY LIMIT
     di area entry ideal (pullback/pantulan), sehingga SL lebih sempit dan target lebih realistis."""
     p = t.get("price")
     if not _ok(p) or df is None or len(df) < 30:
         return None
     bull = direction == "bullish"
-    kl = key_levels(t, direction)
+    pcfg = pcfg or {}
+    max_sl_pct = _cap(pcfg.get("max_sl_pct", max_sl_pct), market)
+    kl = key_levels(t, direction, tuple(pcfg.get("sl_atr", (1.0, 2.0))), pcfg.get("sl_buffer_atr", 0.2))
     sl = kl.get("invalid")
     atr = (t.get("atr_pct") or 5) / 100
     if not _ok(sl) or (bull and sl >= p) or (not bull and sl <= p):
@@ -126,7 +125,8 @@ def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_
         mode, entry = "limit", ze
 
     risk = abs(entry - sl)
-    tps = _targets(entry, sl, cands, bull, atr)
+    tps = _targets(entry, sl, cands, bull, atr, tuple(pcfg.get("tp_r", (1.0, 2.0, 3.0))),
+                   tuple(pcfg.get("snap_window_r", (0.2, 0.3))))
     rr = lambda v: abs(v - entry) / risk if risk else 0
     sl_pct = (sl / entry - 1) * 100
     zone_rr = None
@@ -135,7 +135,7 @@ def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_
     return {
         "entry_mode": mode, "market_price": p, "market_sl_pct": market_sl_pct,
         "zone_rr": zone_rr, "zone_sl_pct": (sl / ze - 1) * 100 if zone_rr else None,
-        "direction": direction, "entry": entry, "entry_zone": zone, "sl": sl, "sl_pct": sl_pct,
+        "direction": direction, "market": market, "max_sl_pct": max_sl_pct, "entry": entry, "entry_zone": zone, "sl": sl, "sl_pct": sl_pct,
         "tps": [{"price": v, "label": n, "pct": (v / entry - 1) * 100, "rr": rr(v)} for v, n in tps],
         "fib_high": fib.get("high"), "fib_low": fib.get("low"),
         "size_pct_for_1pct_risk": min(100.0, 1 / (abs(sl_pct) / 100)) if sl_pct else None,
@@ -169,15 +169,9 @@ def format_html(plan: dict, esc) -> list[str]:
         zr = plan["zone_rr"]
         lines.append(f"   🔁 <b>Jika entry di {tf(z[0])}:</b> SL {plan['zone_sl_pct']:+.1f}% · R:R TP1 1:{zr[0]:.1f}"
                      f" · TP2 1:{zr[1]:.1f} · TP3 1:{zr[2]:.1f}")
-    tips = ["ambil sebagian profit di TP1 lalu geser SL ke entry (break-even)"]
+    tips = ["keluar bertahap: 1/3 di TP1 lalu SL ke entry, 1/3 di TP2 lalu SL ke TP1, sisa di TP3"]
     if plan.get("entry_mode") == "limit":
         tips.insert(0, "sinyal aktif setelah harga menyentuh entry limit; dibatalkan otomatis jika tidak tercapai")
-    elif plan["tps"][0]["rr"] < 1.5:
-        tips.insert(0, "R:R dari harga sekarang kurang menarik, lebih baik tunggu entry ideal")
-    if abs(plan["sl_pct"]) >= 15:
-        tips.insert(0, f"⚠️ volatilitas sangat tinggi: SL {plan['sl_pct']:+.0f}%. Kecilkan ukuran posisi atau lewati sinyal ini")
-    elif abs(plan["sl_pct"]) >= 12:
-        tips.append(f"SL lebar ({plan['sl_pct']:+.0f}%), kecilkan ukuran posisi")
     if plan.get("size_pct_for_1pct_risk"):
         tips.append(f"jika risiko maks 1% modal, ukuran posisi ±{plan['size_pct_for_1pct_risk']:.0f}% modal")
     tip = "; ".join(tips)

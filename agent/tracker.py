@@ -60,6 +60,7 @@ class TradeBook:
             "tps": [tp["price"] for tp in p["tps"]], "tp_rr": [tp["rr"] for tp in p["tps"]],
             "hit": [False, False, False], "sent_ms": now, "checked_ms": now, "msg_id": msg_id,
             "entry_mode": p.get("entry_mode", "market"), "filled": p.get("entry_mode", "market") != "limit",
+            "plan_v": PLAN_V,
         })
 
     def close(self, t: dict, reason: str, price: float | None, when_ms: int):
@@ -77,7 +78,8 @@ def walk(t: dict, bars: list[list], cfg: dict) -> list[dict]:
     """bars = [[ts_ms, open, high, low, close, ...], ...] berurutan. Mengubah t, mengembalikan daftar kejadian."""
     bull = t["direction"] == "bullish"
     events = []
-    first_full = -(-int(t["sent_ms"]) // TF_MS) * TF_MS   # candle pertama yang dimulai SETELAH sinyal dikirim
+    start = max(int(t["sent_ms"]), int(t.get("plan_ms") or 0))   # rencana diperbarui -> hitung dari saat itu
+    first_full = -(-start // TF_MS) * TF_MS   # candle pertama yang dimulai SETELAH sinyal/rencana dikirim
     for b in bars:
         ts, hi, lo = int(b[0]), float(b[2]), float(b[3])
         if ts < first_full:   # candle ini memuat harga sebelum sinyal ada: lewati
@@ -173,11 +175,13 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
                  f"Target {_f(ev['price'])} tersentuh {_when(ev['ts'])}",
                  f"📈 <b>{_pct(t, ev['price']):+.1f}%</b> dari entry {_f(t['entry'])} (R:R 1:{t['tp_rr'][n - 1]:.1f})"]
         if n == 3:
-            lines += ["", "🏁 <b>Semua target tercapai. Sinyal selesai.</b>", "Tidak ada update lanjutan untuk sinyal ini."]
+            lines += ["💡 Tutup sisa 1/3 posisi.", "", "🏁 <b>Semua target tercapai. Sinyal selesai.</b>",
+                      "Tidak ada update lanjutan untuk sinyal ini."]
         else:
             if ev.get("new_sl"):
                 lines.append(f"🔒 SL digeser ke {ev['new_sl'][1]}: <b>{_f(ev['new_sl'][0])}</b>")
-            lines.append("💡 " + ("Ambil sebagian profit." if n == 1 else "Ambil profit sebagian lagi, sisakan posisi untuk TP3."))
+            lines.append("💡 " + ("Tutup 1/3 posisi, sisakan 2/3 untuk TP2 & TP3." if n == 1
+                                  else "Tutup 1/3 posisi lagi, sisakan 1/3 terakhir untuk TP3."))
             lines.append(f"📋 {_status(t, ev.get('snap'))}")
     elif ev["type"] == "sl":
         pct = _pct(t, ev["price"])
@@ -209,6 +213,25 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
                  f"Sudah {ev['days']} hari tanpa menyentuh TP3 atau SL.",
                  f"Harga terakhir {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry)",
                  f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
+    elif ev["type"] == "replan":
+        o = ev["old"]
+        lines = [f"📐 <b>RENCANA DIPERBARUI</b> · <b>{sym}</b> · {label}",
+                 "Standar baru: SL 1-2x ATR di balik struktur, TP di 1R / 2R / 3R, keluar bertahap 1/3.",
+                 f"▶️ Entry tetap {_f(t['entry'])}",
+                 f"🛑 SL: {_f(o['sl'])} ({_pct(t, o['sl']):+.1f}%) ➜ <b>{_f(t['sl'])}</b> ({_pct(t, t['sl']):+.1f}%)"]
+        for i, (a, b) in enumerate(zip(o["tps"], t["tps"])):
+            lines.append(f"🎯 TP{i + 1}: {_f(a)} ({_pct(t, a):+.1f}%) ➜ <b>{_f(b)}</b> ({_pct(t, b):+.1f}%, R:R 1:{t['tp_rr'][i]:.1f})")
+        if ev.get("price") is not None:
+            lines.append(f"💹 Harga sekarang {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry)")
+        if ev.get("closed"):
+            lines += ["", f"⛔ <b>Harga sekarang sudah melewati SL baru.</b> Sinyal ditutup di harga sekarang "
+                          f"({_pct(t, ev['price']):+.1f}% dari entry). Tidak ada update lanjutan."]
+        else:
+            lines.append("💡 Keluar bertahap: 1/3 di TP1 lalu SL ke entry, 1/3 di TP2 lalu SL ke TP1, sisa di TP3.")
+            lines.append(f"📋 {_status(t)}")
+    elif ev["type"] == "invalid":
+        lines = [f"⛔ <b>SINYAL DIBATALKAN</b> · <b>{sym}</b> · {label}", f"Alasan: {ev['why']}.",
+                 "", "⛔ <b>Pelacakan dihentikan.</b>"]
     else:   # reversed
         lines = [f"🔄 <b>SINYAL BERBALIK ARAH</b> · <b>{sym}</b> · {label}",
                  f"Muncul sinyal baru ke arah sebaliknya. Harga sekarang {_f(ev['price'])} "
@@ -267,3 +290,97 @@ def close_reversed(book: TradeBook, symbol: str, new_direction: str, price: floa
             book.close(t, "berbalik arah", price, now)
             closed = True
     return closed
+
+
+# ---------- pembaruan rencana untuk sinyal lama (sekali jalan) ----------
+PLAN_V = 2
+
+
+def _daily_atr(t: dict, cx=None) -> tuple[float | None, float | None]:
+    """(ATR14 harian dalam %, harga terakhir)."""
+    import pandas as pd
+    from .technicals import atr
+    if t["market"] == "crypto":
+        ex = cx.ex if (cx is not None and cx.name == t.get("exchange")) else None
+        if ex is None:
+            import ccxt
+            ex = getattr(ccxt, t["exchange"])({"enableRateLimit": True, "timeout": 20000})
+            ex.load_markets()
+        rows = ex.fetch_ohlcv(t["data_symbol"], "1d", limit=60) or []
+        df = pd.DataFrame(rows, columns=["ts", "Open", "High", "Low", "Close", "Volume"])
+    else:
+        import yfinance as yf
+        df = yf.download(t["data_symbol"], period="6mo", interval="1d", progress=False, auto_adjust=False)
+        if df is not None and hasattr(df.columns, "levels"):
+            df.columns = df.columns.get_level_values(0)
+    if df is None or len(df) < 20:
+        return None, None
+    df = df.dropna(subset=["High", "Low", "Close"])
+    last = float(df["Close"].iloc[-1])
+    return float(atr(df).iloc[-1]) / last * 100, last
+
+
+def replan(t: dict, atr_pct: float, pcfg: dict) -> dict | None:
+    """Hitung ulang SL/TP sinyal lama dengan standar baru dari ENTRY ASLINYA. Mengubah t."""
+    e, bull = t["entry"], t["direction"] == "bullish"
+    caps = pcfg.get("max_sl_pct", {})
+    cap = float(caps.get(t["market"], 12)) if isinstance(caps, dict) else float(caps or 12)
+    old_risk = abs(e - t["sl"])
+    risk = min(old_risk, 2.0 * atr_pct / 100 * e, cap / 100 * e)
+    if risk <= 0:
+        return None
+    sign = 1 if bull else -1
+    old = {"sl": t["sl"], "tps": list(t["tps"])}
+    rs = list(pcfg.get("tp_r", (1.0, 2.0, 3.0)))
+    t["sl"] = t["sl_initial"] = e - sign * risk
+    t["tps"] = [e + sign * r * risk for r in rs]
+    t["tp_rr"] = rs
+    return old
+
+
+def migrate(book: TradeBook, pcfg: dict, send, cx=None) -> dict:
+    """Sinyal lama (sebelum standar baru) yang BELUM menyentuh TP diperbarui SL/TP-nya, dengan pemberitahuan
+    sebagai balasan sinyal aslinya. Sinyal yang sudah TP1 dibiarkan (sudah dikelola break-even).
+    Sinyal SELL saham IDX (tidak bisa short) dibatalkan."""
+    st = {"diperbarui": 0, "dibatalkan": 0, "tetap": 0, "gagal": 0}
+    now = int(time.time() * 1000)
+    for t in list(book.data["open"]):
+        if t.get("plan_v", 1) >= PLAN_V:
+            continue
+        if t["market"] == "idx" and t["direction"] == "bearish":
+            send(format_event(t, {"type": "invalid", "why": "saham IDX tidak bisa short (hanya sinyal HIGH BUY)",
+                                  "ts": now}, now), t.get("msg_id"))
+            book.close(t, "dibatalkan (IDX tidak bisa short)", None, now)
+            st["dibatalkan"] += 1
+            log.info("PELACAK %s: DIBATALKAN (SELL saham IDX)", t["symbol"])
+            continue
+        if any(t["hit"]):
+            t["plan_v"] = PLAN_V
+            st["tetap"] += 1
+            continue
+        try:
+            atr_pct, last = _daily_atr(t, cx)
+        except Exception as ex:
+            log.warning("Pelacak %s: pembaruan rencana gagal (%s)", t["symbol"], str(ex)[:100])
+            st["gagal"] += 1
+            continue
+        if not atr_pct:
+            st["gagal"] += 1
+            continue
+        old = replan(t, atr_pct, pcfg)
+        if old is None:
+            st["gagal"] += 1
+            continue
+        t["plan_v"], t["plan_ms"], t["checked_ms"] = PLAN_V, now, now
+        bull = t["direction"] == "bullish"
+        past_sl = last is not None and (last <= t["sl"] if bull else last >= t["sl"])
+        send(format_event(t, {"type": "replan", "old": old, "price": last, "ts": now, "closed": past_sl}, now),
+             t.get("msg_id"))
+        st["diperbarui"] += 1
+        if past_sl:
+            book.close(t, "SL rencana baru (harga sudah di luar SL)", last, now)
+            log.info("PELACAK %s: DITUTUP (harga sudah melewati SL rencana baru)", t["symbol"])
+            continue
+        log.info("PELACAK %s: RENCANA DIPERBARUI (SL %+.1f%%, TP1 %+.1f%%)", t["symbol"],
+                 _pct(t, t["sl"]), _pct(t, t["tps"][0]))
+    return st
