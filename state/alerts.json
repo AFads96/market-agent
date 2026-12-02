@@ -118,5 +118,10 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1796091944.7145107
+ },
+ "XPD/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796227773.8855512
  }
 }
