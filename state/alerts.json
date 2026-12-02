@@ -99,6 +99,11 @@
   "direction": "bullish",
   "ts": 1796091947.2847152
  },
+ "SUSHI/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796220580.9688559
+ },
  "UNVR": {
   "conviction": "high",
   "direction": "bullish",
