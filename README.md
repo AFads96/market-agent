@@ -50,24 +50,15 @@ Setiap sinyal disertai rencana trading yang dihitung otomatis (juga digambar di 
 
 | Bagian | Cara menghitung |
 |---|---|
-| **Entry** | Harga sekarang, plus **area entry ideal** saat pullback (BUY) / pantulan (SELL) ke level terdekat dalam 1,5x ATR |
-| **SL** | Di balik support (BUY) / resisten (SELL) terdekat yang berjarak **1x–3x ATR**. Tidak terlalu dekat (kena noise), tidak terlalu jauh (risiko besar) |
-| **TP1 / TP2 / TP3** | Level **Fibonacci** (retracement & extension dari swing 90 hari) dan level struktur (MA20/50/200, high/low 20 hari). TP1 = level pertama dengan **R:R ≥ 1**, TP2 **≥ 2**, TP3 **≥ 3**. Jika tidak ada level yang cukup jauh, dipakai proyeksi kelipatan risiko |
+| **Entry (dieksekusi)** | Harga **saat sinyal dikirim**. Posisi dianggap langsung terbuka, dan pelacak menghitung TP/SL dari harga ini |
+| **Recommended Entry** | Saran harga yang lebih baik: pullback (BUY) / pantulan (SELL) ke level terdekat dalam 1,5x ATR, lengkap dengan R:R jika entry di sana. Hanya saran, tidak memengaruhi pelacakan |
+| **SL** | Di balik support (BUY) / resisten (SELL) terdekat yang berjarak **1x–2x ATR** harian + buffer 0,2x ATR. Tanpa struktur: 1,5x ATR |
+| **TP1 / TP2 / TP3** | **1R / 2R / 3R** (R = jarak entry ke SL). Jika ada level Fibonacci/MA/swing dekat target, TP diletakkan sedikit sebelum level itu |
 | **Ukuran posisi** | Saran ukuran posisi jika risiko maksimal 1% modal per trade |
 
-Target dibatasi volatilitas agar realistis: **TP1 ≤ 4x ATR, TP2 ≤ 6x ATR, TP3 ≤ 8x ATR** dari entry, dan
-jarak antar-TP minimal 0,5R. Target turun > 60% atau naik > 200% dibuang.
-
-**Entry limit (volatilitas tinggi).** Jika SL dari harga sekarang lebih dari **15%** (misalnya koin yang baru
-naik/turun 20% dalam sehari), rencana otomatis memakai **entry limit** di area entry ideal (pullback untuk BUY,
-pantulan untuk SELL), dengan SL, TP1–TP3, dan R:R dihitung ulang dari harga limit itu. Syaratnya, SL dari
-entry limit harus ≤ 15% dan cukup jauh di balik level entry. Pelacak lalu menunggu harga menyentuh entry
-(✅ ENTRY LIMIT TERISI), dan membatalkan sinyal (❎) jika harga sudah mencapai TP1 tanpa menyentuh entry,
-atau entry tidak tercapai dalam 3 hari.
-
-**Sinyal dilewati** jika SL rencana terbaik masih lebih dari **25%**: volatilitas terlalu tinggi untuk dikelola.
-Di log tercatat `DILEWATI SL terlalu lebar`. Semua ambang ini diatur di `config.yaml` → `tracking`.
-Saran manajemen: ambil sebagian profit di TP1, lalu geser SL ke harga entry (break-even).
+**Batas SL per pasar:** crypto 12%, saham AS & IDX 8%, komoditas 7%. Lebih lebar dari batas, sinyal **tidak dikirim**
+(log: `DILEWATI SL terlalu lebar`). Harga saham IDX dibulatkan ke fraksi BEI, saham AS ke $0,01.
+Pengelolaan: keluar 1/3 di TP1 lalu SL ke entry, 1/3 di TP2 lalu SL ke TP1, sisa di TP3. Diatur di `config.yaml` → `trade_plan`.
 
 ### Pelacak sinyal: update TP1 / TP2 / TP3 / SL
 Setiap sinyal yang terkirim dilacak otomatis di setiap putaran bot, memakai candle 15 menit sejak sinyal dikirim.
@@ -75,13 +66,11 @@ Update dikirim sebagai **balasan langsung ke pesan sinyal aslinya** di Telegram.
 
 | Kejadian | Pesan | Lanjut dilacak? |
 |---|---|---|
-| TP1 tersentuh | 🎯 TP1 TERCAPAI + profit %, SL digeser ke **entry (break-even)** | Ya |
-| TP2 tersentuh | 🎯 TP2 TERCAPAI, SL digeser ke **TP1** (mengunci profit) | Ya |
-| TP3 tersentuh | 🏁 Semua target tercapai | **Tidak, sinyal selesai** |
-| SL awal tersentuh | 🛑 STOP LOSS + rugi % | **Tidak, sinyal ditutup** |
-| SL di entry / TP1 tersentuh | 🔒 Keluar di break-even / trailing stop | **Tidak, sinyal ditutup** |
-| Entry limit tersentuh | ✅ ENTRY LIMIT TERISI, sinyal aktif | Ya |
-| Entry limit tidak tercapai (TP1 duluan / 3 hari) | ❎ Sinyal dibatalkan | **Tidak** |
+| TP1 tersentuh | 📷 Foto chart + 🎯 TP1 TERCAPAI, profit %, total profit terkunci, SL digeser ke **entry (break-even)** | Ya |
+| TP2 tersentuh | 📷 Foto chart + 🎯 TP2 TERCAPAI, total profit terkunci, SL digeser ke **TP1** | Ya |
+| TP3 tersentuh | 📷 Foto chart + 🏁 Semua target tercapai, total hasil posisi | **Tidak, sinyal selesai** |
+| SL awal tersentuh | 📷 Foto chart + 🛑 STOP LOSS, rugi %, total hasil posisi | **Tidak, sinyal ditutup** |
+| SL di entry / TP1 tersentuh | 📷 Foto chart + 🔒 Keluar di break-even / trailing stop, total hasil posisi | **Tidak, sinyal ditutup** |
 | Muncul sinyal arah sebaliknya | 🔄 Sinyal berbalik arah | **Tidak, diganti sinyal baru** |
 | 30 hari tanpa TP3/SL | ⌛ Kedaluwarsa | **Tidak** |
 
@@ -123,8 +112,8 @@ Catatan jujur:
 Untuk melihat contoh sinyal dan update TP/SL tanpa menunggu pasar: **Actions → market-agent → Run workflow**,
 pilih **mode: tes-telegram**, lalu **Run workflow**. Bot mengirim (semua diberi label 🧪 TES):
 1. Contoh sinyal dari data BTC saat ini (chart + analisis + rencana trading)
-2. Skenario A: (entry limit terisi →) TP1 → TP2 → TP3, sebagai balasan pesan contoh
-3. Skenario B: SL tersentuh
+2. Skenario A: TP1 → TP2 → TP3 (dengan foto chart), sebagai balasan pesan contoh
+3. Skenario B: SL tersentuh (dengan foto chart)
 
 Mode tes tidak menyimpan apa pun, jadi cooldown dan pelacakan sinyal sungguhan tidak terpengaruh.
 Di komputer sendiri: `python run.py --test-telegram` (tambahkan `--dry-run` untuk mencetak tanpa mengirim).

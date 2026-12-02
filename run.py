@@ -231,10 +231,20 @@ def main():
     tcfg = cfg.get("tracking", {})
     book = tracker.TradeBook()
     if tcfg.get("enabled", True) and not args.no_llm:
-        def send_update(text, reply_to):
+        def send_update(text, reply_to, png=None):
             if args.dry_run:
-                print("[UPDATE]", text, "\n" + "-" * 40)
+                print("[UPDATE]" + (" [+FOTO CHART]" if png else ""), text, "\n" + "-" * 40)
                 return -1
+            if png:   # foto chart + keterangan, sebagai balasan sinyal asli
+                if len(text) <= 1000:
+                    mid = notifier.send_telegram_photo(png, text, reply_to=reply_to)
+                    if mid:
+                        return mid
+                else:
+                    head = text.split("\n")[0]
+                    mid = notifier.send_telegram_photo(png, head, reply_to=reply_to)
+                    if mid:
+                        return notifier.send_telegram(text, reply_to=mid)
             return notifier.send_telegram(text, reply_to=reply_to)
         mg = tracker.migrate(book, cfg.get("trade_plan", {}), send_update, LAST_EXCHANGE)
         if any(mg.values()):
