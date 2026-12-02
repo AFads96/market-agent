@@ -62,19 +62,35 @@ def render(df: pd.DataFrame, title: str, subtitle: str, levels: dict | None = No
     if levels:
         plan = levels.get("plan")
         if plan:   # rencana trading lebih penting daripada support/resisten mentah
-            lines.append(("SL", plan["sl"], "#ff5252", "-", 1.3))
+            hit = plan.get("hit") or [False] * len(plan["tps"])
+            lines.append((plan.get("sl_label", "SL"), plan["sl"], "#ff5252", "-", 1.3))
+            if plan.get("sl_initial") and abs(plan["sl_initial"] - plan["sl"]) > 1e-12:
+                lines.append(("SL awal", plan["sl_initial"], "#ff8a80", ":", 0.9))
             for i, tp in enumerate(plan["tps"], 1):
-                lines.append((f"TP{i}", tp["price"], "#00e676", "-", 1.1))
-            if plan.get("entry_mode") == "limit":
-                lines.append(("Entry limit", plan["entry"], "#90caf9", "--", 1.2))
-            else:
-                lines.append(("Entry ideal", plan["entry_zone"][0], "#90caf9", ":", 1.0))
+                lines.append((f"TP{i}" + (" ✓" if hit[i - 1] else ""), tp["price"], "#00e676",
+                              "-" if not hit[i - 1] else "--", 1.1))
+            if plan.get("show_entry"):
+                lines.append(("Entry", plan["entry"], "#90caf9", "-", 1.2))
+            elif plan.get("zone_rr") and plan.get("entry_zone"):
+                lines.append(("Rec. entry", plan["entry_zone"][0], "#90caf9", ":", 1.0))
         else:
             lines += [("Resisten", levels.get("resistance"), "#ef9a9a", "--", 0.9),
                       ("Support", levels.get("support"), "#80cbc4", "--", 0.9)]
     lines = [ln for ln in lines if ln[1]]
     for name, val, colr, ls, lw in lines:
         axp.axhline(val, color=colr, linestyle=ls, linewidth=lw, alpha=0.85)
+    ev = (levels or {}).get("event")
+    if ev:   # tandai titik kejadian (TP/SL tersentuh) di candle terakhir
+        ep, elabel, ecol = ev[:3]
+        ex_ = len(d) - 1
+        if len(ev) > 3 and ev[3] is not None:   # tanggal kejadian -> posisi candle
+            pos = int(np.searchsorted(pd.DatetimeIndex(d.index).tz_localize(None).normalize().values,
+                                      np.datetime64(pd.Timestamp(ev[3]).tz_localize(None).normalize()), side="left"))
+            ex_ = min(max(pos, 0), len(d) - 1)
+        axp.scatter([ex_], [ep], s=160, marker="*", color=ecol, edgecolor="white", linewidth=0.8, zorder=5)
+        axp.annotate(elabel, (ex_, ep), xytext=(-12, 14 if ecol != "#ff5252" else -18),
+                     textcoords="offset points", ha="right", color=ecol, fontsize=10, fontweight="bold",
+                     bbox=dict(boxstyle="round,pad=0.25", fc=PANEL, ec=ecol, alpha=0.95))
     # Label di sisi kanan, disusun dari bawah ke atas agar tidak saling menimpa.
     y0, y1 = axp.get_ylim()
     gap = (y1 - y0) * 0.045

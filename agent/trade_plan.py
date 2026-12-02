@@ -2,7 +2,9 @@
 
   * SL   : di balik support/resisten terdekat yang berjarak 1x-2x ATR harian + buffer 0,2x ATR
            (jika tidak ada struktur: 1,5x ATR). Dibatasi per pasar (crypto 12%, saham 8%, komoditas 7%).
-           Lebih lebar dari batas -> entry limit di area pullback; masih lebar -> sinyal tidak dikirim.
+           Lebih lebar dari batas -> sinyal tidak dikirim.
+  * Entry: posisi dieksekusi di harga saat sinyal dikirim. Recommended Entry (pullback/pantulan)
+           ditampilkan sebagai saran untuk entry lebih baik, tidak memengaruhi pelacakan.
   * TP   : kelipatan risiko (R) klasik 1R / 2R / 3R. Jika ada level struktur (Fibonacci, MA, swing
            high/low) dekat target (-0,2R s/d +0,3R), TP diletakkan SEDIKIT SEBELUM level itu
            (front-run 0,1x ATR), karena harga sering berbalik tepat sebelum level besar.
@@ -138,23 +140,16 @@ def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_
     zone_ok = ((sl < ze < p) if bull else (p < ze < sl)) and abs(sl / ze - 1) >= max(0.5 * atr, 0.02)
 
     market_sl_pct = (sl / p - 1) * 100
-    mode, entry = "market", p
-    # Entry limit hanya dipakai jika benar-benar memperbaiki: SL dari harga sekarang terlalu lebar,
-    # dan SL dari entry limit <= max_sl_pct.
-    if abs(market_sl_pct) > max_sl_pct and zone_ok and abs(sl / ze - 1) * 100 <= max_sl_pct:
-        mode, entry = "limit", ze
+    mode, entry = "market", p   # selalu dieksekusi di harga saat sinyal dikirim
 
     risk = abs(entry - sl)
     tps = _targets(entry, sl, cands, bull, atr, tuple(pcfg.get("tp_r", (1.0, 2.0, 3.0))),
                    tuple(pcfg.get("snap_window_r", (0.2, 0.3))))
     if tick(entry, market):
         # harga order harus sesuai fraksi bursa. SL dibulatkan menjauh dari entry (tidak lebih sempit
-        # dari hasil hitungan), TP dibulatkan mendekati entry (tereksekusi lebih dulu), entry limit
-        # dibulatkan ke arah harga sekarang (lebih mudah terisi).
+        # dari hasil hitungan), TP ke fraksi terdekat dengan R:R tetap.
         old_risk = abs(entry - sl)
         sl = snap(sl, market, up=not bull)
-        if mode == "limit":
-            entry = snap(entry, market, up=bull)
         k = abs(entry - sl) / old_risk if old_risk else 1   # TP ikut skala risiko baru -> R:R tetap
         out, prev = [], entry
         for v, n in tps:
@@ -193,27 +188,16 @@ def format_html(plan: dict, esc) -> list[str]:
     bull = plan["direction"] == "bullish"
     tf = lambda v: _f(v, "." if plan.get("market") == "idx" else ",")
     z = plan["entry_zone"]
-    if plan.get("entry_mode") == "limit":
-        lines = ["", "📐 <b>Rencana Trading (ENTRY LIMIT)</b>",
-                 f"   ⏳ <b>Entry limit:</b> {tf(plan['entry'])} ({esc(z[1])}), tunggu harga "
-                 f"{'turun' if bull else 'naik'} ke level ini",
-                 f"   ⚠️ <i>Jangan entry di harga sekarang {tf(plan['market_price'])}: SL akan "
-                 f"{plan['market_sl_pct']:+.1f}% (terlalu lebar)</i>",
-                 f"   🛑 <b>SL:</b> {tf(plan['sl'])} ({plan['sl_pct']:+.1f}% dari entry limit)"]
-    else:
-        lines = ["", "📐 <b>Rencana Trading</b>",
-                 f"   ▶️ <b>Entry:</b> {tf(plan['entry'])} (harga sekarang)"
-                 f" · ideal saat {'pullback' if bull else 'pantulan'} ke {tf(z[0])} ({esc(z[1])})",
-                 f"   🛑 <b>SL:</b> {tf(plan['sl'])} ({plan['sl_pct']:+.1f}%)"]
+    lines = ["", "📐 <b>Rencana Trading</b>",
+             f"   ▶️ <b>Entry (dieksekusi):</b> {tf(plan['entry'])}, harga saat sinyal dikirim",
+             f"   🛑 <b>SL:</b> {tf(plan['sl'])} ({plan['sl_pct']:+.1f}%)"]
     for i, tp in enumerate(plan["tps"], 1):
         lines.append(f"   🎯 <b>TP{i}:</b> {tf(tp['price'])} ({tp['pct']:+.1f}%, R:R 1:{tp['rr']:.1f}) · {esc(tp['label'])}")
     if plan.get("zone_rr"):
         zr = plan["zone_rr"]
-        lines.append(f"   🔁 <b>Jika entry di {tf(z[0])}:</b> SL {plan['zone_sl_pct']:+.1f}% · R:R TP1 1:{zr[0]:.1f}"
-                     f" · TP2 1:{zr[1]:.1f} · TP3 1:{zr[2]:.1f}")
+        lines.append(f"   ⭐ <b>Recommended Entry:</b> {tf(z[0])} ({esc(z[1])}, saat {'pullback' if bull else 'pantulan'})"
+                     f" · SL {plan['zone_sl_pct']:+.1f}% · R:R TP1 1:{zr[0]:.1f} · TP2 1:{zr[1]:.1f} · TP3 1:{zr[2]:.1f}")
     tips = ["keluar bertahap: 1/3 di TP1 lalu SL ke entry, 1/3 di TP2 lalu SL ke TP1, sisa di TP3"]
-    if plan.get("entry_mode") == "limit":
-        tips.insert(0, "sinyal aktif setelah harga menyentuh entry limit; dibatalkan otomatis jika tidak tercapai")
     if plan.get("size_pct_for_1pct_risk"):
         tips.append(f"jika risiko maks 1% modal, ukuran posisi ±{plan['size_pct_for_1pct_risk']:.0f}% modal")
     tip = "; ".join(tips)

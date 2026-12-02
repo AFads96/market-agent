@@ -59,7 +59,7 @@ class TradeBook:
             "entry": p["entry"], "sl_initial": p["sl"], "sl": p["sl"], "sl_kind": "awal",
             "tps": [tp["price"] for tp in p["tps"]], "tp_rr": [tp["rr"] for tp in p["tps"]],
             "hit": [False, False, False], "sent_ms": now, "checked_ms": now, "msg_id": msg_id,
-            "entry_mode": p.get("entry_mode", "market"), "filled": p.get("entry_mode", "market") != "limit",
+            "entry_mode": "market", "filled": True,   # dieksekusi di harga saat sinyal dikirim
             "plan_v": PLAN_V,
         })
 
@@ -164,6 +164,36 @@ def _status(t: dict, snap: dict | None = None) -> str:
     return head + " · ".join(parts) + f" · 🛑 SL {_f(sl)}"
 
 
+def total_result(t: dict, ev: dict) -> float | None:
+    """Total hasil posisi (%) dengan keluar bertahap 1/3 di setiap TP. Sisa posisi dihitung di harga kejadian."""
+    hit = (ev.get("snap") or {}).get("hit") or t["hit"]
+    tp_pct = [_pct(t, p) for p in t["tps"]]
+    done = [tp_pct[i] for i, h in enumerate(hit) if h]
+    if ev["type"] == "tp":
+        return sum(done) / 3 if len(done) < 3 else sum(tp_pct) / 3
+    if ev.get("price") is None:
+        return None
+    rest = (3 - len(done)) / 3
+    return sum(done) / 3 + rest * _pct(t, ev["price"])
+
+
+def _total_line(t: dict, ev: dict) -> str | None:
+    tot = total_result(t, ev)
+    if tot is None:
+        return None
+    n = sum((ev.get("snap") or {}).get("hit") or t["hit"])
+    icon = "💰" if tot > 0 else "📉" if tot < 0 else "⚖️"
+    if ev["type"] == "tp" and ev["n"] < 3:
+        return f"{icon} <b>Total profit terkunci: {tot:+.2f}%</b> (keluar 1/3 di {', '.join(f'TP{i + 1}' for i in range(n))})"
+    if ev["type"] == "sl" and ev["kind"] == "awal":
+        return f"{icon} <b>Total hasil posisi: {tot:+.2f}%</b> (seluruh posisi keluar di SL)"
+    return f"{icon} <b>Total hasil posisi: {tot:+.2f}%</b> (1/3 per TP tercapai + sisa posisi di {_f_any(t, ev['price'])})"
+
+
+def _f_any(t: dict, v: float) -> str:
+    return _fp(v, "." if t.get("market") == "idx" else ",")
+
+
 def format_event(t: dict, ev: dict, now_ms: int) -> str:
     _f = lambda v: _fp(v, "." if t.get("market") == "idx" else ",")
     label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
@@ -175,13 +205,15 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
                  f"Target {_f(ev['price'])} tersentuh {_when(ev['ts'])}",
                  f"📈 <b>{_pct(t, ev['price']):+.1f}%</b> dari entry {_f(t['entry'])} (R:R 1:{t['tp_rr'][n - 1]:.1f})"]
         if n == 3:
-            lines += ["💡 Tutup sisa 1/3 posisi.", "", "🏁 <b>Semua target tercapai. Sinyal selesai.</b>",
+            lines += ["💡 Tutup sisa 1/3 posisi.", _total_line(t, ev), "",
+                      "🏁 <b>Semua target tercapai. Sinyal selesai.</b>",
                       "Tidak ada update lanjutan untuk sinyal ini."]
         else:
             if ev.get("new_sl"):
                 lines.append(f"🔒 SL digeser ke {ev['new_sl'][1]}: <b>{_f(ev['new_sl'][0])}</b>")
             lines.append("💡 " + ("Tutup 1/3 posisi, sisakan 2/3 untuk TP2 & TP3." if n == 1
                                   else "Tutup 1/3 posisi lagi, sisakan 1/3 terakhir untuk TP3."))
+            lines.append(_total_line(t, ev))
             lines.append(f"📋 {_status(t, ev.get('snap'))}")
     elif ev["type"] == "sl":
         pct = _pct(t, ev["price"])
@@ -194,7 +226,8 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
         else:
             head = "🔒 <b>KELUAR DI TRAILING STOP</b> (SL di TP1 tersentuh)"
             res = f"📈 Sisa posisi keluar di <b>{pct:+.1f}%</b>, setelah TP1 ✅ dan TP2 ✅ tercapai"
-        lines = [f"{head} · <b>{sym}</b> · {label}", f"SL {_f(ev['price'])} tersentuh {_when(ev['ts'])}", res]
+        lines = [f"{head} · <b>{sym}</b> · {label}", f"SL {_f(ev['price'])} tersentuh {_when(ev['ts'])}", res,
+                 _total_line(t, ev)]
         if ev.get("same_bar_tp"):
             lines.append("<i>Catatan: TP dan SL tersentuh dalam candle 15 menit yang sama; dianggap SL lebih dulu.</i>")
         lines += ["", "⛔ <b>Sinyal ditutup.</b> Tidak ada update lanjutan untuk sinyal ini."]
@@ -212,7 +245,7 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
         lines = [f"⌛ <b>SINYAL KEDALUWARSA</b> · <b>{sym}</b> · {label}",
                  f"Sudah {ev['days']} hari tanpa menyentuh TP3 atau SL.",
                  f"Harga terakhir {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry)",
-                 f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
+                 _total_line(t, ev), f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
     elif ev["type"] == "replan":
         o = ev["old"]
         lines = [f"📐 <b>RENCANA DIPERBARUI</b> · <b>{sym}</b> · {label}",
@@ -236,14 +269,15 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
         lines = [f"🔄 <b>SINYAL BERBALIK ARAH</b> · <b>{sym}</b> · {label}",
                  f"Muncul sinyal baru ke arah sebaliknya. Harga sekarang {_f(ev['price'])} "
                  f"({_pct(t, ev['price']):+.1f}% dari entry).",
-                 f"📋 {_status(t)}", "", "⛔ <b>Sinyal lama ditutup.</b> Lihat sinyal baru."]
+                 _total_line(t, ev), f"📋 {_status(t)}", "", "⛔ <b>Sinyal lama ditutup.</b> Lihat sinyal baru."]
     lines.append(f"<i>⏱️ {age} sejak sinyal dikirim</i>")
-    return "\n".join(lines)
+    return "\n".join(x for x in lines if x is not None)
 
 
 # ---------- putaran pelacakan ----------
-def run(book: TradeBook, cfg: dict, send, cx=None) -> dict:
-    """send(text, reply_to) -> message_id|None. Mengembalikan ringkasan untuk log."""
+def run(book: TradeBook, cfg: dict, send, cx=None, charts: bool = True) -> dict:
+    """send(text, reply_to, png=None) -> message_id|None. Update TP/SL dikirim bersama foto chart.
+    Mengembalikan ringkasan untuk log."""
     stats = {"dicek": 0, "update": 0, "ditutup": 0, "gagal": 0}
     now = int(time.time() * 1000)
     for t in list(book.data["open"]):
@@ -266,7 +300,8 @@ def run(book: TradeBook, cfg: dict, send, cx=None) -> dict:
             events = [{"type": "expired", "price": last_price, "days": cfg.get("max_days", 30), "ts": now}]
         for ev in events:
             text = format_event(t, ev, now)
-            send(text, t.get("msg_id"))
+            png = event_chart(t, ev, cx) if charts and ev["type"] in ("tp", "sl") else None
+            send(text, t.get("msg_id"), png)
             stats["update"] += 1
             log.info("PELACAK %s: %s%s", t["symbol"], ev["type"].upper(), f" {ev['n']}" if ev.get("n") else
                      f" ({ev.get('kind', '')})")
@@ -296,28 +331,71 @@ def close_reversed(book: TradeBook, symbol: str, new_direction: str, price: floa
 PLAN_V = 2
 
 
-def _daily_atr(t: dict, cx=None) -> tuple[float | None, float | None]:
-    """(ATR14 harian dalam %, harga terakhir)."""
+def daily_df(t: dict, cx=None, days: int = 200):
+    """OHLCV harian (index tanggal) untuk chart & ATR."""
     import pandas as pd
-    from .technicals import atr
     if t["market"] == "crypto":
         ex = cx.ex if (cx is not None and cx.name == t.get("exchange")) else None
         if ex is None:
             import ccxt
             ex = getattr(ccxt, t["exchange"])({"enableRateLimit": True, "timeout": 20000})
             ex.load_markets()
-        rows = ex.fetch_ohlcv(t["data_symbol"], "1d", limit=60) or []
+        rows = ex.fetch_ohlcv(t["data_symbol"], "1d", limit=min(days, 300)) or []
         df = pd.DataFrame(rows, columns=["ts", "Open", "High", "Low", "Close", "Volume"])
+        df.index = pd.to_datetime(df["ts"], unit="ms")
+        df = df.drop(columns="ts")
     else:
         import yfinance as yf
-        df = yf.download(t["data_symbol"], period="6mo", interval="1d", progress=False, auto_adjust=False)
+        df = yf.download(t["data_symbol"], period="1y", interval="1d", progress=False, auto_adjust=False)
         if df is not None and hasattr(df.columns, "levels"):
             df.columns = df.columns.get_level_values(0)
+    if df is None or not len(df):
+        return None
+    return df.dropna(subset=["Open", "High", "Low", "Close"])
+
+
+def _daily_atr(t: dict, cx=None) -> tuple[float | None, float | None]:
+    """(ATR14 harian dalam %, harga terakhir)."""
+    from .technicals import atr
+    df = daily_df(t, cx, 60)
     if df is None or len(df) < 20:
         return None, None
-    df = df.dropna(subset=["High", "Low", "Close"])
     last = float(df["Close"].iloc[-1])
     return float(atr(df).iloc[-1]) / last * 100, last
+
+
+def event_chart(t: dict, ev: dict, cx=None, df=None) -> bytes | None:
+    """Foto chart untuk update TP/SL: candle harian + MA + RSI/MACD, garis Entry/SL/TP, titik kejadian."""
+    try:
+        from . import chart
+        df = daily_df(t, cx) if df is None else df
+        if df is None or len(df) < 30:
+            return None
+        import pandas as pd
+        snap = ev.get("snap") or {"hit": t["hit"], "sl": t["sl"]}
+        label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
+        if ev["type"] == "tp":
+            what, col = f"TP{ev['n']} TERCAPAI", "#00e676"
+            mark = f"TP{ev['n']} {_pct(t, ev['price']):+.1f}%"
+        else:
+            what = {"awal": "STOP LOSS", "break-even": "KELUAR BREAK-EVEN"}.get(ev["kind"], "TRAILING STOP")
+            col = "#ff5252" if ev["kind"] == "awal" else "#ffb74d"
+            mark = {"awal": "SL", "break-even": "Break-even"}.get(ev["kind"], "Trailing stop") + \
+                f" {_pct(t, ev['price']):+.1f}%"
+        tot = total_result(t, ev)
+        sub = (f"{label} · entry {_f_any(t, t['entry'])} · {mark}"
+               + (f" · total posisi {tot:+.2f}%" if tot is not None else "")
+               + f" · {_when(ev['ts'])}")
+        plan = {"sl": snap["sl"] if ev["type"] == "tp" else ev["price"], "sl_initial": t.get("sl_initial"),
+                "tps": [{"price": p} for p in t["tps"]], "hit": snap["hit"], "entry": t["entry"], "show_entry": True,
+                "sl_label": "SL" if t.get("sl_kind", "awal") == "awal" and ev["type"] == "tp" and not any(snap["hit"])
+                else ("SL" if ev["type"] == "sl" else "SL baru")}
+        when = pd.Timestamp(ev["ts"], unit="ms")
+        return chart.render(df, f"{t['symbol']} · {what}", sub,
+                            {"plan": plan, "event": (ev["price"], mark, col, when)}, bars=120)
+    except Exception as e:
+        log.warning("Chart update %s gagal: %s", t["symbol"], str(e)[:120])
+        return None
 
 
 def replan(t: dict, atr_pct: float, pcfg: dict) -> dict | None:

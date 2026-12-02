@@ -81,10 +81,14 @@ def run(cfg: dict, dry_run: bool = False) -> None:
                                    pcfg=cfg.get("trade_plan", {}))
     sig["plan"]["market"] = a.market
 
-    def send(text: str, reply_to=None):
+    def send(text: str, reply_to=None, png=None):
         if dry_run:
-            print(text, "\n" + "-" * 40)
+            print(("[+FOTO CHART] " if png else "") + text, "\n" + "-" * 40)
             return -1
+        if png and len(text) <= 1000:
+            mid = notifier.send_telegram_photo(png, text, reply_to=reply_to)
+            if mid:
+                return mid
         return notifier.send_telegram(text, reply_to=reply_to)
 
     # 1) sinyal contoh: chart + analisis
@@ -105,21 +109,21 @@ def run(cfg: dict, dry_run: bool = False) -> None:
                   "conviction": sig["conviction"], "entry": p["entry"], "sl_initial": p["sl"], "sl": p["sl"],
                   "sl_kind": "awal", "tps": [x["price"] for x in p["tps"]], "tp_rr": [x["rr"] for x in p["tps"]],
                   "hit": [False] * 3, "sent_ms": now - 10 * tracker.TF_MS, "checked_ms": now - 10 * tracker.TF_MS,
-                  "entry_mode": p.get("entry_mode", "market"), "filled": p.get("entry_mode") != "limit"}
+                  "entry_mode": "market", "filled": True}
     tcfg = cfg.get("tracking", {})
     start = now - 8 * tracker.TF_MS
 
-    # skenario A: (entry limit terisi) -> TP1 -> TP2 -> TP3
+    # skenario A: TP1 -> TP2 -> TP3 (setiap update disertai foto chart)
     tA = copy.deepcopy(base_trade)
-    path = ([p["entry"]] if not tA["filled"] else []) + [x["price"] for x in p["tps"]]
-    for ev in tracker.walk(tA, _bars_through(path, start), tcfg):
-        send("🧪 <b>TES · Skenario A</b>\n" + tracker.format_event(tA, ev, now), reply_to=anchor)
+    for ev in tracker.walk(tA, _bars_through([x["price"] for x in p["tps"]], start), tcfg):
+        send("🧪 <b>TES · Skenario A</b>\n" + tracker.format_event(tA, ev, now), reply_to=anchor,
+             png=tracker.event_chart(tA, ev, df=cand["df"]))
 
-    # skenario B: (entry limit terisi) -> langsung SL
+    # skenario B: langsung SL
     tB = copy.deepcopy(base_trade)
-    path = ([p["entry"]] if not tB["filled"] else []) + [p["sl"]]
-    for ev in tracker.walk(tB, _bars_through(path, start), tcfg):
-        send("🧪 <b>TES · Skenario B</b>\n" + tracker.format_event(tB, ev, now), reply_to=anchor)
+    for ev in tracker.walk(tB, _bars_through([p["sl"]], start), tcfg):
+        send("🧪 <b>TES · Skenario B</b>\n" + tracker.format_event(tB, ev, now), reply_to=anchor,
+             png=tracker.event_chart(tB, ev, df=cand["df"]))
 
     send("🧪 <b>Tes selesai.</b> Semua pesan di atas hanya contoh. Pelacakan dan cooldown sinyal "
          "sungguhan tidak terpengaruh.", reply_to=anchor)

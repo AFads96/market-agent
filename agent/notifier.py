@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 import logging
 import os
 
@@ -86,13 +87,15 @@ def send_telegram(text: str, reply_to: int | None = None) -> int | None:
         return -1
 
 
-def send_telegram_photo(png: bytes, caption: str) -> int | None:
+def send_telegram_photo(png: bytes, caption: str, reply_to: int | None = None) -> int | None:
     """Kirim gambar chart. Mengembalikan message_id (untuk dibalas dengan analisis lengkap)."""
     token, chat = _creds()
     if not token or not chat:
         return None
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto",
-                      data={"chat_id": chat, "caption": caption[:1000], "parse_mode": "HTML"},
+    data = {"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"}
+    if reply_to:
+        data["reply_parameters"] = json.dumps({"message_id": reply_to, "allow_sending_without_reply": True})
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", data=data,
                       files={"photo": ("chart.png", png, "image/png")}, timeout=60)
     if not r.ok:
         log.error("Telegram foto error %s: %s", r.status_code, r.text[:200])
@@ -119,5 +122,4 @@ def _plan_line(plan: dict | None) -> str:
     from .fmt import price
     _f = lambda v: price(v, "." if plan.get("market") == "idx" else ",")
     tps = " · ".join(f"TP{i} {_f(tp['price'])}" for i, tp in enumerate(plan["tps"], 1))
-    head = f"\n⏳ Entry limit {_f(plan['entry'])} · " if plan.get("entry_mode") == "limit" else "\n"
-    return f"{head}🛑 SL {_f(plan['sl'])} · {tps}"
+    return f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · {tps}"
