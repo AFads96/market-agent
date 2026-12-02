@@ -129,9 +129,18 @@ tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 a
   move_sl_to_entry_after_tp1: true   # setelah TP1, SL digeser ke entry (break-even)
   move_sl_to_tp1_after_tp2: true     # setelah TP2, SL digeser ke TP1 (mengunci profit)
   max_days: 30                       # berhenti melacak jika 30 hari belum menyentuh TP3/SL
-  max_sl_pct: 15                     # SL dari harga sekarang > 15% -> rencana pakai ENTRY LIMIT di area ideal
   limit_fill_days: 3                 # entry limit tidak tersentuh dalam 3 hari -> sinyal dibatalkan
-  skip_sl_over_pct: 25               # SL rencana terbaik masih > 25% -> sinyal TIDAK dikirim (terlalu berisiko)
+
+trade_plan:                        # standar SL/TP ala trader profesional
+  sl_atr: [1.0, 2.0]               # SL di balik support/resisten yang berjarak 1x-2x ATR harian
+  sl_buffer_atr: 0.2               # + buffer 0,2x ATR di balik level (hindari stop hunt)
+  tp_r: [1.0, 2.0, 3.0]            # TP1/TP2/TP3 = 1R/2R/3R (R = jarak entry ke SL)
+  snap_window_r: [0.2, 0.3]        # level Fibonacci/MA/swing dalam -0,2R..+0,3R dari target dipakai sebagai TP
+  max_sl_pct:                      # batas SL per pasar. Lebih lebar -> entry limit; masih lebar -> tidak dikirim
+    crypto: 12
+    us: 8
+    idx: 8
+    commodity: 7
 
 alerts:
   cooldown_hours: 12                    # jangan kirim alert yang sama untuk aset yang sama dalam X jam

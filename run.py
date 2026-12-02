@@ -236,6 +236,10 @@ def main():
                 print("[UPDATE]", text, "\n" + "-" * 40)
                 return -1
             return notifier.send_telegram(text, reply_to=reply_to)
+        mg = tracker.migrate(book, cfg.get("trade_plan", {}), send_update, LAST_EXCHANGE)
+        if any(mg.values()):
+            log.info("Pembaruan rencana sinyal lama: %d diperbarui, %d dibatalkan, %d tetap (sudah TP), %d gagal",
+                     mg["diperbarui"], mg["dibatalkan"], mg["tetap"], mg["gagal"])
         st = tracker.run(book, tcfg, send_update, LAST_EXCHANGE)
         log.info("Pelacak sinyal: %d dicek, %d update terkirim, %d ditutup, %d gagal ambil data",
                  st["dicek"], st["update"], st["ditutup"], st["gagal"])
@@ -300,13 +304,12 @@ def main():
         cand = by_sym[s["symbol"]]
         try:
             s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
-                                         max_sl_pct=cfg.get("tracking", {}).get("max_sl_pct", 15))
+                                         market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
             if s["plan"]:
-                s["plan"]["market"] = cand["asset"].market
-                skip = cfg.get("tracking", {}).get("skip_sl_over_pct", 25)
-                if skip and abs(s["plan"]["sl_pct"]) > skip:
-                    log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > %s%%, volatilitas terlalu tinggi)",
-                             s["symbol"], label, s["plan"]["sl_pct"], skip)
+                cap = s["plan"]["max_sl_pct"]
+                if abs(s["plan"]["sl_pct"]) > cap + 1e-9:
+                    log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > batas %s%% pasar %s)",
+                             s["symbol"], label, s["plan"]["sl_pct"], f"{cap:g}", cand["asset"].market)
                     continue
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
