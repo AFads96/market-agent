@@ -119,7 +119,8 @@ charts:
   bars: 120                     # jumlah candle harian yang ditampilkan
 
 signal_rules:                    # sinyal apa yang boleh dikirim per pasar
-  idx: {directions: [bullish], convictions: [high]}   # saham IDX: hanya HIGH BUY (tidak ada short selling)
+  idx: {directions: [bullish], convictions: [high],    # saham IDX: hanya HIGH BUY (tidak ada short selling)
+        require_ok: [Smart money]}                     # + Smart money (akumulasi/asing) WAJIB ✅, tidak cukup Volume saja
   us: {directions: [bullish, bearish], convictions: [high, low]}
   commodity: {directions: [bullish, bearish], convictions: [high, low]}
   crypto: {directions: [bullish, bearish], convictions: [high, low]}

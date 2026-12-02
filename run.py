@@ -278,6 +278,14 @@ def main():
                      "/".join(x.upper() for x in r.get("convictions", [])),
                      "/".join("BUY" if d == "bullish" else "SELL" for d in r.get("directions", [])))
             s["conviction"] = "skip"
+        elif r and s.get("conviction") in ("high", "low") and r.get("require_ok"):
+            res = s.get("confluence") or {}
+            okmap = {name: ok for name, ok, *_ in res.get("checks", [])}
+            miss = [n for n in r["require_ok"] if okmap.get(n) is not True]
+            if miss:
+                log.info("DIBUANG aturan pasar %s: %s %s %s (%s wajib ✅)", c["asset"].market, s["symbol"],
+                         s["conviction"].upper(), "BUY" if s["direction"] == "bullish" else "SELL", ", ".join(miss))
+                s["conviction"] = "skip"
 
     allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
     picks = [s for s in signals if s.get("conviction") in allowed and s.get("symbol") in by_sym
