@@ -9,18 +9,18 @@
    "direction": "bearish",
    "conviction": "low",
    "entry": 0.003157,
-   "sl_initial": 0.00400039,
-   "sl": 0.00400039,
+   "sl_initial": 0.00353584,
+   "sl": 0.00353584,
    "sl_kind": "awal",
    "tps": [
-    0.00231361,
-    0.0014702199999999995,
-    0.0012628000000000001
+    0.00277816,
+    0.00239932,
+    0.0020204800000000003
    ],
    "tp_rr": [
     1.0,
     2.0,
-    2.2459360438231415
+    3.0
    ],
    "hit": [
     false,
@@ -28,8 +28,10 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796176800000,
-   "msg_id": 61
+   "checked_ms": 1796184000000,
+   "msg_id": 61,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "a9196770",
@@ -59,8 +61,9 @@
     false
    ],
    "sent_ms": 1796046010343,
-   "checked_ms": 1796176800000,
-   "msg_id": 63
+   "checked_ms": 1796184000000,
+   "msg_id": 63,
+   "plan_v": 2
   },
   {
    "id": "e9441bff",
@@ -71,18 +74,18 @@
    "direction": "bullish",
    "conviction": "high",
    "entry": 1690.0,
-   "sl_initial": 1531.31,
-   "sl": 1531.31,
+   "sl_initial": 1587.8813299391502,
+   "sl": 1587.8813299391502,
    "sl_kind": "awal",
    "tps": [
-    1994.6,
-    2184.9,
-    2395.0
+    1792.1186700608498,
+    1894.2373401216998,
+    1996.3560101825497
    ],
    "tp_rr": [
-    1.919465624803074,
-    3.118659020732245,
-    4.442623983867917
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -90,10 +93,12 @@
     false
    ],
    "sent_ms": 1796089274176,
-   "checked_ms": 1796115600000,
+   "checked_ms": 1796184162697,
    "msg_id": 66,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "6d8cf30c",
@@ -108,14 +113,14 @@
    "sl": 16335.4,
    "sl_kind": "awal",
    "tps": [
-    18037.5,
-    18931.35,
-    20203.95
+    17864.6,
+    18629.2,
+    19393.800000000003
    ],
    "tp_rr": [
-    1.226131310489144,
-    2.395173947161912,
-    4.059573633272298
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -123,76 +128,12 @@
     false
    ],
    "sent_ms": 1796089277068,
-   "checked_ms": 1796115600000,
+   "checked_ms": 1796184162697,
    "msg_id": 68,
    "entry_mode": "market",
-   "filled": true
-  },
-  {
-   "id": "1f0725e2",
-   "symbol": "CTRA",
-   "market": "idx",
-   "data_symbol": "CTRA.JK",
-   "exchange": null,
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 460.0,
-   "sl_initial": 500.44,
-   "sl": 500.44,
-   "sl_kind": "awal",
-   "tps": [
-    406.96000000000004,
-    339.48999999999995,
-    265.0
-   ],
-   "tp_rr": [
-    1.311572700296735,
-    2.979970326409497,
-    4.821958456973294
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796089279883,
-   "checked_ms": 1796115600000,
-   "msg_id": 70,
-   "entry_mode": "market",
-   "filled": true
-  },
-  {
-   "id": "ece18ee7",
-   "symbol": "BSSR",
-   "market": "idx",
-   "data_symbol": "BSSR.JK",
-   "exchange": null,
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 4800.0,
-   "sl_initial": 5038.06,
-   "sl": 5038.06,
-   "sl_kind": "awal",
-   "tps": [
-    4478.2,
-    4200.0,
-    3846.3999999999996
-   ],
-   "tp_rr": [
-    1.3517600604889508,
-    2.5203730152062462,
-    4.005712845501129
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796089282609,
-   "checked_ms": 1796115600000,
-   "msg_id": 72,
-   "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "adc1843c",
@@ -203,18 +144,18 @@
    "direction": "bearish",
    "conviction": "high",
    "entry": 43.01,
-   "sl_initial": 47.515,
-   "sl": 47.515,
+   "sl_initial": 46.0207,
+   "sl": 46.0207,
    "sl_kind": "awal",
    "tps": [
-    31.590620635986326,
-    20.827250724792478,
-    19.96291981971359
+    39.9993,
+    36.9886,
+    33.9779
    ],
    "tp_rr": [
-    2.5348233882383275,
-    4.924028695939513,
-    5.115889052227835
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -222,10 +163,12 @@
     false
    ],
    "sent_ms": 1796090769790,
-   "checked_ms": 1796175900000,
+   "checked_ms": 1796184162697,
    "msg_id": 74,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "95199ecf",
@@ -255,10 +198,12 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 77,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "bde53d55",
@@ -269,18 +214,18 @@
    "direction": "bullish",
    "conviction": "low",
    "entry": 137.92,
-   "sl_initial": 112.365,
-   "sl": 112.365,
+   "sl_initial": 126.88639999999998,
+   "sl": 126.88639999999998,
    "sl_kind": "awal",
    "tps": [
-    163.47499999999997,
-    189.02999999999997,
-    209.19705599999998
+    148.9536,
+    159.98719999999997,
+    171.02079999999998
    ],
    "tp_rr": [
-    0.9999999999999994,
+    1.0,
     2.0,
-    2.7891628252788108
+    3.0
    ],
    "hit": [
     false,
@@ -288,10 +233,12 @@
     false
    ],
    "sent_ms": 1796091947284,
-   "checked_ms": 1796157900000,
+   "checked_ms": 1796184162697,
    "msg_id": 79,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "dfb5283b",
@@ -302,18 +249,18 @@
    "direction": "bearish",
    "conviction": "low",
    "entry": 331.63,
-   "sl_initial": 407.226,
-   "sl": 407.226,
+   "sl_initial": 358.1604,
+   "sl": 358.1604,
    "sl_kind": "awal",
    "tps": [
-    256.034,
-    180.438,
-    132.65200000000002
+    305.0996,
+    278.5692,
+    252.03879999999998
    ],
    "tp_rr": [
     1.0,
     2.0,
-    2.632123392772104
+    3.0
    ],
    "hit": [
     false,
@@ -321,10 +268,12 @@
     false
    ],
    "sent_ms": 1796091951060,
-   "checked_ms": 1796157900000,
+   "checked_ms": 1796184162697,
    "msg_id": 81,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "0411300d",
@@ -335,18 +284,18 @@
    "direction": "bullish",
    "conviction": "high",
    "entry": 121.69,
-   "sl_initial": 104.854,
-   "sl": 104.854,
+   "sl_initial": 107.0872,
+   "sl": 107.0872,
    "sl_kind": "awal",
    "tps": [
-    150.03,
-    167.05268,
-    182.216
+    136.2928,
+    150.8956,
+    165.4984
    ],
    "tp_rr": [
-    1.6832976954145882,
-    2.694385839866953,
-    3.5950344499881215
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -354,10 +303,12 @@
     false
    ],
    "sent_ms": 1796136264375,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 83,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "28d7c2bf",
@@ -372,14 +323,14 @@
    "sl": 37.4184,
    "sl_kind": "awal",
    "tps": [
-    33.550126,
-    31.451,
-    28.782952
+    34.1736,
+    32.5512,
+    30.928800000000003
    ],
    "tp_rr": [
-    1.384291173570021,
-    2.678131163708088,
-    4.3226380670611455
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -387,10 +338,12 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 85,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "44dc891a",
@@ -405,14 +358,14 @@
    "sl": 0.0455763,
    "sl_kind": "awal",
    "tps": [
-    0.0602476,
-    0.0628233,
-    0.06914999999999999
+    0.051815700000000006,
+    0.05493540000000001,
+    0.05805510000000001
    ],
    "tp_rr": [
-    3.7027919351219616,
-    4.528416193864789,
-    6.556399653812856
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -420,10 +373,12 @@
     false
    ],
    "sent_ms": 1796136269958,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 87,
    "entry_mode": "limit",
-   "filled": false
+   "filled": false,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "5aaa7784",
@@ -434,18 +389,18 @@
    "direction": "bullish",
    "conviction": "low",
    "entry": 224.47,
-   "sl_initial": 193.308,
-   "sl": 193.308,
+   "sl_initial": 197.5336,
+   "sl": 197.5336,
    "sl_kind": "awal",
    "tps": [
-    266.84353999999996,
-    302.13,
-    346.98008
+    251.4064,
+    278.3428,
+    305.2792
    ],
    "tp_rr": [
-    1.3597824273153185,
-    2.492137860214363,
-    3.9313933637122123
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -453,10 +408,12 @@
     false
    ],
    "sent_ms": 1796144975243,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 89,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "4ea84cdc",
@@ -467,18 +424,18 @@
    "direction": "bullish",
    "conviction": "low",
    "entry": 179.7,
-   "sl_initial": 163.56,
-   "sl": 163.56,
+   "sl_initial": 165.32399999999998,
+   "sl": 165.32399999999998,
    "sl_kind": "awal",
    "tps": [
-    212.94000244140625,
-    221.01000244140624,
-    229.08000244140624
+    194.076,
+    208.452,
+    222.82799999999997
    ],
    "tp_rr": [
-    2.059479705167676,
-    2.559479705167676,
-    3.059479705167676
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -486,10 +443,12 @@
     false
    ],
    "sent_ms": 1796144981462,
-   "checked_ms": 1796157900000,
+   "checked_ms": 1796184162697,
    "msg_id": 91,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "99022f6d",
@@ -500,18 +459,18 @@
    "direction": "bearish",
    "conviction": "low",
    "entry": 102.24,
-   "sl_initial": 118.588,
-   "sl": 118.588,
+   "sl_initial": 114.5088,
+   "sl": 114.5088,
    "sl_kind": "awal",
    "tps": [
-    56.14816000000002,
-    47.97416000000002,
-    40.896
+    89.9712,
+    77.7024,
+    65.4336
    ],
    "tp_rr": [
-    2.819417665769512,
-    3.319417665769512,
-    3.7523856129190114
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -519,10 +478,12 @@
     false
    ],
    "sent_ms": 1796166559132,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 93,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "1601ec21",
@@ -533,18 +494,18 @@
    "direction": "bearish",
    "conviction": "low",
    "entry": 0.1873,
-   "sl_initial": 0.213361,
-   "sl": 0.213361,
+   "sl_initial": 0.209776,
+   "sl": 0.209776,
    "sl_kind": "awal",
    "tps": [
-    0.1513,
-    0.09224879999999996,
-    0.07921829999999996
+    0.164824,
+    0.142348,
+    0.11987199999999999
    ],
    "tp_rr": [
-    1.3813744675952575,
-    3.6472583553969544,
-    4.147258355396954
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -552,10 +513,12 @@
     false
    ],
    "sent_ms": 1796166562111,
-   "checked_ms": 1796176800000,
+   "checked_ms": 1796184000000,
    "msg_id": 95,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
   },
   {
    "id": "618336fa",
@@ -570,14 +533,14 @@
    "sl": 2507.4,
    "sl_kind": "awal",
    "tps": [
-    2697.36,
-    2860.0,
-    3066.7200000000003
+    2692.6,
+    2785.2,
+    2877.7999999999997
    ],
    "tp_rr": [
-    1.0514038876889873,
-    2.807775377969765,
-    5.040172786177114
+    1.0,
+    2.0,
+    3.0
    ],
    "hit": [
     false,
@@ -585,10 +548,46 @@
     false
    ],
    "sent_ms": 1796177377905,
-   "checked_ms": 1796177377905,
+   "checked_ms": 1796184162697,
    "msg_id": 97,
    "entry_mode": "market",
-   "filled": true
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697
+  },
+  {
+   "id": "7a2d923a",
+   "symbol": "BMRI",
+   "market": "idx",
+   "data_symbol": "BMRI.JK",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "high",
+   "entry": 4100.0,
+   "sl_initial": 3954.86,
+   "sl": 3954.86,
+   "sl_kind": "awal",
+   "tps": [
+    4245.139999999999,
+    4390.28,
+    4535.42
+   ],
+   "tp_rr": [
+    0.9999999999999969,
+    2.0,
+    3.000000000000003
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796184187543,
+   "checked_ms": 1796184187543,
+   "msg_id": 116,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2
   }
  ],
  "closed": [
@@ -625,6 +624,78 @@
    "closed_reason": "SL awal",
    "closed_price": 0.618616,
    "closed_ms": 1796083200000
+  },
+  {
+   "id": "1f0725e2",
+   "symbol": "CTRA",
+   "market": "idx",
+   "data_symbol": "CTRA.JK",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 460.0,
+   "sl_initial": 500.44,
+   "sl": 500.44,
+   "sl_kind": "awal",
+   "tps": [
+    406.96000000000004,
+    339.48999999999995,
+    265.0
+   ],
+   "tp_rr": [
+    1.311572700296735,
+    2.979970326409497,
+    4.821958456973294
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089279883,
+   "checked_ms": 1796115600000,
+   "msg_id": 70,
+   "entry_mode": "market",
+   "filled": true,
+   "closed_reason": "dibatalkan (IDX tidak bisa short)",
+   "closed_price": null,
+   "closed_ms": 1796184162697
+  },
+  {
+   "id": "ece18ee7",
+   "symbol": "BSSR",
+   "market": "idx",
+   "data_symbol": "BSSR.JK",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 4800.0,
+   "sl_initial": 5038.06,
+   "sl": 5038.06,
+   "sl_kind": "awal",
+   "tps": [
+    4478.2,
+    4200.0,
+    3846.3999999999996
+   ],
+   "tp_rr": [
+    1.3517600604889508,
+    2.5203730152062462,
+    4.005712845501129
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089282609,
+   "checked_ms": 1796115600000,
+   "msg_id": 72,
+   "entry_mode": "market",
+   "filled": true,
+   "closed_reason": "dibatalkan (IDX tidak bisa short)",
+   "closed_price": null,
+   "closed_ms": 1796184162697
   }
  ]
 }

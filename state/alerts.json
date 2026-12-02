@@ -14,6 +14,11 @@
   "direction": "bullish",
   "ts": 1796144975.2432528
  },
+ "BMRI": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796184187.5439098
+ },
  "BSSR": {
   "conviction": "low",
   "direction": "bearish",
