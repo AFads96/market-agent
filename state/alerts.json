@@ -1,4 +1,9 @@
 {
+ "ADRO": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796177377.9053779
+ },
  "AMAT": {
   "conviction": "low",
   "direction": "bearish",
