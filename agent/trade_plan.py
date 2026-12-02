@@ -76,6 +76,26 @@ def _targets(p: float, sl: float, cands: list, bull: bool, atr: float, tp_r=(1.0
     return tps
 
 
+def tick(price: float, market: str | None) -> float | None:
+    """Fraksi harga yang sah. IDX (aturan BEI): <200: 1, 200-<500: 2, 500-<2.000: 5, 2.000-<5.000: 10,
+    >=5.000: 25. Saham AS: 0,01. Lainnya (crypto/komoditas): tidak dibulatkan."""
+    if market == "idx":
+        return 1 if price < 200 else 2 if price < 500 else 5 if price < 2000 else 10 if price < 5000 else 25
+    if market == "us":
+        return 0.01
+    return None
+
+
+def snap(price: float, market: str | None, up: bool) -> float:
+    """Bulatkan ke fraksi harga yang sah, ke atas (up=True) atau ke bawah."""
+    tk = tick(price, market)
+    if not tk:
+        return price
+    n = price / tk
+    n = math.ceil(n - 1e-9) if up else math.floor(n + 1e-9)
+    return round(n * tk, 2)
+
+
 def _cap(max_sl_pct, market: str | None) -> float:
     if isinstance(max_sl_pct, dict):
         return float(max_sl_pct.get(market or "crypto", max_sl_pct.get("crypto", 12)))
@@ -127,6 +147,28 @@ def build(df: pd.DataFrame, t: dict, direction: str, lookback: int = 90, max_sl_
     risk = abs(entry - sl)
     tps = _targets(entry, sl, cands, bull, atr, tuple(pcfg.get("tp_r", (1.0, 2.0, 3.0))),
                    tuple(pcfg.get("snap_window_r", (0.2, 0.3))))
+    if tick(entry, market):
+        # harga order harus sesuai fraksi bursa. SL dibulatkan menjauh dari entry (tidak lebih sempit
+        # dari hasil hitungan), TP dibulatkan mendekati entry (tereksekusi lebih dulu), entry limit
+        # dibulatkan ke arah harga sekarang (lebih mudah terisi).
+        old_risk = abs(entry - sl)
+        sl = snap(sl, market, up=not bull)
+        if mode == "limit":
+            entry = snap(entry, market, up=bull)
+        k = abs(entry - sl) / old_risk if old_risk else 1   # TP ikut skala risiko baru -> R:R tetap
+        out, prev = [], entry
+        for v, n in tps:
+            v = entry + (v - entry) * k
+            tk = tick(v, market)
+            v = round(round(v / tk) * tk, 2)
+            if (v <= prev) if bull else (v >= prev):   # harga sangat kecil: jaga urutan TP
+                v = round(prev + (1 if bull else -1) * tick(prev, market), 2)
+            out.append((v, n))
+            prev = v
+        tps = out
+        zone = (snap(zone[0], market, up=bull), zone[1])
+        ze = zone[0]
+        risk = abs(entry - sl)
     rr = lambda v: abs(v - entry) / risk if risk else 0
     sl_pct = (sl / entry - 1) * 100
     zone_rr = None
