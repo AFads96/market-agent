@@ -44,6 +44,11 @@
   "direction": "bearish",
   "ts": 1796089279.8841238
  },
+ "ETH/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796213363.8682404
+ },
  "GGRM": {
   "conviction": "low",
   "direction": "bullish",
