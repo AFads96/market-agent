@@ -59,6 +59,11 @@
   "direction": "bullish",
   "ts": 1796046010.3437104
  },
+ "NIGHT/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796209748.2394927
+ },
  "NKE/USDT": {
   "conviction": "low",
   "direction": "bearish",

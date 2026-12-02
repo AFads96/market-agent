@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 61,
    "plan_v": 2,
    "plan_ms": 1796184162697
@@ -61,7 +61,7 @@
     false
    ],
    "sent_ms": 1796046010343,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 63,
    "plan_v": 2
   },
@@ -163,7 +163,7 @@
     false
    ],
    "sent_ms": 1796090769790,
-   "checked_ms": 1796204700000,
+   "checked_ms": 1796208300000,
    "msg_id": 74,
    "entry_mode": "market",
    "filled": true,
@@ -198,7 +198,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -303,7 +303,7 @@
     false
    ],
    "sent_ms": 1796136264375,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 83,
    "entry_mode": "market",
    "filled": true,
@@ -338,7 +338,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -373,7 +373,7 @@
     false
    ],
    "sent_ms": 1796144975243,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 89,
    "entry_mode": "market",
    "filled": true,
@@ -443,7 +443,7 @@
     false
    ],
    "sent_ms": 1796166559132,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 93,
    "entry_mode": "market",
    "filled": true,
@@ -478,7 +478,7 @@
     false
    ],
    "sent_ms": 1796166562111,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 95,
    "entry_mode": "market",
    "filled": true,
@@ -582,8 +582,42 @@
     false
    ],
    "sent_ms": 1796184615533,
-   "checked_ms": 1796205600000,
+   "checked_ms": 1796209200000,
    "msg_id": 118,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2
+  },
+  {
+   "id": "7faa3634",
+   "symbol": "NIGHT/USDT",
+   "market": "crypto",
+   "data_symbol": "NIGHT/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.048254,
+   "sl_initial": 0.0429162,
+   "sl": 0.0429162,
+   "sl_kind": "awal",
+   "tps": [
+    0.053591799999999995,
+    0.058352853680000004,
+    0.06426739999999999
+   ],
+   "tp_rr": [
+    1.0,
+    1.8919505564090098,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796209748239,
+   "checked_ms": 1796209748239,
+   "msg_id": 121,
    "entry_mode": "market",
    "filled": true,
    "plan_v": 2
