@@ -8,6 +8,8 @@ import os
 
 import requests
 
+from .fmt import action_label
+
 log = logging.getLogger(__name__)
 
 
@@ -25,7 +27,7 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     e = lambda s: html.escape(str(s or "-"))
     high = sig["conviction"] == "high"
     bull = sig.get("direction") == "bullish"
-    action = f"{'HIGH' if high else 'LOW'} {'BUY' if bull else 'SELL'}"
+    action = action_label(sig["conviction"], sig.get("direction"))
     icon = ("🟢🟢" if high else "🟢") if bull else ("🔴🔴" if high else "🔴")
     mkt = {"idx": "Saham IDX", "us": "Saham AS", "crypto": "Crypto", "commodity": "Komoditas"}[a.market]
     vr = f" | Vol {t['volume_ratio']}x" if t.get("volume_ratio") else ""
@@ -42,7 +44,7 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
         f"📊 <b>Teknikal:</b> {e(sig.get('technical'))}",
     ]
     if checks:
-        lines.append(f"🧭 <b>Konfluensi: {cf['ok']}/{cf['total']} sumber · ⭐ utama {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}"
+        lines.append(f"🧭 <b>Pilar: {cf['ok']}/{cf['total']} ✅{' (+bonus BTC)' if cf.get('bonus') else ''} · ⭐ wajib {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}"
                      f"{' · ' + str(cf['bad']) + ' berlawanan' if cf.get('bad') else ''}</b>\n{checks}")
     lines += [
         f"<i>{t.get('trend')}{vr}</i>",
@@ -108,7 +110,7 @@ def photo_caption(sig: dict, cand: dict) -> str:
     high = sig["conviction"] == "high"
     bull = sig.get("direction") == "bullish"
     icon = ("🟢🟢" if high else "🟢") if bull else ("🔴🔴" if high else "🔴")
-    action = f"{'HIGH' if high else 'LOW'} {'BUY' if bull else 'SELL'}"
+    action = action_label(sig["conviction"], sig.get("direction"))
     cf = sig.get("confluence") or {}
     return (f"{icon} <b>{action}</b> · <b>{html.escape(a.symbol)}</b> · {_fmt_price(t.get('price'), a.market)} "
             f"({(t.get('change_pct') or 0):+.2f}%)\n🧭 Konfluensi {cf.get('ok', 0)}/{cf.get('total', 0)} · "

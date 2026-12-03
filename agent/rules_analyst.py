@@ -150,8 +150,8 @@ def analyze_one(c: dict, dcfg: dict) -> dict | None:
 
     if material and aligned_news >= 3 and conf[direction] >= 3:
         conviction = "high"          # tetap diverifikasi lagi oleh apply_confirmation (3/3 atau 4/4)
-    elif (aligned_news >= 2 and conf[direction] >= 1) or (conf[direction] >= 3 and aligned_news >= 0):
-        conviction = "low"
+    elif (aligned_news >= 2 and conf[direction] >= 1) or (conf[direction] >= 2 and aligned_news >= 0):
+        conviction = "low"           # kandidat; keputusan akhir HIGH / MODERATE / SKIP oleh 7 pilar (confluence)
     else:
         return None                  # tidak cukup bermanfaat -> skip
 

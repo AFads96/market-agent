@@ -25,6 +25,7 @@ class Asset:
     base: str = ""          # crypto: simbol dasar, mis. BTC
     has_perp: bool = False  # crypto: punya kontrak perpetual (ada OI & funding)
     vol_24h: float = 0.0    # crypto: volume 24 jam (USD)
+    exchange: str = ""      # crypto: exchange sumber data (kosong = exchange utama)
 
     @property
     def is_crypto(self) -> bool:

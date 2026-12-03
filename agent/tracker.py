@@ -25,7 +25,7 @@ WIB = timezone(timedelta(hours=7))
 TF_MS = 15 * 60 * 1000
 
 
-from .fmt import price as _fp  # noqa: E402
+from .fmt import action_label, price as _fp  # noqa: E402
 _f = _fp
 
 
@@ -196,7 +196,7 @@ def _f_any(t: dict, v: float) -> str:
 
 def format_event(t: dict, ev: dict, now_ms: int) -> str:
     _f = lambda v: _fp(v, "." if t.get("market") == "idx" else ",")
-    label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
+    label = action_label(t["conviction"], t["direction"])
     sym = html.escape(t["symbol"])
     age = _age(t["sent_ms"], ev.get("ts", now_ms))
     if ev["type"] == "tp":
@@ -373,7 +373,7 @@ def event_chart(t: dict, ev: dict, cx=None, df=None) -> bytes | None:
             return None
         import pandas as pd
         snap = ev.get("snap") or {"hit": t["hit"], "sl": t["sl"]}
-        label = f"{t['conviction'].upper()} {'BUY' if t['direction'] == 'bullish' else 'SELL'}"
+        label = action_label(t["conviction"], t["direction"])
         if ev["type"] == "tp":
             what, col = f"TP{ev['n']} TERCAPAI", "#00e676"
             mark = f"TP{ev['n']} {_pct(t, ev['price']):+.1f}%"

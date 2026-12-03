@@ -1,25 +1,27 @@
-"""Konfluensi: sinyal hanya dikirim jika BANYAK sumber independen searah.
+"""Konfluensi 7 PILAR: sinyal hanya dikirim jika bukti dari jenis yang BERBEDA searah.
 
-Sumber (✅ mendukung, ❌ berlawanan, ➖ netral / tidak ada data):
-  Crypto perpetual (7): Berita, RSI, MACD, MA/Chart, Open Interest, Funding, Smart money
-  Saham & crypto spot (6): Berita, RSI, MACD, MA/Chart, Volume, Smart money
-  + Sentimen X (opsional, bonus)
+Pilar (✅ mendukung, ❌ berlawanan, ➖ netral / tidak ada data):
+  1. Tren ⭐        harga vs MA200 & return ~12 bulan (time-series momentum)
+  2. Aliran uang ⭐  Smart money (whale / insider / institusi / asing / COT) + Open Interest atau Volume
+  3. Rezim          saham: tren IHSG / S&P 500 | emas & perak: imbal hasil riil AS + DXY
+                    crypto: tren BTC hanya BONUS (altcoin tidak wajib mengikuti BTC)
+  4. Katalis        berita spesifik aset (+ kejutan laba untuk saham). Crypto: WAJIB ⭐
+  5. Kekuatan relatif  dekat high/low 52 minggu, kinerja vs indeks / BTC
+  6. Posisi         funding rate (crypto perpetual) & sentimen X
+  7. Timing         RSI + MACD + MA digabung jadi SATU suara (semua dihitung dari harga yang sama)
 
-⭐ Indikator UTAMA (leading, sering bergerak SEBELUM harga): Smart money, Open Interest/Volume, Berita, RSI.
-MACD & MA = lagging (konfirmasi setelah harga bergerak).
-
-Bukti uang (wajib minimal SATU ✅): Smart money ATAU Open Interest (perpetual) / Volume (saham & spot).
-
-HIGH : semua sumber kecuali satu ✅ (perpetual 6/7, saham & spot 5/6), berita material, ada bukti uang,
-       tanpa ❌ di indikator utama, funding tidak berlawanan.
-LOW  : >= 3 dari 4 indikator utama ✅ (maks. 1 berlawanan), ada bukti uang, funding tidak berlawanan.
-       MACD/MA boleh belum searah, justru tanda sinyal masih dini.
+MODERATE: pilar wajib ✅, Katalis atau Kekuatan relatif ✅, rezim tidak berlawanan, minimal 4 pilar ✅,
+          maks. 1 pilar ❌ (bukan pilar wajib).
+HIGH    : pilar wajib ✅, Katalis + Kekuatan relatif + Timing ✅, rezim ✅ (jika berlaku), tanpa ❌,
+          pilar ✅ >= jumlah pilar yang berlaku - 1 (minimal 5).
+VETO    : Smart money ❌, funding terlalu ramai searah, atau laporan laba saham dalam 2 hari.
 """
 from __future__ import annotations
 
 import logging
 
-from . import rules_analyst, smart_money, technicals
+from . import pillars, rules_analyst, smart_money, technicals
+from .fmt import conv_label
 
 log = logging.getLogger(__name__)
 
@@ -147,52 +149,117 @@ def _x(cand: dict, d: str) -> tuple[bool | None, str] | None:
     return (True if bal >= 2 else False if bal <= -2 else None), label
 
 
+def _merge(*votes) -> bool | None:
+    """Gabungkan beberapa bukti dalam satu pilar: ada ✅ dan tidak ada ❌ -> ✅; ada ❌ tanpa ✅ -> ❌."""
+    vs = [v for v in votes if v is not None]
+    if any(v is True for v in vs) and not any(v is False for v in vs):
+        return True
+    if any(v is False for v in vs) and not any(v is True for v in vs):
+        return False
+    return None
+
+
 def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     d, t, a = sig["direction"], cand["tech"], cand["asset"]
-    dcfg = cfg["derivatives"]
-    tc = technicals.confirmation(t, d)
-    news_ok, news_txt, material = _news(sig, cand)
-    checks = [("Berita", news_ok, news_txt, True),
-              ("RSI", tc["rsi"][0], tc["rsi"][1], True),
-              ("MACD", tc["macd"][0], tc["macd"][1], True),
-              ("MA/Chart", tc["ma"][0], tc["ma"][1], True)]
-    if a.is_crypto and a.has_perp and dcfg["enabled"]:
-        checks.append(("Open Interest", *_oi(t, d, dcfg), True))
-        checks.append(("Funding", *_funding(t, d, dcfg), True))
-    elif a.market == "commodity":   # volume futures Yahoo tidak andal -> pakai open interest resmi CFTC
-        checks.append(("Open Interest", *_oi_cftc(t, cand.get("smart") or {}, d), True))
-    else:
-        checks.append(("Volume", *_volume(t, d), True))
-    sm_ok, sm_txt = smart_money.evaluate(cand.get("smart") or {}, d)
-    checks.append(("Smart money", sm_ok, sm_txt, True))
-    x = _x(cand, d)
-    if x:
-        checks.append(("Sentimen X", x[0], x[1], False))
-
-    ccfg = cfg["confluence"]
+    dcfg, pcfg = cfg["derivatives"], cfg.get("pillars", {})
+    bull = d == "bullish"
     kind = ("commodity" if a.market == "commodity" else "stock") if not a.is_crypto else \
         ("crypto_perp" if a.has_perp else "crypto_spot")
-    key_names = set(ccfg["key_sources"][kind])
-    checks = [(n, ok, txt, n in key_names) for n, ok, txt, _ in checks]   # flag ke-4 = indikator utama
-    ok = sum(c[1] is True for c in checks)
-    bad = sum(c[1] is False for c in checks)
-    key = [c for c in checks if c[3]]
-    key_ok = sum(c[1] is True for c in key)
-    key_bad = sum(c[1] is False for c in key)
-    vetoed = [c[0] for c in checks if c[0] in ccfg["veto_sources"] and c[1] is False]
-    # Wajib ada minimal SATU bukti uang masuk/keluar (mis. Smart money ATAU Open Interest/Volume).
-    must = any(c[0] in ccfg["money_flow_any"][kind] and c[1] is True for c in checks)
+    reg = cand.get("regime") or {}
+    ts = cand.get("trend") or pillars.trend_state(cand.get("df"))
+    pl = []   # (nama, ok, teks, wajib, berlaku)
 
-    if (ok >= ccfg["high_min_sources"][kind] and material and key_bad == 0 and not vetoed
-            and bad <= ccfg["high_max_contradictions"] and must):
+    # 1. Tren
+    ok, txt = pillars.trend_vote(ts, d)
+    pl.append(["Tren", ok, txt, True, True])
+
+    # 2. Aliran uang: smart money + OI / volume
+    sm_ok, sm_txt = smart_money.evaluate(cand.get("smart") or {}, d)
+    if a.is_crypto and a.has_perp and dcfg["enabled"]:
+        fname, (f_ok, f_txt) = "Open Interest", _oi(t, d, dcfg)
+    elif a.market == "commodity":
+        fname, (f_ok, f_txt) = "OI CFTC", _oi_cftc(t, cand.get("smart") or {}, d)
+    else:
+        fname, (f_ok, f_txt) = "Volume", _volume(t, d)
+    flow = False if sm_ok is False else _merge(sm_ok, f_ok)
+    pl.append(["Aliran uang", flow, f"Smart money: {sm_txt} · {fname}: {f_txt}", True, True])
+
+    # 3. Rezim
+    ok, txt, applies = pillars.regime_vote(a.market, a.base, reg, d, a.symbol)
+    pl.append(["Rezim", ok, txt, False, applies])
+
+    # 4. Katalis: berita spesifik aset (+ kejutan laba saham)
+    n_ok, n_txt, _material = _news(sig, cand)
+    parts, e_ok = [f"berita {n_txt}"], None
+    earn = cand.get("earnings") or {}
+    if earn.get("surprise_pct") is not None:
+        sp = earn["surprise_pct"]
+        e_ok = (True if sp >= 5 else False if sp <= -5 else None) if bull else \
+            (True if sp <= -5 else False if sp >= 5 else None)
+        parts.append(f"laba {earn.get('date', '')} {sp:+.1f}% vs perkiraan")
+    pl.append(["Katalis", _merge(n_ok, e_ok), " · ".join(parts), a.is_crypto, True])
+
+    # 5. Kekuatan relatif
+    ok, txt = pillars.relative_vote(a.market, a.base, ts, reg, d)
+    pl.append(["Kekuatan relatif", ok, txt, False, True])
+
+    # 6. Posisi & sentimen
+    fund_ok, x = None, _x(cand, d)
+    if a.is_crypto and a.has_perp and dcfg["enabled"]:
+        fund_ok, f_txt = _funding(t, d, dcfg)
+        txt = f"funding {f_txt}" + (f" · X: {x[1]}" if x else "")
+        ok = False if fund_ok is False else _merge(fund_ok, x[0] if x else None)
+        pl.append(["Posisi", ok, txt, False, True])
+    elif x:
+        pl.append(["Posisi", x[0], f"X: {x[1]}", False, True])
+    else:
+        pl.append(["Posisi", None, "tidak ada data posisi (funding/X)", False, False])
+
+    # 7. Timing: RSI + MACD + MA = satu suara
+    tc = technicals.confirmation(t, d)
+    votes = [tc["rsi"][0], tc["macd"][0], tc["ma"][0]]
+    sc = sum(v is True for v in votes) - sum(v is False for v in votes)
+    mk = {True: "✅", False: "❌", None: "➖"}
+    pl.append(["Timing", True if sc >= 2 else False if sc <= -2 else None,
+               f"{mk[tc['rsi'][0]]} {tc['rsi'][1]} · {mk[tc['macd'][0]]} {tc['macd'][1]} · "
+               f"{mk[tc['ma'][0]]} {tc['ma'][1]}", False, True])
+
+    # ---------- keputusan ----------
+    by = {p[0]: p for p in pl}
+    applicable = [p for p in pl if p[4]]
+    n_app = sum(p[1] is True for p in applicable)
+    bonus = sum(p[1] is True for p in pl if not p[4])   # pilar bonus (tren BTC untuk altcoin)
+    n_ok = n_app + bonus
+    n_bad = sum(p[1] is False for p in applicable)
+    total = len(applicable)
+    mand = [p for p in pl if p[3]]
+    mand_ok = all(p[1] is True for p in mand)
+    veto = []
+    if sm_ok is False:
+        veto.append("Smart money berlawanan")
+    if fund_ok is False:
+        veto.append("funding terlalu ramai")
+    if a.market in ("idx", "us") and earn.get("next_days") is not None and earn["next_days"] <= pcfg.get("earnings_block_days", 2):
+        veto.append(f"laporan laba dalam {earn['next_days']:.1f} hari")
+    rez = by["Rezim"]
+    rez_bad = rez[4] and rez[1] is False
+    cat_or_rs = by["Katalis"][1] is True or by["Kekuatan relatif"][1] is True
+
+    high_min = max(pcfg.get("high_min_ok", 5), total - pcfg.get("high_max_missing", 1))
+    if (not veto and mand_ok and n_bad == 0 and n_ok >= high_min
+            and by["Katalis"][1] is True and by["Kekuatan relatif"][1] is True and by["Timing"][1] is True
+            and (rez[1] is True or not rez[4])):
         conviction = "high"
-    elif (key_ok >= ccfg["low_min_key_sources"][kind] and key_bad <= ccfg["low_max_key_contradictions"][kind]
-          and not vetoed and must):
-        conviction = "low"
+    elif (not veto and mand_ok and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
+          and n_bad <= pcfg.get("moderate_max_bad", 1) and not any(p[1] is False for p in mand)):
+        conviction = "low"   # ditampilkan sebagai MODERATE
     else:
         conviction = "skip"
-    return {"checks": checks, "ok": ok, "bad": bad, "total": len(checks), "conviction": conviction,
-            "key_ok": key_ok, "key_total": len(key)}
+    # pilar yang tidak berlaku tidak ditampilkan (kecuali tren BTC sebagai info/bonus untuk altcoin)
+    checks = [(p[0], p[1], p[2], p[3]) for p in pl if p[4] or (a.is_crypto and p[0] == "Rezim")]
+    return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
+            "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto,
+            "sub": {"Smart money": sm_ok, "Funding": fund_ok}}
 
 
 def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:
@@ -206,6 +273,7 @@ def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:
         s["conviction"] = res["conviction"]
         mark = {True: "✅", False: "❌", None: "➖"}
         detail = " ".join(f"{mark[ok]}{'⭐' if key else ''}{name}" for name, ok, _t, key in res["checks"])
-        log.info("%-12s %-7s awal %-4s -> AKHIR %-4s | %d/%d sumber, utama %d/%d, berlawanan %d | %s",
-                 s["symbol"], s["direction"], before.upper(), res["conviction"].upper(), res["ok"], res["total"],
-                 res["key_ok"], res["key_total"], res["bad"], detail)
+        log.info("%-12s %-7s awal %-8s -> AKHIR %-8s | %d/%d pilar%s, wajib %d/%d, berlawanan %d%s | %s",
+                 s["symbol"], s["direction"], conv_label(before), conv_label(res["conviction"]), res["ok"],
+                 res["total"], " +BTC" if res.get("bonus") else "", res["key_ok"], res["key_total"], res["bad"],
+                 f", VETO: {'; '.join(res['veto'])}" if res.get("veto") else "", detail)

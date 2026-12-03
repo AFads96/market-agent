@@ -16,8 +16,35 @@ log = logging.getLogger(__name__)
 LEVERAGED = re.compile(r"(UP|DOWN|BULL|BEAR|[235][LS])$")
 
 
+class Venue:
+    """Exchange tambahan (spot saja) untuk memperluas daftar koin yang bisa ditradingkan."""
+
+    def __init__(self, ex, name: str, spot: dict):
+        self.ex, self.name, self.spot, self.perp = ex, name, spot, {}
+
+
+def _spot_markets(markets: dict, quotes: set) -> dict:
+    out = {}
+    for m in markets.values():
+        if not m.get("active", True) or m.get("quote") not in quotes or not m.get("spot"):
+            continue
+        base = (m.get("base") or "").upper()
+        if base and base.lower() not in STABLES and not LEVERAGED.search(base):
+            out.setdefault(base, m["symbol"])
+    return out
+
+
+def _usd_volume(t: dict) -> float:
+    # quoteVolume di sebagian exchange (mis. OKX perpetual) berisi jumlah kontrak,
+    # jadi ambil nilai terbesar dari quoteVolume dan baseVolume x harga.
+    last = t.get("last") or t.get("close") or 0
+    return max(t.get("quoteVolume") or 0, (t.get("baseVolume") or 0) * last)
+
+
 class CryptoExchange:
-    """Membungkus satu exchange ccxt. Coba beberapa exchange berurutan sampai ada yang bisa diakses."""
+    """Membungkus satu exchange ccxt. Coba beberapa exchange berurutan sampai ada yang bisa diakses.
+    Exchange utama memberi perpetual (Open Interest, funding, whale). Exchange tambahan (spot) menambah
+    koin yang TIDAK ada di exchange utama, supaya lebih banyak koin yang bisa ditradingkan."""
 
     def __init__(self, cfg: dict):
         import ccxt
@@ -50,6 +77,27 @@ class CryptoExchange:
                 break
         if not self.ex:
             raise RuntimeError("Tidak ada exchange crypto yang bisa diakses")
+        self.extras: list[Venue] = []
+        for name in cfg.get("extra_spot_exchanges", []):
+            if name == self.name:
+                continue
+            try:
+                ex = getattr(ccxt, name)({"enableRateLimit": True, "timeout": 20000})
+                spot = _spot_markets(ex.load_markets(), quotes)
+            except Exception as e:
+                log.warning("Exchange tambahan %s tidak bisa diakses (%s)", name, str(e)[:100])
+                continue
+            if spot:
+                self.extras.append(Venue(ex, name, spot))
+        if self.extras:
+            log.info("Exchange tambahan (spot): %s", ", ".join(f"{v.name} {len(v.spot)} pair" for v in self.extras))
+
+    def venue(self, asset: Asset):
+        """Exchange tempat data aset ini diambil."""
+        for v in self.extras:
+            if asset.exchange == v.name:
+                return v
+        return self
 
     # ---------- universe ----------
     def assets(self, names: dict[str, str] | None = None) -> list[Asset]:
@@ -68,15 +116,8 @@ class CryptoExchange:
             if not tickers:
                 tickers = self.ex.fetch_tickers()
 
-            def usd_volume(t: dict) -> float:
-                # quoteVolume di sebagian exchange (mis. OKX perpetual) berisi jumlah kontrak,
-                # jadi ambil nilai terbesar dari quoteVolume dan baseVolume x harga.
-                last = t.get("last") or t.get("close") or 0
-                cands = [t.get("quoteVolume") or 0, (t.get("baseVolume") or 0) * last]
-                return max(cands)
-
             for base in sym_by_base:
-                vols[base] = max(usd_volume(tickers.get(s) or {})
+                vols[base] = max(_usd_volume(tickers.get(s) or {})
                                  for s in (self.perp.get(base, ""), self.spot.get(base, "")))
         except Exception as e:
             log.warning("fetch_tickers gagal (%s); filter volume dilewati", e)
@@ -89,20 +130,51 @@ class CryptoExchange:
             quote = s.split("/")[1].split(":")[0]
             a = Asset(f"{base}/{quote}", s, "crypto", nm, [nm] if nm else [])
             a.base, a.has_perp, a.vol_24h = base, base in self.perp, float(vols.get(base, 0) or 0)
+            a.exchange = self.name
             out.append(a)
-        log.info("Crypto likuid (vol 24j >= $%s): %d aset", f"{min_vol:,.0f}", len(out))
+        n_main, have = len(out), set(sym_by_base)
+        # koin tambahan dari exchange lain (yang belum ada di exchange utama)
+        for v in self.extras:
+            try:
+                tk = v.ex.fetch_tickers()
+            except Exception as e:
+                log.warning("Ticker %s gagal (%s)", v.name, str(e)[:100])
+                continue
+            picks = []
+            for base, s in v.spot.items():
+                if base in have:
+                    continue
+                vol = _usd_volume(tk.get(s) or {})
+                if vol >= min_vol:
+                    picks.append((vol, base, s))
+            cap = int(self.cfg.get("max_extra_per_exchange", 150))
+            added = 0
+            for vol, base, s in sorted(picks, reverse=True)[:cap]:   # paling likuid dulu
+                if base in have:
+                    continue
+                nm = names.get(base, "")
+                quote = s.split("/")[1].split(":")[0]
+                a = Asset(f"{base}/{quote}", s, "crypto", nm, [nm] if nm else [])
+                a.base, a.has_perp, a.vol_24h, a.exchange = base, False, float(vol), v.name
+                out.append(a)
+                have.add(base)
+                added += 1
+            log.info("Crypto tambahan dari %s: %d koin", v.name, added)
+        log.info("Crypto likuid (vol 24j >= $%s): %d aset (%s %d + tambahan %d)", f"{min_vol:,.0f}", len(out),
+                 self.name, n_main, len(out) - n_main)
         return out
 
     # ---------- harga ----------
-    def ohlcv(self, assets: list[Asset], days: int = 220) -> dict[str, pd.DataFrame]:
+    def ohlcv(self, assets: list[Asset], days: int = 300) -> dict[str, pd.DataFrame]:
         data = {}
         for i, a in enumerate(assets):
-            sym = self.spot.get(a.base) or a.yf_symbol   # spot dulu (riwayat lebih panjang), lalu perp
+            v = self.venue(a)
+            sym = v.spot.get(a.base) or a.yf_symbol   # spot dulu (riwayat lebih panjang), lalu perp
             try:
-                rows = self.ex.fetch_ohlcv(sym, "1d", limit=days)
+                rows = v.ex.fetch_ohlcv(sym, "1d", limit=days)
             except Exception:
-                try:
-                    rows = self.ex.fetch_ohlcv(a.yf_symbol, "1d", limit=days)
+                try:   # sebagian exchange membatasi jumlah candle per permintaan
+                    rows = v.ex.fetch_ohlcv(sym, "1d", limit=200) or v.ex.fetch_ohlcv(a.yf_symbol, "1d", limit=200)
                 except Exception as e:
                     log.debug("OHLCV %s gagal: %s", a.symbol, e)
                     continue

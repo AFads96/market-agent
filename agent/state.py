@@ -5,6 +5,8 @@ import json
 import time
 from pathlib import Path
 
+from .fmt import conv_label
+
 RANK = {"low": 1, "high": 2}
 
 
@@ -29,7 +31,7 @@ class AlertState:
         if not prev:
             return ""
         age_h = (time.time() - prev["ts"]) / 3600
-        return f"sudah dikirim {prev['conviction'].upper()} {prev['direction']} {age_h:.1f} jam lalu"
+        return f"sudah dikirim {conv_label(prev['conviction'])} {prev['direction']} {age_h:.1f} jam lalu"
 
     def record(self, symbol: str, direction: str, conviction: str):
         self.data[symbol] = {"direction": direction, "conviction": conviction, "ts": time.time()}
