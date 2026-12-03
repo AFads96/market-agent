@@ -16,6 +16,26 @@ log = logging.getLogger(__name__)
 LEVERAGED = re.compile(r"(UP|DOWN|BULL|BEAR|[235][LS])$")
 
 
+def _bitget_daily(ex, symbol: str, limit: int):
+    """Candle harian Bitget lewat REST publik v2 (spot), tanpa lapisan ccxt."""
+    import requests
+    try:
+        mid = ex.market(symbol)["id"]
+    except Exception:
+        mid = symbol.replace("/", "").split(":")[0]
+    try:
+        r = requests.get("https://api.bitget.com/api/v2/spot/market/candles",
+                         params={"symbol": mid, "granularity": "1day", "limit": str(limit)}, timeout=20)
+        js = r.json()
+        rows = [[int(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5])]
+                for x in (js.get("data") or [])]
+        if rows:
+            return sorted(rows), None
+        return None, Exception(f"bitget REST: {str(js)[:100]}")
+    except Exception as e:
+        return None, e
+
+
 class Venue:
     """Exchange tambahan (spot saja) untuk memperluas daftar koin yang bisa ditradingkan."""
 
@@ -171,6 +191,10 @@ class CryptoExchange:
         if a.yf_symbol not in syms:
             syms.append(a.yf_symbol)
         err = None
+        if v.name == "bitget":   # endpoint candle Bitget kadang menolak parameter dari ccxt -> REST langsung dulu
+            rows, err = _bitget_daily(v.ex, syms[0], min(days, 200))
+            if rows:
+                return rows, None
         for s in syms:
             for lim in (days, 200, 100, None):
                 try:
