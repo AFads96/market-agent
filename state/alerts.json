@@ -4,6 +4,11 @@
   "direction": "bullish",
   "ts": 1796177377.9053779
  },
+ "ALGO/USDT": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796285387.1123123
+ },
  "AMAT": {
   "conviction": "low",
   "direction": "bearish",
