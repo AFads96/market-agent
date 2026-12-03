@@ -9,7 +9,7 @@ Bot ini berjalan otomatis (bawaan: setiap 3 jam):
 3. **Mengumpulkan data pendukung** untuk kandidat teratas (20 saham + 20 crypto):
    berita (RSS + Google News), dan untuk crypto: **Open Interest**, **funding rate**,
    **sentimen X** (lonjakan mention + isi postingan), serta **Fear & Greed Index**.
-4. **Analisis**: Claude (Haiku, murah) menggabungkan berita dan teknikal, lalu memberi label **HIGH**, **LOW**, atau *skip*.
+4. **Analisis**: Claude (Haiku, murah) menggabungkan berita dan teknikal, lalu memberi arah awal; keputusan akhir **HIGH**, **MODERATE**, atau *skip* oleh 7 pilar.
    **Jika Claude tidak tersedia** (tanpa API key, kredit habis, atau error), bot **otomatis** memakai analisis
    berbasis aturan yang gratis, jadi sinyal tetap terkirim.
 5. **Mengirim ke Telegram** hanya yang layak, tanpa spam (ada cooldown per aset).
@@ -24,7 +24,7 @@ SOL/USDT (Crypto) · $182.40 (+4.30%)
 📰 Alasan: ...
 🚀 Potensi: ...
 📊 Teknikal: ...
-🧭 Konfluensi: 7/7 sumber mendukung
+🧭 Pilar: 6/6 ✅ · ⭐ wajib 3/3
    ✅ Berita: material: "..."
    ✅ RSI: RSI 68 (momentum naik)
    ✅ MACD: MACD histogram positif
@@ -83,10 +83,10 @@ Aturan penting:
 ### Pasar yang dipantau
 | Pasar | Daftar aset | Sinyal yang dikirim |
 |---|---|---|
-| Saham IDX | Semua saham likuid (Senin–Jumat 08:00–17:00 WIB) | **Hanya HIGH BUY** (short selling BEI sedang ditiadakan) |
-| Saham AS | Big cap ≥ $200 miliar, 50 terbesar (Yahoo screener) | HIGH/LOW BUY & SELL |
-| Komoditas | Emas (GC=F), Perak (SI=F), Minyak WTI (CL=F) | HIGH/LOW BUY & SELL |
-| Crypto | Semua koin likuid di exchange | HIGH/LOW BUY & SELL |
+| Saham IDX | Semua saham likuid (Senin–Jumat 08:00–17:00 WIB) | **HIGH BUY & MODERATE BUY** (short selling BEI sedang ditiadakan) |
+| Saham AS | Big cap ≥ $200 miliar, 50 terbesar (Yahoo screener) | HIGH/MODERATE BUY & SELL |
+| Komoditas | Emas (GC=F), Perak (SI=F), Minyak WTI (CL=F) | HIGH/MODERATE BUY & SELL |
+| Crypto | Semua koin likuid (≥ $300 ribu/24 jam) di OKX + exchange tambahan (Gate, KuCoin, MEXC, Bitget) | HIGH/MODERATE BUY & SELL |
 
 Aturan per pasar bisa diubah di `config.yaml` → `signal_rules`.
 
@@ -118,36 +118,29 @@ pilih **mode: tes-telegram**, lalu **Run workflow**. Bot mengirim (semua diberi 
 Mode tes tidak menyimpan apa pun, jadi cooldown dan pelacakan sinyal sungguhan tidak terpengaruh.
 Di komputer sendiri: `python run.py --test-telegram` (tambahkan `--dry-run` untuk mencetak tanpa mengirim).
 
-### Label sinyal & aturan konfluensi
-Setiap sinyal diperiksa terhadap beberapa **sumber independen**. Tiap sumber diberi ✅ (mendukung),
-❌ (berlawanan), atau ➖ (netral / tidak ada data).
+### Label sinyal: sistem 7 pilar (MODERATE & HIGH)
+Setiap sinyal dinilai dari **7 pilar bukti yang berbeda jenis** (bukan banyaknya indikator: RSI, MACD dan MA
+dihitung dari harga yang sama, jadi digabung menjadi satu suara). Tiap pilar ✅ (mendukung), ❌ (berlawanan),
+atau ➖ (netral / tidak ada data). ⭐ = pilar wajib.
 
-| Sumber | Saham | Crypto perpetual | Crypto spot |
-|---|---|---|---|
-| ⭐ Berita (Claude atau kata kunci) | ✓ | ✓ | ✓ |
-| ⭐ RSI | ✓ | ✓ | ✓ |
-| MACD | ✓ | ✓ | ✓ |
-| Moving Average / chart | ✓ | ✓ | ✓ |
-| ⭐ Open Interest | | ✓ | |
-| Funding rate (veto jika terlalu ramai) | | ✓ | |
-| ⭐ Volume (lonjakan / breakout bervolume) | ✓ | | ✓ |
-| ⭐ Smart money / whale | ✓ | ✓ | ✓ |
-| Sentimen X (opsional, bonus) | | ✓ | ✓ |
-| **Total sumber** | **6** | **7** | **6** |
-
-**⭐ Indikator utama (leading)** biasanya bergerak **sebelum** harga naik/turun. MACD dan MA adalah
-indikator *lagging* (baru berubah setelah harga bergerak), jadi untuk LOW keduanya boleh belum searah.
-
-**Bukti uang masuk/keluar (wajib minimal satu ✅):** sinyal harus didukung bukti bahwa uang sungguhan
-sedang masuk atau keluar, bukan hanya berita dan RSI.
-- Crypto perpetual: **Smart money ATAU Open Interest**
-- Saham & crypto spot: **Smart money ATAU Volume**
+| # | Pilar | Isi |
+|---|---|---|
+| 1 | ⭐ **Tren** | Harga vs MA200 & return ~12 bulan (time-series momentum) |
+| 2 | ⭐ **Aliran uang** | Smart money (whale / insider / institusi / asing / COT) + Open Interest atau Volume |
+| 3 | **Rezim** | Saham: tren IHSG / S&P 500 · Emas & perak: imbal hasil riil AS + DXY · Crypto: tren BTC hanya **bonus** (altcoin tidak wajib mengikuti BTC) |
+| 4 | **Katalis** | Berita spesifik aset (+ kejutan laba untuk saham). **Crypto: wajib ⭐** (harus ada berita baik/buruk tentang koin itu) |
+| 5 | **Kekuatan relatif** | Dekat high/low 52 minggu, kinerja vs indeks / BTC |
+| 6 | **Posisi** | Funding rate (crypto perpetual) & sentimen X |
+| 7 | **Timing** | RSI + MACD + MA digabung |
 
 | Label | Syarat |
 |---|---|
-| 🟢🟢 **HIGH BUY** / 🔴🔴 **HIGH SELL** | Semua sumber kecuali satu ✅ (**6/7** crypto perpetual, **5/6** saham & spot), berita material, ada bukti uang, tidak ada ❌ di indikator utama, funding tidak berlawanan |
-| 🟢 **LOW BUY** / 🔴 **LOW SELL** | Minimal **3 dari 4 indikator utama ⭐ ✅** (paling banyak 1 berlawanan), ada bukti uang, funding tidak berlawanan |
-| *(tidak dikirim)* | Selain itu |
+| 🟢🟢 **HIGH BUY** / 🔴🔴 **HIGH SELL** | Pilar wajib ✅, Katalis + Kekuatan relatif + Timing ✅, Rezim ✅ (jika berlaku), **tanpa ❌**, pilar ✅ ≥ jumlah pilar yang berlaku − 1 (minimal 5) |
+| 🟢 **MODERATE BUY** / 🔴 **MODERATE SELL** | Pilar wajib ✅, Katalis **atau** Kekuatan relatif ✅, Rezim tidak berlawanan, **minimal 4 pilar ✅**, maks. 1 pilar ❌ (bukan pilar wajib) |
+| *(tidak dikirim)* | Selain itu, atau kena **veto**: Smart money ❌, funding terlalu ramai, laporan laba saham dalam 2 hari |
+
+Saham IDX: **HIGH BUY dan MODERATE BUY** saja (tanpa SELL), dan Smart money wajib ✅.
+Ambang diatur di `config.yaml` → `pillars`. Untuk menerima **HIGH saja**, set `send_low_conviction: false`.
 
 Deteksi dini yang dihitung:
 - **Akumulasi diam-diam**: OBV & CMF naik padahal harga 10 hari belum bergerak (±3%).
@@ -161,8 +154,6 @@ Aturan indikator (dicek oleh kode, bukan tebakan AI):
 - **MA**: Buy jika Harga > MA20 > MA50 atau golden cross. Sell jika Harga < MA20 < MA50 atau death cross.
 - **Open Interest**: Buy jika OI naik ≥3% bersama harga naik (uang baru masuk). ❌ jika harga naik karena short ditutup.
 - **Funding**: ❌ untuk Buy jika ≥ +0,05%/8 jam (long terlalu ramai). ❌ untuk Sell jika ≤ −0,05%.
-
-Semua ambang bisa diubah di `config.yaml` → `confluence`. Untuk menerima **HIGH saja**, set `send_low_conviction: false`.
 
 > Konfluensi meningkatkan kualitas sinyal, tetapi **tidak ada sinyal yang pasti benar**. Pasar bisa bergerak
 > berlawanan walaupun semua sumber searah. Selalu gunakan manajemen risiko (stop loss di level invalidasi).
@@ -236,7 +227,7 @@ Untuk penjadwalan, tambahkan ke crontab: `7 * * * * cd /path/market-agent && pyt
   "unlock". Kata kunci umum (bobot 1) misalnya "menguat", "anjlok", "rally", "crash".
 - **Sentimen X** dihitung dari kata bullish/bearish di postingan (jika X diaktifkan).
 - Setelah itu sinyal tetap harus lolos **aturan konfluensi** di atas, sama seperti analisis Claude.
-- **LOW** jika ada berita searah dengan sebagian konfirmasi, atau teknikal kuat tanpa berita yang bertentangan.
+- **MODERATE** (kandidat) jika ada berita searah dengan sebagian konfirmasi, atau teknikal kuat tanpa berita yang bertentangan.
 - Sisanya dilewati (tidak dikirim).
 
 Keterbatasannya: aturan tidak memahami konteks seperti AI. Misalnya, aturan tidak bisa menilai apakah berita
@@ -301,21 +292,21 @@ Saham dengan rata-rata transaksi di bawah Rp 5 miliar per hari otomatis diabaika
 | `tracking.*` | pelacak TP/SL: geser SL otomatis, batas hari pelacakan |
 | `charts.enabled` / `charts.bars` | kirim gambar chart & jumlah candle yang ditampilkan |
 | `model` | `claude-haiku-5-5` (murah) atau `claude-sonnet-5-5` (lebih tajam) |
-| `send_low_conviction` | `false` = hanya kirim HIGH BUY / HIGH SELL |
+| `send_low_conviction` | `false` = hanya kirim HIGH (tanpa MODERATE) |
 | `min_confirmations_for_high` | jumlah indikator (dari RSI, MACD, MA) yang wajib searah untuk label HIGH |
 | `max_candidates_stock` / `_crypto` | jumlah aset yang dianalisis Claude per putaran (memengaruhi biaya) |
 | `universe.crypto.exchanges` | urutan exchange untuk daftar koin, OI, dan funding |
 | `universe.crypto.min_volume_usd` | volume 24 jam minimum koin |
 | `derivatives.*` | ambang funding dan OI |
 | `x_sentiment.*` | berapa kandidat yang dicek di X (memengaruhi biaya X API) |
-| `confluence.*` | jumlah sumber minimum untuk LOW dan batas sumber yang berlawanan |
+| `pillars.*` | jumlah pilar minimum untuk MODERATE / HIGH, veto laporan laba |
 | `smart_money.*` | ambang transaksi whale |
 | `cooldown_hours` | jeda sebelum aset yang sama boleh di-alert lagi |
 | `volume_spike_ratio`, `big_move_pct_*` | sensitivitas screener |
 | `general_feeds` | tambahkan RSS berita favorit Anda |
 | `universe.us.*` | saham AS big cap: batas market cap, jumlah |
 | `universe.commodity.items` | daftar komoditas (simbol Yahoo + kode kontrak CFTC) |
-| `signal_rules` | sinyal yang boleh dikirim per pasar (IDX: hanya HIGH BUY) |
+| `signal_rules` | sinyal yang boleh dikirim per pasar (IDX: HIGH & MODERATE BUY) |
 | `tracking.*` | pelacak TP/SL: geser SL otomatis, batas hari pelacakan |
 | `charts.enabled` / `charts.bars` | kirim gambar chart & jumlah candle yang ditampilkan |
 | `model` | model Claude yang dipakai |
@@ -328,6 +319,6 @@ Untuk menekan biaya, turunkan `max_candidates_stock` / `max_candidates_crypto` a
 - Data harga dari Yahoo Finance tertunda ±10–15 menit dan kadang membatasi request dari server.
   Jika banyak data gagal di GitHub Actions, jalankan di komputer/VPS sendiri.
 - Bot mengingat alert yang sudah dikirim di `state/alerts.json`. Aset yang sama baru dikirim lagi setelah
-  cooldown, kecuali conviction naik dari LOW ke HIGH atau arahnya berbalik.
+  cooldown, kecuali conviction naik dari MODERATE ke HIGH atau arahnya berbalik.
 - Ingin mengubah perilaku bot? Buka folder ini dengan Claude Code dan minta perubahannya langsung,
   misalnya "tambahkan indikator Stochastic" atau "kirim ringkasan harian jam 8 pagi".

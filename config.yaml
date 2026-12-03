@@ -38,7 +38,11 @@ universe:
     exchanges: [binance, bybit, okx, kucoinfutures, gate, hyperliquid]
     quotes: [USDT, USDC]
     include_spot_only: true             # sertakan koin yang hanya ada di spot (tanpa OI/funding)
-    min_volume_usd: 1000000             # volume 24 jam minimum ($1 juta) agar koin "zombie" tidak ikut
+    # Exchange tambahan (spot) untuk koin yang TIDAK ada di exchange utama -> lebih banyak koin yang
+    # bisa ditradingkan. Yang tidak bisa diakses dari server otomatis dilewati.
+    extra_spot_exchanges: [gate, kucoin, mexc, bitget]
+    max_extra_per_exchange: 150         # maks. koin tambahan per exchange (paling likuid), agar putaran tetap cepat
+    min_volume_usd: 300000              # volume 24 jam minimum ($300 ribu) agar koin "zombie" tidak ikut
     top_n: 200                          # hanya untuk source: coingecko
     exclude_stablecoins: true
 
@@ -64,7 +68,7 @@ screener:
   rsi_oversold: 30
   rsi_overbought: 72
   max_candidates_stock: 20              # batas kandidat saham per putaran (mengontrol biaya API)
-  max_candidates_crypto: 20             # batas kandidat crypto per putaran
+  max_candidates_crypto: 40             # batas kandidat crypto per putaran
   max_candidates_us: 15                 # batas kandidat saham AS per putaran (komoditas selalu dianalisis)
 
 news:
@@ -83,30 +87,16 @@ analyst:
   model: claude-haiku-5-5
   fallback_to_rules: true               # jika Claude gagal / kredit habis / tanpa API key -> analisis berbasis aturan
   batch_size: 8
-  send_low_conviction: true             # false = hanya kirim High Buy / High Sell
+  send_low_conviction: true             # true = kirim MODERATE juga; false = hanya HIGH BUY / HIGH SELL
   language: id
 
-confluence:
-  # ⭐ Indikator UTAMA = leading (sering bergerak SEBELUM harga naik/turun).
-  # Volume = padanan Open Interest untuk pasar tanpa futures (saham & crypto spot).
-  key_sources:
-    stock:       [Smart money, Volume, Berita, RSI]
-    crypto_perp: [Smart money, Open Interest, Berita, RSI]
-    crypto_spot: [Smart money, Volume, Berita, RSI]
-    commodity:   [Smart money, Open Interest, Berita, RSI]   # OI & smart money dari laporan resmi CFTC
-  # Bukti uang masuk/keluar: minimal SATU dari daftar ini wajib ✅ (untuk HIGH maupun LOW).
-  money_flow_any:
-    stock:       [Smart money, Volume]
-    crypto_perp: [Smart money, Open Interest]
-    crypto_spot: [Smart money, Volume]
-    commodity:   [Smart money, Open Interest]
-  # LOW = minimal 3 indikator UTAMA ✅. MACD/MA boleh belum searah (tanda sinyal masih dini).
-  low_min_key_sources: {stock: 3, crypto_perp: 3, crypto_spot: 3, commodity: 3}
-  low_max_key_contradictions: {stock: 1, crypto_perp: 1, crypto_spot: 1, commodity: 1}
-  # HIGH = minimal sekian sumber ✅ (crypto perpetual punya 7 sumber, saham & spot punya 6).
-  high_min_sources: {stock: 5, crypto_perp: 6, crypto_spot: 5, commodity: 5}
-  high_max_contradictions: 1
-  veto_sources: [Funding, Smart money]  # jika ❌ (funding terlalu ramai / whale berlawanan), sinyal dibatalkan
+# Sistem 7 pilar (lihat agent/confluence.py). "low" di pengaturan = tingkat MODERATE.
+pillars:
+  moderate_min_ok: 4               # MODERATE: minimal 4 pilar ✅ (Tren & Aliran uang wajib, + Katalis atau Kekuatan relatif)
+  moderate_max_bad: 1              # MODERATE: maksimal 1 pilar ❌ (bukan pilar wajib)
+  high_min_ok: 5                   # HIGH: minimal 5 pilar ✅ ...
+  high_max_missing: 1              # ... dan paling banyak 1 pilar yang berlaku boleh netral, tanpa ❌
+  earnings_block_days: 2           # saham: jangan kirim sinyal jika laporan laba dalam 2 hari (risiko gap)
 
 smart_money:
   enabled: true
@@ -119,7 +109,7 @@ charts:
   bars: 120                     # jumlah candle harian yang ditampilkan
 
 signal_rules:                    # sinyal apa yang boleh dikirim per pasar
-  idx: {directions: [bullish], convictions: [high],    # saham IDX: hanya HIGH BUY (tidak ada short selling)
+  idx: {directions: [bullish], convictions: [high, low], # saham IDX: HIGH BUY & MODERATE BUY (tidak ada short selling)
         require_ok: [Smart money]}                     # + Smart money (akumulasi/asing) WAJIB ✅, tidak cukup Volume saja
   us: {directions: [bullish, bearish], convictions: [high, low]}
   commodity: {directions: [bullish, bearish], convictions: [high, low]}

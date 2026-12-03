@@ -12,6 +12,7 @@ import sys
 
 import yaml
 
+from agent.fmt import action_label, conv_label
 from agent import analyst, confluence, news, notifier, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
 from agent.state import AlertState
 
@@ -148,7 +149,7 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         if smcfg["enabled"]:
             try:
                 if a.is_crypto and ex:
-                    sm.update(smart_money.exchange_flow(ex, a, smcfg))
+                    sm.update(smart_money.exchange_flow(ex.venue(a), a, smcfg))
                 elif a.market == "commodity" and a.base:
                     sm.update(flows.cot(a.base))
                 elif a.market == "us":
@@ -165,6 +166,23 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
              sum(any(k in c["smart"] for k in ("insider_buy_count_90d", "inst_change_pct", "short_change_pct"))
                  for c in cands),
              sum("foreign_days" in c["smart"] for c in cands))
+
+    # Pilar: tren jangka panjang, rezim pasar (IHSG / S&P 500 / BTC / imbal hasil riil + DXY), laporan laba
+    from agent import pillars
+
+    btc = next((a for a in crypto if a.base == "BTC"), None)
+    regime = pillars.load_regime({c["asset"].market for c in cands},
+                                 prices.get(btc.yf_symbol) if btc else None)
+    n_earn = 0
+    for c in cands:
+        a = c["asset"]
+        c["regime"] = regime
+        c["trend"] = pillars.trend_state(prices.get(a.yf_symbol))
+        if a.market in ("us", "idx"):
+            c["earnings"] = pillars.earnings(a.yf_symbol)
+            n_earn += bool(c["earnings"])
+    if n_earn:
+        log.info("Data laporan laba: %d saham", n_earn)
 
     # Sentimen X untuk kandidat crypto
     x_sentiment.enrich([c for c in cands if c["asset"].is_crypto], cfg["x_sentiment"])
@@ -196,7 +214,7 @@ def make_chart(s: dict, cand: dict, cfg: dict) -> bytes | None:
         from agent import chart
 
         t, a = cand["tech"], cand["asset"]
-        label = f"{s['conviction'].upper()} {'BUY' if s['direction'] == 'bullish' else 'SELL'}"
+        label = action_label(s["conviction"], s["direction"])
         cf = s.get("confluence") or {}
         sub = (f"RSI {t.get('rsi14')} · tren {t.get('trend')} · volume {t.get('volume_ratio')}x · "
                f"konfluensi {cf.get('ok', 0)}/{cf.get('total', 0)} · utama {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}")
@@ -283,32 +301,32 @@ def main():
         if r and s.get("conviction") in ("high", "low") and (
                 s.get("direction") not in r.get("directions", ["bullish", "bearish"])
                 or s.get("conviction") not in r.get("convictions", ["high", "low"])):
-            log.info("DIBUANG aturan pasar %s: %s %s %s (hanya %s %s)", c["asset"].market, s["symbol"],
-                     s["conviction"].upper(), "BUY" if s["direction"] == "bullish" else "SELL",
-                     "/".join(x.upper() for x in r.get("convictions", [])),
+            log.info("DIBUANG aturan pasar %s: %s %s (hanya %s %s)", c["asset"].market, s["symbol"],
+                     action_label(s["conviction"], s["direction"]),
+                     "/".join(conv_label(x) for x in r.get("convictions", [])),
                      "/".join("BUY" if d == "bullish" else "SELL" for d in r.get("directions", [])))
             s["conviction"] = "skip"
         elif r and s.get("conviction") in ("high", "low") and r.get("require_ok"):
             res = s.get("confluence") or {}
-            okmap = {name: ok for name, ok, *_ in res.get("checks", [])}
+            okmap = {name: ok for name, ok, *_ in res.get("checks", [])} | (res.get("sub") or {})
             miss = [n for n in r["require_ok"] if okmap.get(n) is not True]
             if miss:
-                log.info("DIBUANG aturan pasar %s: %s %s %s (%s wajib ✅)", c["asset"].market, s["symbol"],
-                         s["conviction"].upper(), "BUY" if s["direction"] == "bullish" else "SELL", ", ".join(miss))
+                log.info("DIBUANG aturan pasar %s: %s %s (%s wajib ✅)", c["asset"].market, s["symbol"],
+                         action_label(s["conviction"], s["direction"]), ", ".join(miss))
                 s["conviction"] = "skip"
 
     allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
     picks = [s for s in signals if s.get("conviction") in allowed and s.get("symbol") in by_sym
              and s.get("direction") in ("bullish", "bearish")]
     picks.sort(key=lambda s: (s["conviction"] != "high", -by_sym[s["symbol"]]["score"]))
-    log.info("Sinyal: %d (high %d, low %d)", len(picks),
+    log.info("Sinyal: %d (high %d, moderate %d)", len(picks),
              sum(s["conviction"] == "high" for s in picks), sum(s["conviction"] == "low" for s in picks))
 
     state, sent = AlertState(), 0
     for s in picks:
         if sent >= alcfg["max_alerts_per_run"]:
             break
-        label = f"{s['conviction'].upper()} {'BUY' if s['direction'] == 'bullish' else 'SELL'}"
+        label = action_label(s["conviction"], s["direction"])
         if tcfg.get("enabled", True):
             same = [t for t in book.open_for(s["symbol"]) if t["direction"] == s["direction"]]
             if same:
@@ -352,7 +370,8 @@ def main():
             ok = bool(text_id)
             if ok and tcfg.get("enabled", True) and s.get("plan"):
                 book.add(s, cand, photo_id or (text_id if text_id and text_id > 0 else None),
-                         LAST_EXCHANGE.name if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
+                         (cand["asset"].exchange or LAST_EXCHANGE.name)
+                         if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
         log.info("%s: %s %s", "DIKIRIM" if ok else "GAGAL KIRIM", s["symbol"], label)
         if ok:
             sent += 1
