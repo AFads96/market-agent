@@ -74,6 +74,11 @@
   "direction": "bullish",
   "ts": 1796046010.3437104
  },
+ "NET/USDT": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1796299891.780913
+ },
  "NIGHT/USDT": {
   "conviction": "low",
   "direction": "bullish",
