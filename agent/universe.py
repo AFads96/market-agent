@@ -247,4 +247,7 @@ def download_prices(assets: list[Asset], period: str = "1y", chunk: int = 150) -
             except KeyError:
                 pass
     log.info("Data harga didapat untuk %d/%d aset", len(data), len(syms))
+    miss = [s for s in syms if s not in data]
+    if miss and len(miss) <= 20:
+        log.info("Tanpa data harga (dilewati): %s", ", ".join(miss))
     return data

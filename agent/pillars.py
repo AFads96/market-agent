@@ -28,15 +28,15 @@ def _num(v):
         return None
 
 
-def trend_state(df: pd.DataFrame | None) -> dict | None:
-    """Tren jangka panjang dari OHLCV harian: harga vs MA200 (MA100 bila riwayat < 200 hari),
-    MA50 vs MA panjang, dan return ~12 bulan (atau sepanjang riwayat yang ada, minimal 120 hari)."""
-    if df is None or len(df) < 120:
+def trend_state(df: pd.DataFrame | None, min_days: int = 60) -> dict | None:
+    """Tren jangka panjang dari OHLCV harian: harga vs MA200 (MA100 bila riwayat < 200 hari, MA50 bila
+    < 120 hari, mis. koin baru), MA50 vs MA panjang, dan return ~12 bulan (atau sepanjang riwayat)."""
+    if df is None or len(df) < min_days:
         return None
     c = df["Close"].dropna()
-    if len(c) < 120:
+    if len(c) < min_days:
         return None
-    n_long = 200 if len(c) >= 200 else 100
+    n_long = 200 if len(c) >= 200 else 100 if len(c) >= 120 else 50
     ma_long = c.rolling(n_long).mean().iloc[-1]
     ma50 = c.rolling(50).mean().iloc[-1]
     look = min(252, len(c) - 1)
@@ -44,21 +44,27 @@ def trend_state(df: pd.DataFrame | None) -> dict | None:
     r63 = float((c.iloc[-1] / c.iloc[-64] - 1) * 100) if len(c) > 64 else None
     r30 = float((c.iloc[-1] / c.iloc[-31] - 1) * 100) if len(c) > 31 else None
     r20 = float((c.iloc[-1] / c.iloc[-21] - 1) * 100) if len(c) > 21 else None
+    try:
+        months = max(1, round((c.index[-1] - c.index[-1 - look]).days / 30.4))
+    except Exception:
+        months = max(1, round(look / 21))
     win = df.tail(252)
     return {"price": float(c.iloc[-1]), "ma_long": float(ma_long), "ma_long_n": n_long, "ma50": float(ma50),
-            "ret_long": float(ret), "ret_long_days": int(look), "ret_63d": r63, "ret_30d": r30, "ret_20d": r20,
+            "ret_long": float(ret), "ret_long_days": int(look), "ret_long_months": months, "ret_63d": r63, "ret_30d": r30, "ret_20d": r20,
             "high_52w": float(win["High"].max()), "low_52w": float(win["Low"].min())}
 
 
 def trend_vote(ts: dict | None, d: str) -> tuple[bool | None, str]:
     """Pilar Tren untuk satu aset / indeks."""
     if not ts:
-        return None, "riwayat harga kurang dari 120 hari"
+        return None, "riwayat harga kurang dari 60 hari"
     p, ml, r = ts["price"], ts["ma_long"], ts["ret_long"]
     above, up = p > ml, r > 0
-    mth = round(ts["ret_long_days"] / 21)
+    mth = ts.get("ret_long_months") or max(1, round(ts["ret_long_days"] / 21))
     txt = (f"harga {'di atas' if above else 'di bawah'} MA{ts['ma_long_n']} ({(p / ml - 1) * 100:+.1f}%), "
-           f"return {mth} bln {r:+.1f}%, MA50 {'>' if ts['ma50'] > ml else '<'} MA{ts['ma_long_n']}")
+           f"return {mth} bln {r:+.1f}%"
+           + (f", MA50 {'>' if ts['ma50'] > ml else '<'} MA{ts['ma_long_n']}" if ts["ma_long_n"] != 50
+              else " (riwayat pendek)"))
     bull = d == "bullish"
     if (above and up) if bull else (not above and not up):
         return True, txt + (" → tren naik" if bull else " → tren turun")

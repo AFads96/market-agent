@@ -165,26 +165,46 @@ class CryptoExchange:
         return out
 
     # ---------- harga ----------
+    def _fetch_daily(self, v, a: Asset, days: int):
+        """Candle harian; coba beberapa batas jumlah candle karena tiap exchange berbeda."""
+        syms = [v.spot.get(a.base) or a.yf_symbol]       # spot dulu (riwayat lebih panjang), lalu perp
+        if a.yf_symbol not in syms:
+            syms.append(a.yf_symbol)
+        err = None
+        for s in syms:
+            for lim in (days, 200, 100, None):
+                try:
+                    rows = v.ex.fetch_ohlcv(s, "1d", limit=lim) if lim else v.ex.fetch_ohlcv(s, "1d")
+                    if rows:
+                        return rows, None
+                except Exception as e:
+                    err = e
+        return None, err
+
     def ohlcv(self, assets: list[Asset], days: int = 300) -> dict[str, pd.DataFrame]:
         data = {}
+        fails: dict[str, list] = {}
         for i, a in enumerate(assets):
             v = self.venue(a)
-            sym = v.spot.get(a.base) or a.yf_symbol   # spot dulu (riwayat lebih panjang), lalu perp
-            try:
-                rows = v.ex.fetch_ohlcv(sym, "1d", limit=days)
-            except Exception:
-                try:   # sebagian exchange membatasi jumlah candle per permintaan
-                    rows = v.ex.fetch_ohlcv(sym, "1d", limit=200) or v.ex.fetch_ohlcv(a.yf_symbol, "1d", limit=200)
-                except Exception as e:
-                    log.debug("OHLCV %s gagal: %s", a.symbol, e)
-                    continue
+            f = fails.setdefault(v.name, [0, 0, None])     # [gagal, dicoba, contoh error]
+            if f[1] >= 10 and f[0] == f[1]:
+                f[0] += 1; f[1] += 1                      # exchange ini selalu gagal -> lewati sisanya
+                continue
+            f[1] += 1
+            rows, err = self._fetch_daily(v, a, days)
             if rows:
                 df = pd.DataFrame(rows, columns=["ts", "Open", "High", "Low", "Close", "Volume"])
                 df.index = pd.to_datetime(df["ts"], unit="ms")
                 data[a.yf_symbol] = df.drop(columns="ts")
+            else:
+                f[0] += 1
+                f[2] = f[2] or (str(err)[:120] if err else "data kosong")
             if i and i % 100 == 0:
                 log.info("OHLCV crypto: %d/%d", i, len(assets))
         log.info("Data harga crypto: %d/%d aset", len(data), len(assets))
+        for name, (n_bad, n_try, ex_err) in fails.items():
+            if n_bad:
+                log.warning("OHLCV gagal di %s: %d/%d koin (contoh: %s)", name, n_bad, n_try, ex_err)
         return data
 
     # ---------- derivatif ----------
