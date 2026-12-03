@@ -29,6 +29,11 @@
   "direction": "bearish",
   "ts": 1796089282.6095035
  },
+ "BTC/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796310717.4477434
+ },
  "CBRS/USDT": {
   "conviction": "high",
   "direction": "bullish",
