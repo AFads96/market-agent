@@ -49,6 +49,11 @@
   "direction": "bearish",
   "ts": 1796166559.132506
  },
+ "CRWD": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1796325129.2186096
+ },
  "CTRA": {
   "conviction": "low",
   "direction": "bearish",
