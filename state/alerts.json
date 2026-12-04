@@ -24,6 +24,11 @@
   "direction": "bullish",
   "ts": 1796184187.5439098
  },
+ "BNB/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796411510.8103998
+ },
  "BSSR": {
   "conviction": "low",
   "direction": "bearish",

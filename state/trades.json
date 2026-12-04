@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796046005285,
-   "checked_ms": 1796407200000,
+   "checked_ms": 1796410800000,
    "msg_id": 61,
    "plan_v": 2,
    "plan_ms": 1796184162697
@@ -787,6 +787,40 @@
    "sent_ms": 1796404298004,
    "checked_ms": 1796410800000,
    "msg_id": 165,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2
+  },
+  {
+   "id": "ea16adc7",
+   "symbol": "BNB/USDT",
+   "market": "crypto",
+   "data_symbol": "BNB/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 485.27,
+   "sl_initial": 527.852,
+   "sl": 527.852,
+   "sl_kind": "awal",
+   "tps": [
+    442.688,
+    394.03106949999994,
+    357.524
+   ],
+   "tp_rr": [
+    1.0,
+    2.1426642830303897,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796411510810,
+   "checked_ms": 1796411510810,
+   "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
    "plan_v": 2
