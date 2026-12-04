@@ -104,6 +104,11 @@
   "direction": "bearish",
   "ts": 1796136267.1893122
  },
+ "ORCL/USDT": {
+  "conviction": "high",
+  "direction": "bearish",
+  "ts": 1796404298.0045884
+ },
  "PERAK (XAG)": {
   "conviction": "high",
   "direction": "bearish",
