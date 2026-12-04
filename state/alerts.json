@@ -44,6 +44,11 @@
   "direction": "bearish",
   "ts": 1796166562.112107
  },
+ "COIN/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796346766.5914352
+ },
  "CRDO/USDT": {
   "conviction": "low",
   "direction": "bearish",
