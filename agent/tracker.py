@@ -39,6 +39,21 @@ def _age(ms_from: int, ms_to: int) -> str:
     return (f"{d} hari " if d else "") + (f"{h} jam" if h or d else f"{m} menit")
 
 
+def _journal(sig: dict, cand: dict) -> dict:
+    """Catatan kondisi saat sinyal dikirim, untuk evaluasi: pilar mana yang benar-benar memprediksi hasil."""
+    cf = sig.get("confluence") or {}
+    p = sig.get("plan") or {}
+    t = cand.get("tech") or {}
+    return {
+        "pillars": {name: ok for name, ok, *_ in cf.get("checks", [])},
+        "ok": cf.get("ok"), "total": cf.get("total"), "bad": cf.get("bad"), "bonus": cf.get("bonus"),
+        "filters": cf.get("filters") or {}, "engine": sig.get("engine"),
+        "sl_pct": p.get("sl_pct"), "atr_pct": t.get("atr_pct"), "rsi": t.get("rsi14"),
+        "kind": ("perp" if getattr(cand.get("asset"), "has_perp", False) else "spot")
+        if getattr(cand.get("asset"), "is_crypto", False) else None,
+    }
+
+
 class TradeBook:
     def __init__(self, path: str = "state/trades.json"):
         self.path = Path(path)
@@ -61,12 +76,13 @@ class TradeBook:
             "hit": [False, False, False], "sent_ms": now, "checked_ms": now, "msg_id": msg_id,
             "entry_mode": "market", "filled": True,   # dieksekusi di harga saat sinyal dikirim
             "plan_v": PLAN_V,
+            "journal": _journal(sig, cand),
         })
 
     def close(self, t: dict, reason: str, price: float | None, when_ms: int):
         t.update({"closed_reason": reason, "closed_price": price, "closed_ms": when_ms})
         self.data["open"] = [x for x in self.data["open"] if x["id"] != t["id"]]
-        self.data["closed"] = (self.data["closed"] + [t])[-200:]   # simpan 200 riwayat terakhir
+        self.data["closed"] = (self.data["closed"] + [t])[-1000:]   # simpan 1000 riwayat terakhir (jurnal)
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -187,6 +203,8 @@ def _total_line(t: dict, ev: dict) -> str | None:
         return f"{icon} <b>Total profit terkunci: {tot:+.2f}%</b> (keluar 1/3 di {', '.join(f'TP{i + 1}' for i in range(n))})"
     if ev["type"] == "sl" and ev["kind"] == "awal":
         return f"{icon} <b>Total hasil posisi: {tot:+.2f}%</b> (seluruh posisi keluar di SL)"
+    if n == 0 and ev.get("price") is not None:
+        return f"{icon} <b>Total hasil posisi: {tot:+.2f}%</b> (seluruh posisi keluar di {_f_any(t, ev['price'])})"
     return f"{icon} <b>Total hasil posisi: {tot:+.2f}%</b> (1/3 per TP tercapai + sisa posisi di {_f_any(t, ev['price'])})"
 
 
@@ -246,6 +264,15 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
                  f"Sudah {ev['days']} hari tanpa menyentuh TP3 atau SL.",
                  f"Harga terakhir {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry)",
                  _total_line(t, ev), f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
+    elif ev["type"] == "time":
+        pct = _pct(t, ev["price"])
+        icon = "📈" if pct > 0 else "📉" if pct < 0 else "➖"
+        lines = [f"⌛ <b>TIME STOP</b> · <b>{sym}</b> · {label}",
+                 f"TP1 belum tercapai dalam {ev['days']:g} hari, posisi ditutup di harga sekarang {_f(ev['price'])}",
+                 f"{icon} <b>{pct:+.1f}%</b> dari entry {_f(t['entry'])}",
+                 _total_line(t, ev),
+                 "💡 Harga tidak bergerak sesuai rencana; modal dipindahkan ke peluang lain.",
+                 f"📋 {_status(t)}", "", "⛔ <b>Pelacakan dihentikan.</b>"]
     elif ev["type"] == "replan":
         o = ev["old"]
         lines = [f"📐 <b>RENCANA DIPERBARUI</b> · <b>{sym}</b> · {label}",
@@ -275,6 +302,14 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
 
 
 # ---------- putaran pelacakan ----------
+def _time_stop_days(t: dict, cfg: dict) -> float | None:
+    ts = cfg.get("time_stop_days")
+    if isinstance(ts, dict):
+        v = ts.get(t.get("market"))
+        return float(v) if v else None
+    return float(ts) if ts else None
+
+
 def run(book: TradeBook, cfg: dict, send, cx=None, charts: bool = True) -> dict:
     """send(text, reply_to, png=None) -> message_id|None. Update TP/SL dikirim bersama foto chart.
     Mengembalikan ringkasan untuk log."""
@@ -296,19 +331,24 @@ def run(book: TradeBook, cfg: dict, send, cx=None, charts: bool = True) -> dict:
                 now - t["sent_ms"] > cfg.get("limit_fill_days", 3) * 86400000:
             events = [{"type": "cancelled", "why": "not_filled", "days": cfg.get("limit_fill_days", 3), "ts": now,
                        "price": last_price}]
+        elif not events and last_price is not None and t.get("filled", True) and not any(t["hit"]) \
+                and _time_stop_days(t, cfg) and now - t["sent_ms"] > _time_stop_days(t, cfg) * 86400000:
+            # time stop: TP1 belum tercapai dalam batas waktu -> keluar di harga sekarang (modal berputar)
+            events = [{"type": "time", "price": last_price, "days": _time_stop_days(t, cfg), "ts": now}]
         elif not events and last_price is not None and now - t["sent_ms"] > cfg.get("max_days", 30) * 86400000:
             events = [{"type": "expired", "price": last_price, "days": cfg.get("max_days", 30), "ts": now}]
         for ev in events:
             text = format_event(t, ev, now)
-            png = event_chart(t, ev, cx) if charts and ev["type"] in ("tp", "sl") else None
+            png = event_chart(t, ev, cx) if charts and ev["type"] in ("tp", "sl", "time") else None
             send(text, t.get("msg_id"), png)
             stats["update"] += 1
             log.info("PELACAK %s: %s%s", t["symbol"], ev["type"].upper(), f" {ev['n']}" if ev.get("n") else
                      f" ({ev.get('kind', '')})")
-        final = next((e for e in events if e["type"] in ("sl", "expired", "cancelled")
+        final = next((e for e in events if e["type"] in ("sl", "expired", "cancelled", "time")
                       or (e["type"] == "tp" and e["n"] == 3)), None)
         if final:
-            reason = {"tp": "TP3", "expired": "kedaluwarsa", "cancelled": "dibatalkan"}.get(final["type"]) \
+            reason = {"tp": "TP3", "expired": "kedaluwarsa", "cancelled": "dibatalkan",
+                      "time": "time stop"}.get(final["type"]) \
                 or "SL " + final["kind"]
             book.close(t, reason, final["price"], final.get("ts", now))
             stats["ditutup"] += 1
@@ -377,6 +417,9 @@ def event_chart(t: dict, ev: dict, cx=None, df=None) -> bytes | None:
         if ev["type"] == "tp":
             what, col = f"TP{ev['n']} TERCAPAI", "#00e676"
             mark = f"TP{ev['n']} {_pct(t, ev['price']):+.1f}%"
+        elif ev["type"] == "time":
+            what, col = f"TIME STOP {ev['days']:g} HARI", "#ffb74d"
+            mark = f"Keluar {_pct(t, ev['price']):+.1f}%"
         else:
             what = {"awal": "STOP LOSS", "break-even": "KELUAR BREAK-EVEN"}.get(ev["kind"], "TRAILING STOP")
             col = "#ff5252" if ev["kind"] == "awal" else "#ffb74d"
@@ -386,10 +429,9 @@ def event_chart(t: dict, ev: dict, cx=None, df=None) -> bytes | None:
         sub = (f"{label} · entry {_f_any(t, t['entry'])} · {mark}"
                + (f" · total posisi {tot:+.2f}%" if tot is not None else "")
                + f" · {_when(ev['ts'])}")
-        plan = {"sl": snap["sl"] if ev["type"] == "tp" else ev["price"], "sl_initial": t.get("sl_initial"),
+        plan = {"sl": snap["sl"] if ev["type"] in ("tp", "time") else ev["price"], "sl_initial": t.get("sl_initial"),
                 "tps": [{"price": p} for p in t["tps"]], "hit": snap["hit"], "entry": t["entry"], "show_entry": True,
-                "sl_label": "SL" if t.get("sl_kind", "awal") == "awal" and ev["type"] == "tp" and not any(snap["hit"])
-                else ("SL" if ev["type"] == "sl" else "SL baru")}
+                "sl_label": "SL baru" if (any(snap["hit"]) and ev["type"] == "tp") else "SL"}
         when = pd.Timestamp(ev["ts"], unit="ms")
         return chart.render(df, f"{t['symbol']} · {what}", sub,
                             {"plan": plan, "event": (ev["price"], mark, col, when)}, bars=120)

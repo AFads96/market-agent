@@ -37,6 +37,10 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     lines = [
         f"{icon} <b>{action}</b>",
         f"<b>{e(a.symbol)}</b> ({mkt}) · {_fmt_price(t.get('price'), a.market)} ({(t.get('change_pct') or 0):+.2f}%)",
+    ]
+    if sig.get("exposure_warn"):
+        lines.append(f"⚠️ <b>{e(sig['exposure_warn'])}</b>")
+    lines += [
         "",
         f"💡 <b>{e(sig.get('headline'))}</b>",
         f"📰 <b>Alasan:</b> {e(sig.get('reason'))}",
@@ -112,9 +116,10 @@ def photo_caption(sig: dict, cand: dict) -> str:
     icon = ("🟢🟢" if high else "🟢") if bull else ("🔴🔴" if high else "🔴")
     action = action_label(sig["conviction"], sig.get("direction"))
     cf = sig.get("confluence") or {}
+    warn = "\n⚠️ <b>Eksposur tinggi</b>: banyak posisi searah masih terbuka" if sig.get("exposure_warn") else ""
     return (f"{icon} <b>{action}</b> · <b>{html.escape(a.symbol)}</b> · {_fmt_price(t.get('price'), a.market)} "
-            f"({(t.get('change_pct') or 0):+.2f}%)\n🧭 Konfluensi {cf.get('ok', 0)}/{cf.get('total', 0)} · "
-            f"⭐ utama {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}{_plan_line(sig.get('plan'))}"
+            f"({(t.get('change_pct') or 0):+.2f}%)\n🧭 Pilar {cf.get('ok', 0)}/{cf.get('total', 0)} ✅ · "
+            f"⭐ wajib {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}{_plan_line(sig.get('plan'))}{warn}"
             f"\n⬇️ Analisis lengkap di bawah")
 
 

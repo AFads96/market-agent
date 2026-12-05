@@ -14,7 +14,9 @@ MODERATE: pilar wajib ✅, Katalis atau Kekuatan relatif ✅, rezim tidak berlaw
           maks. 1 pilar ❌ (bukan pilar wajib).
 HIGH    : pilar wajib ✅, Katalis + Kekuatan relatif + Timing ✅, rezim ✅ (jika berlaku), tanpa ❌,
           pilar ✅ >= jumlah pilar yang berlaku - 1 (minimal 5).
-VETO    : Smart money ❌, funding terlalu ramai searah, atau laporan laba saham dalam 2 hari.
+VETO    : Smart money ❌, funding terlalu ramai searah, laporan laba saham dalam 2 hari,
+          altcoin BUY saat BTC tren turun TANPA bukti koin lebih kuat dari BTC (filter BTC lunak),
+          atau harga sudah "lari" > 2,5x ATR dari MA20 (jangan kejar harga; tunggu Recommended Entry).
 """
 from __future__ import annotations
 
@@ -241,6 +243,32 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
         veto.append("funding terlalu ramai")
     if a.market in ("idx", "us") and earn.get("next_days") is not None and earn["next_days"] <= pcfg.get("earnings_block_days", 2):
         veto.append(f"laporan laba dalam {earn['next_days']:.1f} hari")
+    # filter BTC lunak: altcoin BUY melawan tren turun BTC hanya jika koin jelas lebih kuat dari BTC
+    fcfg = cfg.get("filters", {})
+    btc_down, rs_btc = None, None
+    b = reg.get("btc")
+    if a.is_crypto and a.base != "BTC" and b:
+        btc_down = pillars.trend_vote(b, "bullish")[0] is False
+        if ts and ts.get("ret_30d") is not None and b.get("ret_30d") is not None:
+            rs_btc = ts["ret_30d"] - b["ret_30d"]
+        if fcfg.get("btc_filter", True) and d in fcfg.get("btc_filter_directions", ["bullish"]):
+            need = float(fcfg.get("btc_filter_min_rs", 5))
+            strong = rs_btc is not None and (rs_btc >= need if bull else rs_btc <= -need)
+            against = btc_down if bull else (pillars.trend_vote(b, "bearish")[0] is False)
+            if against and not strong:
+                veto.append(f"BTC tren {'turun' if bull else 'naik'} & koin tidak lebih "
+                            f"{'kuat' if bull else 'lemah'} dari BTC (selisih 1 bln "
+                            f"{'n/a' if rs_btc is None else f'{rs_btc:+.1f}%'}, perlu "
+                            f"{'≥ +' if bull else '≤ -'}{need:g}%)")
+    # jangan kejar harga: jarak harga ke MA20 dalam satuan ATR
+    ext = None
+    if t.get("price") and t.get("sma20") and t.get("atr_pct"):
+        ext = (t["price"] - t["sma20"]) / (t["atr_pct"] / 100 * t["price"])
+        lim = float(fcfg.get("max_extension_atr", 2.5))
+        if (ext > lim) if bull else (ext < -lim):
+            veto.append(f"harga sudah lari {abs(ext):.1f}x ATR {'di atas' if bull else 'di bawah'} MA20 "
+                        f"(maks {lim:g}x), tunggu pullback")
+
     rez = by["Rezim"]
     rez_bad = rez[4] and rez[1] is False
     cat_or_rs = by["Katalis"][1] is True or by["Kekuatan relatif"][1] is True
@@ -259,7 +287,9 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     checks = [(p[0], p[1], p[2], p[3]) for p in pl if p[4] or (a.is_crypto and p[0] == "Rezim")]
     return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
             "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto,
-            "sub": {"Smart money": sm_ok, "Funding": fund_ok}}
+            "sub": {"Smart money": sm_ok, "Funding": fund_ok},
+            "filters": {"ext_atr": None if ext is None else round(ext, 2),
+                        "rs_btc": None if rs_btc is None else round(rs_btc, 2), "btc_down": btc_down}}
 
 
 def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:
