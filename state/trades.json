@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -203,7 +203,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -238,7 +238,7 @@
     false
    ],
    "sent_ms": 1796144975243,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 89,
    "entry_mode": "market",
    "filled": true,
@@ -350,74 +350,6 @@
    "plan_v": 2
   },
   {
-   "id": "7faa3634",
-   "symbol": "NIGHT/USDT",
-   "market": "crypto",
-   "data_symbol": "NIGHT/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 0.048254,
-   "sl_initial": 0.0429162,
-   "sl": 0.0429162,
-   "sl_kind": "awal",
-   "tps": [
-    0.053591799999999995,
-    0.058352853680000004,
-    0.06426739999999999
-   ],
-   "tp_rr": [
-    1.0,
-    1.8919505564090098,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796209748239,
-   "checked_ms": 1796472000000,
-   "msg_id": 121,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
-  },
-  {
-   "id": "679e02d1",
-   "symbol": "ETH/USDT",
-   "market": "crypto",
-   "data_symbol": "ETH/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 1682.38,
-   "sl_initial": 1821.93,
-   "sl": 1545.8935614,
-   "sl_kind": "trailing TP1",
-   "tps": [
-    1545.8935614,
-    1403.2800000000002,
-    1263.7300000000002
-   ],
-   "tp_rr": [
-    0.9780468548907216,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    true,
-    true,
-    false
-   ],
-   "sent_ms": 1796213363868,
-   "checked_ms": 1796472000000,
-   "msg_id": 123,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
-  },
-  {
    "id": "8c86ef32",
    "symbol": "XPD/USDT",
    "market": "crypto",
@@ -445,7 +377,7 @@
     false
    ],
    "sent_ms": 1796227773885,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 130,
    "entry_mode": "market",
    "filled": true,
@@ -479,42 +411,8 @@
     false
    ],
    "sent_ms": 1796234961940,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 134,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
-  },
-  {
-   "id": "66f4420c",
-   "symbol": "KCS/USDT",
-   "market": "crypto",
-   "data_symbol": "KCS/USDT",
-   "exchange": "kucoin",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 5.315,
-   "sl_initial": 5.7495,
-   "sl": 4.8805000000000005,
-   "sl_kind": "trailing TP1",
-   "tps": [
-    4.8805000000000005,
-    4.46055075,
-    4.011500000000001
-   ],
-   "tp_rr": [
-    1.0,
-    1.9665115074798625,
-    3.0
-   ],
-   "hit": [
-    true,
-    true,
-    false
-   ],
-   "sent_ms": 1796292686941,
-   "checked_ms": 1796472000000,
-   "msg_id": 144,
    "entry_mode": "market",
    "filled": true,
    "plan_v": 2
@@ -547,7 +445,7 @@
     false
    ],
    "sent_ms": 1796299891780,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 147,
    "entry_mode": "market",
    "filled": true,
@@ -581,7 +479,7 @@
     false
    ],
    "sent_ms": 1796310717447,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 152,
    "entry_mode": "market",
    "filled": true,
@@ -649,7 +547,7 @@
     false
    ],
    "sent_ms": 1796346766591,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 158,
    "entry_mode": "market",
    "filled": true,
@@ -683,7 +581,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -717,7 +615,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1796472000000,
+   "checked_ms": 1796475600000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -1313,6 +1211,117 @@
    "closed_reason": "SL awal",
    "closed_price": 0.135108,
    "closed_ms": 1796424300000
+  },
+  {
+   "id": "7faa3634",
+   "symbol": "NIGHT/USDT",
+   "market": "crypto",
+   "data_symbol": "NIGHT/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.048254,
+   "sl_initial": 0.0429162,
+   "sl": 0.0429162,
+   "sl_kind": "awal",
+   "tps": [
+    0.053591799999999995,
+    0.058352853680000004,
+    0.06426739999999999
+   ],
+   "tp_rr": [
+    1.0,
+    1.8919505564090098,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796209748239,
+   "checked_ms": 1796475600000,
+   "msg_id": 121,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "SL awal",
+   "closed_price": 0.0429162,
+   "closed_ms": 1796475600000
+  },
+  {
+   "id": "679e02d1",
+   "symbol": "ETH/USDT",
+   "market": "crypto",
+   "data_symbol": "ETH/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 1682.38,
+   "sl_initial": 1821.93,
+   "sl": 1545.8935614,
+   "sl_kind": "trailing TP1",
+   "tps": [
+    1545.8935614,
+    1403.2800000000002,
+    1263.7300000000002
+   ],
+   "tp_rr": [
+    0.9780468548907216,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    true,
+    true,
+    true
+   ],
+   "sent_ms": 1796213363868,
+   "checked_ms": 1796475600000,
+   "msg_id": 123,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "TP3",
+   "closed_price": 1263.7300000000002,
+   "closed_ms": 1796474700000
+  },
+  {
+   "id": "66f4420c",
+   "symbol": "KCS/USDT",
+   "market": "crypto",
+   "data_symbol": "KCS/USDT",
+   "exchange": "kucoin",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 5.315,
+   "sl_initial": 5.7495,
+   "sl": 4.8805000000000005,
+   "sl_kind": "trailing TP1",
+   "tps": [
+    4.8805000000000005,
+    4.46055075,
+    4.011500000000001
+   ],
+   "tp_rr": [
+    1.0,
+    1.9665115074798625,
+    3.0
+   ],
+   "hit": [
+    true,
+    true,
+    true
+   ],
+   "sent_ms": 1796292686941,
+   "checked_ms": 1796475600000,
+   "msg_id": 144,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "TP3",
+   "closed_price": 4.011500000000001,
+   "closed_ms": 1796475600000
   }
  ]
 }
