@@ -229,11 +229,34 @@ def make_chart(s: dict, cand: dict, cfg: dict) -> bytes | None:
         return None
 
 
+def send_report(book, cfg: dict, dry_run: bool, force: bool = False):
+    """Laporan kinerja mingguan ke Telegram (jurnal: win rate, R, per pasar/arah/tingkat/pilar)."""
+    from agent import report
+    if not force and not report.due(book.data, cfg):
+        return
+    try:
+        text = report.build(book.data)
+    except Exception as e:
+        log.warning("Laporan kinerja gagal dibuat: %s", e)
+        return
+    if len(text) > 4000:
+        text = text[:3990] + "\n…"
+    if dry_run:
+        print("[LAPORAN]\n" + text)
+        return
+    if notifier.send_telegram(text):
+        log.info("Laporan kinerja mingguan terkirim")
+        report.mark_sent(book.data)
+        book.save()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--report", action="store_true",
+                    help="kirim laporan kinerja (jurnal) ke Telegram sekarang, lalu selesai")
     ap.add_argument("--test-telegram", action="store_true",
                     help="kirim contoh sinyal + simulasi update TP/SL ke Telegram, tanpa menyimpan apa pun")
     args = ap.parse_args()
@@ -241,6 +264,9 @@ def main():
     if args.test_telegram:
         from agent import telegram_test
         telegram_test.run(cfg, dry_run=args.dry_run)
+        return
+    if args.report:
+        send_report(tracker.TradeBook(), cfg, args.dry_run, force=True)
         return
 
     cands, context = find_candidates(cfg)
@@ -273,6 +299,7 @@ def main():
                  st["dicek"], st["update"], st["ditutup"], st["gagal"])
         if not args.dry_run:
             book.save()
+        send_report(book, cfg, args.dry_run)   # laporan mingguan (Senin pagi), sekali per minggu
 
     if args.no_llm:
         print("Konteks:", context)
@@ -334,6 +361,29 @@ def main():
                 log.info("TERTAHAN posisi berjalan: %s %s (sinyal sebelumnya masih dilacak, %s)",
                          s["symbol"], label, hits)
                 continue
+            # batas posisi searah yang masih BERISIKO (belum TP1) per pasar: satu gerakan pasar tidak
+            # boleh memukul terlalu banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung.
+            caps = tcfg.get("max_open_same_direction", {})
+            mkt = by_sym[s["symbol"]]["asset"].market
+            cap_n = caps.get(mkt) if isinstance(caps, dict) else caps
+            if cap_n:
+                at_risk = [t for t in book.data["open"] if t["market"] == mkt and t["direction"] == s["direction"]
+                           and not any(t["hit"])]
+                if len(at_risk) >= int(cap_n):
+                    names = ", ".join(t["symbol"] for t in at_risk)
+                    side = "BUY" if s["direction"] == "bullish" else "SELL"
+                    mkt_name = {"crypto": "crypto", "us": "saham AS", "idx": "saham IDX",
+                                "commodity": "komoditas"}.get(mkt, mkt)
+                    if tcfg.get("exposure_mode", "warn") == "hold":
+                        log.info("TERTAHAN batas posisi searah: %s %s (%d posisi %s %s masih berisiko: %s; maks %d)",
+                                 s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
+                        continue
+                    # mode "warn": tetap dikirim, dengan peringatan eksposur. Keputusan di tangan trader.
+                    s["exposure_warn"] = (f"Eksposur tinggi: sudah ada {len(at_risk)} posisi {mkt_name} {side} "
+                                          f"yang masih berisiko ({names}). Satu gerakan pasar bisa mengenai "
+                                          f"semuanya sekaligus; pertimbangkan ukuran posisi lebih kecil atau lewati.")
+                    log.info("PERINGATAN eksposur: %s %s (%d posisi %s %s masih berisiko: %s; batas %d)",
+                             s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
         if not state.should_send(s["symbol"], s["direction"], s["conviction"], alcfg["cooldown_hours"]):
             log.info("TERTAHAN cooldown: %s %s (%s)", s["symbol"], label, state.why_blocked(s["symbol"]))
             continue

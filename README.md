@@ -142,6 +142,27 @@ atau ➖ (netral / tidak ada data). ⭐ = pilar wajib.
 Saham IDX: **HIGH BUY dan MODERATE BUY** saja (tanpa SELL), dan Smart money wajib ✅.
 Ambang diatur di `config.yaml` → `pillars`. Untuk menerima **HIGH saja**, set `send_low_conviction: false`.
 
+### Filter kualitas tambahan (dari evaluasi hasil trade)
+| Filter | Aturan | Alasan |
+|---|---|---|
+| **Filter BTC lunak** | Altcoin **BUY** saat BTC tren turun hanya dikirim jika koin **mengungguli BTC ≥ 5% dalam 1 bulan**. SELL tidak terpengaruh | Evaluasi awal: crypto BUY melawan pasar turun sering kena SL |
+| **Jangan kejar harga** | Lewati jika harga sudah > **2,5x ATR** dari MA20 (BUY di atas / SELL di bawah). Tunggu pullback ke Recommended Entry | Entry setelah lonjakan besar rawan langsung koreksi ke SL |
+| **Peringatan eksposur** | Jika sudah ada **4** posisi searah per pasar (komoditas 2) yang **masih berisiko** (belum TP1), sinyal berikutnya **tetap dikirim** dengan label **⚠️ Eksposur tinggi** (log: `PERINGATAN eksposur`). Anda yang memutuskan. Set `exposure_mode: hold` untuk menahannya | Satu gerakan pasar tidak boleh memukul banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung |
+| **Time stop** | TP1 belum tercapai dalam **7 hari** (crypto) / **14 hari kalender = 10 hari bursa** (saham, komoditas) → posisi ditutup di harga saat itu, dengan update + foto chart | Modal tidak terikat di posisi yang tidak bergerak |
+
+Semua diatur di `config.yaml` → `filters` dan `tracking`.
+
+### Jurnal & laporan mingguan
+Setiap sinyal yang dikirim menyimpan **jurnal**: status ke-7 pilar, filter (jarak ke MA20 dalam ATR, kinerja vs BTC),
+SL %, ATR, RSI. Setiap **Senin pagi (putaran pertama setelah 08:00 WIB)** Telegram menerima **Laporan Kinerja Mingguan**:
+- hasil minggu ini & sepanjang waktu: jumlah trade, menang/kalah, win rate, total & rata-rata **R**
+  (1R = jarak entry ke SL; keluar bertahap 1/3 per TP), plus posisi terbuka yang profitnya sudah terkunci
+- hasil per pasar & arah (mis. Crypto BUY vs Crypto SELL), per tingkat (HIGH / MODERATE)
+- **pilar mana yang paling sering benar** (win rate saat pilar ✅ vs tidak), sebagai dasar penyesuaian
+- posisi terbuka: bebas risiko vs masih berisiko
+
+Kirim laporan manual: `python run.py --report`. Jadwal diatur di `config.yaml` → `report`.
+
 Deteksi dini yang dihitung:
 - **Akumulasi diam-diam**: OBV & CMF naik padahal harga 10 hari belum bergerak (±3%).
 - **OI naik saat harga datar & funding ≤ 0**: short menumpuk, potensi short squeeze naik.

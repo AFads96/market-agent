@@ -98,6 +98,19 @@ pillars:
   high_max_missing: 1              # ... dan paling banyak 1 pilar yang berlaku boleh netral, tanpa ❌
   earnings_block_days: 2           # saham: jangan kirim sinyal jika laporan laba dalam 2 hari (risiko gap)
 
+# Laporan kinerja mingguan (jurnal) ke Telegram
+report:
+  enabled: true
+  weekday: 0                       # 0 = Senin
+  hour_wib: 8                      # dikirim di putaran pertama setelah pukul 08:00 WIB
+
+# Filter kualitas tambahan (berdasarkan evaluasi hasil trade)
+filters:
+  btc_filter: true                 # altcoin BUY saat BTC tren turun hanya jika koin jelas lebih kuat dari BTC
+  btc_filter_directions: [bullish] # hanya BUY yang disaring (SELL tidak terpengaruh)
+  btc_filter_min_rs: 5             # koin harus mengungguli BTC >= 5% dalam 1 bulan
+  max_extension_atr: 2.5           # jangan kejar harga: lewati jika harga > 2,5x ATR dari MA20
+
 smart_money:
   enabled: true
   idx_foreign_flow: true         # coba ambil net beli/jual asing dari BEI (diblokir dari server luar negeri)
@@ -120,6 +133,17 @@ tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 a
   move_sl_to_entry_after_tp1: true   # setelah TP1, SL digeser ke entry (break-even)
   move_sl_to_tp1_after_tp2: true     # setelah TP2, SL digeser ke TP1 (mengunci profit)
   max_days: 30                       # berhenti melacak jika 30 hari belum menyentuh TP3/SL
+  time_stop_days:                    # TIME STOP: TP1 belum tercapai dalam X hari -> tutup di harga sekarang
+    crypto: 7                        # 7 hari
+    us: 14                           # 14 hari kalender = 10 hari bursa
+    idx: 14
+    commodity: 14
+  exposure_mode: warn               # warn = sinyal tetap dikirim + peringatan eksposur; hold = sinyal ditahan
+  max_open_same_direction:           # batas posisi searah yang MASIH BERISIKO (belum TP1) per pasar.
+    crypto: 4                        # di atas batas ini sinyal diberi peringatan "⚠️ Eksposur tinggi"
+    us: 4
+    idx: 4
+    commodity: 2
 
 
 trade_plan:                        # standar SL/TP ala trader profesional
