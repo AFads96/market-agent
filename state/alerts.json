@@ -69,6 +69,11 @@
   "direction": "bearish",
   "ts": 1796089279.8841238
  },
+ "EMAS (XAU)": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1796584226.3199697
+ },
  "ETH/USDT": {
   "conviction": "low",
   "direction": "bearish",
