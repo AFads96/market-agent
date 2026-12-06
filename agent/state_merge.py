@@ -61,7 +61,14 @@ def merge_trades(ours: dict, theirs: dict) -> dict:
         if tid in opened and tid not in seen:
             open_list.append(opened[tid])
             seen.add(tid)
-    closed_list = sorted(closed.values(), key=lambda t: t.get("closed_ms") or 0)[-1000:]
+    # urutan stabil: ikuti urutan di repo, lalu tambahan dari putaran ini (tanpa perubahan acak tiap putaran)
+    c_order = [t["id"] for t in theirs.get("closed", [])] + [t["id"] for t in ours.get("closed", [])]
+    c_seen, c_list = set(), []
+    for tid in c_order:
+        if tid in closed and tid not in c_seen:
+            c_list.append(closed[tid])
+            c_seen.add(tid)
+    closed_list = sorted(c_list, key=lambda t: t.get("closed_ms") or 0)[-1000:]   # sort Python stabil
 
     meta = dict(theirs.get("meta") or {})
     for k, v in (ours.get("meta") or {}).items():
