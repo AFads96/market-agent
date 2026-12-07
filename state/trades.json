@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +133,7 @@
     false
    ],
    "sent_ms": 1796091951060,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 81,
    "entry_mode": "market",
    "filled": true,
@@ -168,7 +168,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -203,7 +203,7 @@
     false
    ],
    "sent_ms": 1796144981462,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 91,
    "entry_mode": "market",
    "filled": true,
@@ -273,7 +273,7 @@
     false
    ],
    "sent_ms": 1796227773885,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 130,
    "entry_mode": "market",
    "filled": true,
@@ -307,7 +307,7 @@
     false
    ],
    "sent_ms": 1796234961940,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 134,
    "entry_mode": "market",
    "filled": true,
@@ -341,42 +341,8 @@
     false
    ],
    "sent_ms": 1796299891780,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 147,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
-  },
-  {
-   "id": "290d8985",
-   "symbol": "CRWD",
-   "market": "us",
-   "data_symbol": "CRWD",
-   "exchange": null,
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 275.09,
-   "sl_initial": 253.4,
-   "sl": 253.4,
-   "sl_kind": "awal",
-   "tps": [
-    296.78,
-    315.41,
-    340.16
-   ],
-   "tp_rr": [
-    1.0000000000000013,
-    1.858921161825731,
-    3.0000000000000067
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796325129218,
-   "checked_ms": 1796655600000,
-   "msg_id": 154,
    "entry_mode": "market",
    "filled": true,
    "plan_v": 2
@@ -409,7 +375,7 @@
     false
    ],
    "sent_ms": 1796346766591,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 158,
    "entry_mode": "market",
    "filled": true,
@@ -443,7 +409,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -477,7 +443,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -511,7 +477,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -569,7 +535,7 @@
     false
    ],
    "sent_ms": 1796584464986,
-   "checked_ms": 1796655600000,
+   "checked_ms": 1796659200000,
    "msg_id": 188,
    "entry_mode": "market",
    "filled": true,
@@ -1450,6 +1416,43 @@
    "closed_reason": "SL awal",
    "closed_price": 197.5336,
    "closed_ms": 1796653800000
+  },
+  {
+   "id": "290d8985",
+   "symbol": "CRWD",
+   "market": "us",
+   "data_symbol": "CRWD",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 275.09,
+   "sl_initial": 253.4,
+   "sl": 253.4,
+   "sl_kind": "awal",
+   "tps": [
+    296.78,
+    315.41,
+    340.16
+   ],
+   "tp_rr": [
+    1.0000000000000013,
+    1.858921161825731,
+    3.0000000000000067
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796325129218,
+   "checked_ms": 1796659200000,
+   "msg_id": 154,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "SL awal",
+   "closed_price": 253.4,
+   "closed_ms": 1796656500000
   }
  ]
 }
