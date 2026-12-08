@@ -242,7 +242,7 @@ def send_report(book, cfg: dict, dry_run: bool, force: bool = False):
     if len(text) > 4000:
         text = text[:3990] + "\n…"
     if dry_run:
-        print("[LAPORAN]\n" + text)
+        print("[LAPORAN]\n" + text, "\n" + "-" * 40)
         return
     if notifier.send_telegram(text):
         log.info("Laporan kinerja mingguan terkirim")
