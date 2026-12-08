@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import re
 import json
 import logging
 import os
@@ -84,6 +85,12 @@ def send_telegram(text: str, reply_to: int | None = None) -> int | None:
     if reply_to:
         payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
     r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+    if not r.ok and r.status_code == 400 and "parse entities" in r.text:
+        # format HTML ditolak (mis. karakter "<" di teks): kirim ulang sebagai teks biasa agar tidak hilang
+        log.warning("Telegram menolak format HTML (%s); dikirim ulang sebagai teks biasa", r.text[:120])
+        payload.pop("parse_mode", None)
+        payload["text"] = html.unescape(re.sub(r"</?(b|i|u|s|code|pre|a)( [^>]*)?>", "", text))
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
     if not r.ok:
         log.error("Telegram error %s: %s", r.status_code, r.text[:200])
         return None

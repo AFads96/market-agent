@@ -204,20 +204,24 @@ def build(book_data: dict, now: datetime | None = None, days: int = 7) -> str:
     L.append("")
     n7 = len(j)
     L.append(f"<i>Catatan: {n7} trade tertutup dengan jurnal pilar. "
-             + ("Sampel masih kecil (< 30), kesimpulan belum kuat." if n7 < 30 else "Sampel cukup untuk evaluasi.")
+             + ("Sampel masih kecil (kurang dari 30), kesimpulan belum kuat." if n7 < 30 else "Sampel cukup untuk evaluasi.")
              + " Bukan nasihat keuangan.</i>")
     return "\n".join(L)
 
 
 def due(book_data: dict, cfg: dict, now: datetime | None = None) -> bool:
-    """Apakah laporan mingguan sudah waktunya dikirim (sekali per minggu)."""
+    """Laporan minggu ini sudah waktunya dan BELUM terkirim. Jika jadwal (mis. Senin 08:00) terlewat
+    karena putaran gagal / pengiriman gagal, laporan dikirim di putaran berikutnya (susulan)."""
     rc = cfg.get("report", {})
     if not rc.get("enabled", True):
         return False
     now = now or datetime.now(WIB)
-    if now.weekday() != int(rc.get("weekday", 0)) or now.hour < int(rc.get("hour_wib", 8)):
-        return False
-    return (book_data.get("meta") or {}).get("last_report") != now.strftime("%Y-%m-%d")
+    wd, hr = int(rc.get("weekday", 0)), int(rc.get("hour_wib", 8))
+    slot = (now - timedelta(days=(now.weekday() - wd) % 7)).replace(hour=hr, minute=0, second=0, microsecond=0)
+    if now < slot:                         # hari jadwal, tapi belum jamnya -> jadwal minggu lalu
+        slot -= timedelta(days=7)
+    last = (book_data.get("meta") or {}).get("last_report") or ""
+    return last < slot.strftime("%Y-%m-%d")
 
 
 def mark_sent(book_data: dict, now: datetime | None = None):
