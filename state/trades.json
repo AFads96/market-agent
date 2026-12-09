@@ -1,41 +1,6 @@
 {
  "open": [
   {
-   "id": "e9441bff",
-   "symbol": "UNVR",
-   "market": "idx",
-   "data_symbol": "UNVR.JK",
-   "exchange": null,
-   "direction": "bullish",
-   "conviction": "high",
-   "entry": 1690.0,
-   "sl_initial": 1587.8813299391502,
-   "sl": 1587.8813299391502,
-   "sl_kind": "awal",
-   "tps": [
-    1792.1186700608498,
-    1894.2373401216998,
-    1996.3560101825497
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796089274176,
-   "checked_ms": 1796781600000,
-   "msg_id": 66,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "plan_ms": 1796184162697
-  },
-  {
    "id": "6d8cf30c",
    "symbol": "GGRM",
    "market": "idx",
@@ -63,7 +28,7 @@
     false
    ],
    "sent_ms": 1796089277068,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 68,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +63,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -168,7 +133,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -238,7 +203,7 @@
     false
    ],
    "sent_ms": 1796227773885,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 130,
    "entry_mode": "market",
    "filled": true,
@@ -272,7 +237,7 @@
     false
    ],
    "sent_ms": 1796299891780,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 147,
    "entry_mode": "market",
    "filled": true,
@@ -306,7 +271,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -340,7 +305,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -374,7 +339,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -432,7 +397,7 @@
     false
    ],
    "sent_ms": 1796584464986,
-   "checked_ms": 1796781600000,
+   "checked_ms": 1796785200000,
    "msg_id": 188,
    "entry_mode": "market",
    "filled": true,
@@ -1520,6 +1485,44 @@
    "closed_reason": "SL awal",
    "closed_price": 2507.4,
    "closed_ms": 1796781600000
+  },
+  {
+   "id": "e9441bff",
+   "symbol": "UNVR",
+   "market": "idx",
+   "data_symbol": "UNVR.JK",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "high",
+   "entry": 1690.0,
+   "sl_initial": 1587.8813299391502,
+   "sl": 1587.8813299391502,
+   "sl_kind": "awal",
+   "tps": [
+    1792.1186700608498,
+    1894.2373401216998,
+    1996.3560101825497
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796089274176,
+   "checked_ms": 1796785200000,
+   "msg_id": 66,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697,
+   "closed_reason": "SL awal",
+   "closed_price": 1587.8813299391502,
+   "closed_ms": 1796784300000
   }
  ],
  "meta": {
