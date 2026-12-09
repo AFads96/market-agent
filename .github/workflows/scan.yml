@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # selalu ambil versi TERBARU (bukan versi saat putaran dipicu) -> state tidak basi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
