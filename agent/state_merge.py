@@ -61,6 +61,16 @@ def merge_trades(ours: dict, theirs: dict) -> dict:
         if tid in opened and tid not in seen:
             open_list.append(opened[tid])
             seen.add(tid)
+    # posisi ganda (simbol & arah sama, dikirim < 3 jam satu sama lain) -> pertahankan yang pertama
+    first: dict = {}
+    for tr in sorted(open_list, key=lambda x: x.get("sent_ms") or 0):
+        k = (tr.get("symbol"), tr.get("direction"))
+        f = first.get(k)
+        if f is None or abs((tr.get("sent_ms") or 0) - (f.get("sent_ms") or 0)) >= 3 * 3600 * 1000:
+            first.setdefault(k, tr)
+            tr["_keep"] = True
+    open_list = [tr for tr in open_list if tr.pop("_keep", False)]
+
     # urutan stabil: ikuti urutan di repo, lalu tambahan dari putaran ini (tanpa perubahan acak tiap putaran)
     c_order = [t["id"] for t in theirs.get("closed", [])] + [t["id"] for t in ours.get("closed", [])]
     c_seen, c_list = set(), []

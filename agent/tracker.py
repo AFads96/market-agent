@@ -58,6 +58,24 @@ class TradeBook:
     def __init__(self, path: str = "state/trades.json"):
         self.path = Path(path)
         self.data: dict = json.loads(self.path.read_text()) if self.path.exists() else {"open": [], "closed": []}
+        self._dedupe()
+
+    def _dedupe(self):
+        """Buang posisi ganda: simbol & arah sama, dikirim < 3 jam satu sama lain (terjadi jika dua putaran
+        membaca state lama bersamaan). Yang paling awal (balasan sinyal pertama) dipertahankan."""
+        keep, seen = [], {}
+        for t in sorted(self.data.get("open", []), key=lambda x: x.get("sent_ms") or 0):
+            k = (t["symbol"], t["direction"])
+            first = seen.get(k)
+            if first and abs((t.get("sent_ms") or 0) - (first.get("sent_ms") or 0)) < 3 * 3600 * 1000:
+                log.info("Posisi ganda dibuang: %s %s (dikirim %d menit setelah yang pertama)", t["symbol"],
+                         t["direction"], abs((t.get("sent_ms") or 0) - (first.get("sent_ms") or 0)) // 60000)
+                continue
+            seen.setdefault(k, t)
+            keep.append(t)
+        if len(keep) != len(self.data.get("open", [])):
+            order = {id(t): i for i, t in enumerate(self.data["open"])}
+            self.data["open"] = sorted(keep, key=lambda x: order[id(x)])
 
     # ---------- daftar ----------
     def open_for(self, symbol: str) -> list[dict]:
