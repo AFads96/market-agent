@@ -63,7 +63,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +133,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -176,40 +176,6 @@
    "plan_ms": 1796184162697
   },
   {
-   "id": "e2e51a23",
-   "symbol": "NET/USDT",
-   "market": "crypto",
-   "data_symbol": "NET/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bullish",
-   "conviction": "high",
-   "entry": 366.0,
-   "sl_initial": 334.281,
-   "sl": 334.281,
-   "sl_kind": "awal",
-   "tps": [
-    397.719,
-    429.438,
-    458.64634
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    2.920846811059618
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796299891780,
-   "checked_ms": 1796904000000,
-   "msg_id": 147,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
-  },
-  {
    "id": "51a7b08a",
    "symbol": "ORCL/USDT",
    "market": "crypto",
@@ -237,7 +203,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -271,7 +237,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -305,7 +271,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -421,7 +387,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1796904000000,
+   "checked_ms": 1796907600000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -1527,6 +1493,43 @@
    "closed_reason": "time stop",
    "closed_price": 942.4,
    "closed_ms": 1796832678544
+  },
+  {
+   "id": "e2e51a23",
+   "symbol": "NET/USDT",
+   "market": "crypto",
+   "data_symbol": "NET/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "high",
+   "entry": 366.0,
+   "sl_initial": 334.281,
+   "sl": 334.281,
+   "sl_kind": "awal",
+   "tps": [
+    397.719,
+    429.438,
+    458.64634
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    2.920846811059618
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796299891780,
+   "checked_ms": 1796907600000,
+   "msg_id": 147,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "time stop",
+   "closed_price": 358.09,
+   "closed_ms": 1796908276465
   }
  ],
  "meta": {
