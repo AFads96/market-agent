@@ -126,7 +126,7 @@ atau ➖ (netral / tidak ada data). ⭐ = pilar wajib.
 | # | Pilar | Isi |
 |---|---|---|
 | 1 | ⭐ **Tren** | Harga vs MA200 & return ~12 bulan (time-series momentum) |
-| 2 | ⭐ **Aliran uang** | Smart money (whale / insider / institusi / asing / COT) + Open Interest atau Volume |
+| 2 | ⭐ **Aliran uang** (saham, komoditas) / ⭐ **On-chain** (crypto) | Saham & komoditas: smart money (insider / institusi / asing / COT) + Volume / OI. **Crypto: TVL DefiLlama bersih** (uang masuk/keluar di protokol atau blockchain, dikurangi pergerakan seluruh DeFi) + arus whale + Open Interest / Volume |
 | 3 | **Rezim** | Saham: tren IHSG / S&P 500 · Emas & perak: imbal hasil riil AS + DXY · Crypto: tren BTC hanya **bonus** (altcoin tidak wajib mengikuti BTC) |
 | 4 | **Katalis** | Berita spesifik aset (+ kejutan laba untuk saham). **Crypto: wajib ⭐** (harus ada berita baik/buruk tentang koin itu) |
 | 5 | **Kekuatan relatif** | Dekat high/low 52 minggu, kinerja vs indeks / BTC |
@@ -145,7 +145,7 @@ Ambang diatur di `config.yaml` → `pillars`. Untuk menerima **HIGH saja**, set 
 ### Filter kualitas tambahan (dari evaluasi hasil trade)
 | Filter | Aturan | Alasan |
 |---|---|---|
-| **Filter BTC lunak** | Altcoin **BUY** saat BTC tren turun hanya dikirim jika koin **mengungguli BTC ≥ 5% dalam 1 bulan**. SELL tidak terpengaruh | Evaluasi awal: crypto BUY melawan pasar turun sering kena SL |
+| **Filter BTC** | **Dimatikan.** Kunci crypto kini pilar wajib **On-chain + Berita**. Bisa dinyalakan lagi: `filters.btc_filter: true` | |
 | **Jangan kejar harga** | Lewati jika harga sudah > **2,5x ATR** dari MA20 (BUY di atas / SELL di bawah). Tunggu pullback ke Recommended Entry | Entry setelah lonjakan besar rawan langsung koreksi ke SL |
 | **Peringatan eksposur** | Jika sudah ada **4** posisi searah per pasar (komoditas 2) yang **masih berisiko** (belum TP1), sinyal berikutnya **tetap dikirim** dengan label **⚠️ Eksposur tinggi** (log: `PERINGATAN eksposur`). Anda yang memutuskan. Set `exposure_mode: hold` untuk menahannya | Satu gerakan pasar tidak boleh memukul banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung |
 | **Time stop** | TP1 belum tercapai dalam **7 hari** (crypto) / **14 hari kalender = 10 hari bursa** (saham, komoditas) → posisi ditutup di harga saat itu, dengan update + foto chart | Modal tidak terikat di posisi yang tidak bergerak |

@@ -105,9 +105,15 @@ report:
   weekday: 0                       # 0 = Senin
   hour_wib: 8                      # dikirim di putaran pertama setelah pukul 08:00 WIB
 
+# On-chain crypto (DefiLlama, gratis): bagian dari pilar wajib "On-chain" bersama arus whale & OI/volume
+onchain:
+  enabled: true
+  min_tvl_usd: 5000000             # hanya koin dengan TVL >= $5 juta yang dinilai
+  tvl_net_threshold: 5             # TVL bersih 7 hari (dikurangi TVL seluruh DeFi) >= +5% = uang masuk, <= -5% = keluar
+
 # Filter kualitas tambahan (berdasarkan evaluasi hasil trade)
 filters:
-  btc_filter: true                 # altcoin BUY saat BTC tren turun hanya jika koin jelas lebih kuat dari BTC
+  btc_filter: false                # (dimatikan) kunci crypto kini pilar On-chain + Berita, bukan BTC
   btc_filter_directions: [bullish] # hanya BUY yang disaring (SELL tidak terpengaruh)
   btc_filter_min_rs: 3             # koin harus mengungguli BTC >= 3% dalam 1 bulan
   max_extension_atr: 3.5           # jangan kejar harga: lewati jika harga > 3,5x ATR dari MA20

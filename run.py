@@ -167,6 +167,15 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
                  for c in cands),
              sum("foreign_days" in c["smart"] for c in cands))
 
+    # On-chain crypto: TVL DefiLlama (uang masuk/keluar di protokol / blockchain)
+    occfg = cfg.get("onchain", {})
+    crypto_c = [c for c in cands if c["asset"].is_crypto]
+    if crypto_c and occfg.get("enabled", True):
+        from agent import onchain
+        oc = onchain.load({c["asset"].base for c in crypto_c}, occfg)
+        for c in crypto_c:
+            c["onchain"] = oc.get(c["asset"].base)
+
     # Pilar: tren jangka panjang, rezim pasar (IHSG / S&P 500 / BTC / imbal hasil riil + DXY), laporan laba
     from agent import pillars
 
