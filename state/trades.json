@@ -1,41 +1,6 @@
 {
  "open": [
   {
-   "id": "6d8cf30c",
-   "symbol": "GGRM",
-   "market": "idx",
-   "data_symbol": "GGRM.JK",
-   "exchange": null,
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 17100.0,
-   "sl_initial": 16335.4,
-   "sl": 17100.0,
-   "sl_kind": "break-even",
-   "tps": [
-    17864.6,
-    18629.2,
-    19393.800000000003
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    true,
-    false,
-    false
-   ],
-   "sent_ms": 1796089277068,
-   "checked_ms": 1796972400000,
-   "msg_id": 68,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "plan_ms": 1796184162697
-  },
-  {
    "id": "95199ecf",
    "symbol": "WEN/USDT",
    "market": "crypto",
@@ -63,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -203,7 +168,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -237,7 +202,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -271,7 +236,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -329,7 +294,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1796972400000,
+   "checked_ms": 1796976000000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -1533,6 +1498,44 @@
    "closed_reason": "SL awal",
    "closed_price": 240.92,
    "closed_ms": 1796915700000
+  },
+  {
+   "id": "6d8cf30c",
+   "symbol": "GGRM",
+   "market": "idx",
+   "data_symbol": "GGRM.JK",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 17100.0,
+   "sl_initial": 16335.4,
+   "sl": 17100.0,
+   "sl_kind": "break-even",
+   "tps": [
+    17864.6,
+    18629.2,
+    19393.800000000003
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    true,
+    false,
+    false
+   ],
+   "sent_ms": 1796089277068,
+   "checked_ms": 1796976000000,
+   "msg_id": 68,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697,
+   "closed_reason": "SL break-even",
+   "closed_price": 17100.0,
+   "closed_ms": 1796975100000
   }
  ],
  "meta": {
