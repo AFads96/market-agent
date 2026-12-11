@@ -2,7 +2,8 @@
 
 Pilar (✅ mendukung, ❌ berlawanan, ➖ netral / tidak ada data):
   1. Tren ⭐        harga vs MA200 & return ~12 bulan (time-series momentum)
-  2. Aliran uang ⭐  Smart money (whale / insider / institusi / asing / COT) + Open Interest atau Volume
+  2. Aliran uang ⭐  Smart money (insider / institusi / asing / COT) + Open Interest atau Volume
+     On-chain ⭐     (crypto) TVL DefiLlama bersih vs pasar DeFi + arus whale + Open Interest / Volume
   3. Rezim          saham: tren IHSG / S&P 500 | emas & perak: imbal hasil riil AS + DXY
                     crypto: tren BTC hanya BONUS (altcoin tidak wajib mengikuti BTC)
   4. Katalis        berita spesifik aset (+ kejutan laba untuk saham). Crypto: WAJIB ⭐
@@ -15,14 +16,14 @@ MODERATE: pilar wajib ✅, Katalis atau Kekuatan relatif ✅, rezim tidak berlaw
 HIGH    : pilar wajib ✅, Katalis + Kekuatan relatif + Timing ✅, rezim ✅ (jika berlaku), tanpa ❌,
           pilar ✅ >= jumlah pilar yang berlaku - 1 (minimal 5).
 VETO    : Smart money ❌, funding terlalu ramai searah, laporan laba saham dalam 2 hari,
-          altcoin BUY saat BTC tren turun TANPA bukti koin lebih kuat dari BTC (filter BTC lunak),
-          atau harga sudah "lari" > 2,5x ATR dari MA20 (jangan kejar harga; tunggu Recommended Entry).
+          altcoin BUY saat BTC tren turun TANPA bukti koin lebih kuat dari BTC (filter BTC lunak, bisa
+          dimatikan di config: filters.btc_filter), atau harga sudah "lari" > 2,5x ATR dari MA20 (jangan kejar harga; tunggu Recommended Entry).
 """
 from __future__ import annotations
 
 import logging
 
-from . import pillars, rules_analyst, smart_money, technicals
+from . import onchain, pillars, rules_analyst, smart_money, technicals
 from .fmt import conv_label
 
 log = logging.getLogger(__name__)
@@ -183,8 +184,17 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
         fname, (f_ok, f_txt) = "OI CFTC", _oi_cftc(t, cand.get("smart") or {}, d)
     else:
         fname, (f_ok, f_txt) = "Volume", _volume(t, d)
-    flow = False if sm_ok is False else _merge(sm_ok, f_ok)
-    pl.append(["Aliran uang", flow, f"Smart money: {sm_txt} · {fname}: {f_txt}", True, True])
+    if a.is_crypto:
+        # crypto: pilar ON-CHAIN = TVL DefiLlama (uang masuk/keluar di blockchain) + arus whale + OI/volume
+        tvl_ok, tvl_txt = onchain.vote(cand.get("onchain"), d, cfg.get("onchain", {}))
+        flow = False if sm_ok is False else _merge(tvl_ok, sm_ok, f_ok)
+        parts = ([tvl_txt] if tvl_txt else ["TVL: tidak ada data DefiLlama"]) + \
+            [f"whale: {sm_txt}", f"{fname}: {f_txt}"]
+        pl.append(["On-chain", flow, " · ".join(parts), True, True])
+    else:
+        tvl_ok = None
+        flow = False if sm_ok is False else _merge(sm_ok, f_ok)
+        pl.append(["Aliran uang", flow, f"Smart money: {sm_txt} · {fname}: {f_txt}", True, True])
 
     # 3. Rezim
     ok, txt, applies = pillars.regime_vote(a.market, a.base, reg, d, a.symbol)
@@ -288,7 +298,8 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
             "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto,
             "sub": {"Smart money": sm_ok, "Funding": fund_ok},
-            "filters": {"ext_atr": None if ext is None else round(ext, 2),
+            "filters": {"tvl_net_7d": None if not cand.get("onchain") else round(cand["onchain"]["net_7d"], 2),
+                        "ext_atr": None if ext is None else round(ext, 2),
                         "rs_btc": None if rs_btc is None else round(rs_btc, 2), "btc_down": btc_down}}
 
 

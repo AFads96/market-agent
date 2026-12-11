@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from .fmt import conv_label
 
 WIB = timezone(timedelta(hours=7))
-PILLARS = ["Tren", "Aliran uang", "Rezim", "Katalis", "Kekuatan relatif", "Posisi", "Timing"]
+PILLARS = ["Tren", "Aliran uang", "On-chain", "Rezim", "Katalis", "Kekuatan relatif", "Posisi", "Timing"]
 MARKETS = {"crypto": "Crypto", "us": "Saham AS", "idx": "Saham IDX", "commodity": "Komoditas"}
 
 
@@ -183,7 +183,7 @@ def build(book_data: dict, now: datetime | None = None, days: int = 7) -> str:
             wy, wn = yes.wr(), no.wr()
             ty = f"✅ {yes.n} trade win {'-' if wy is None else f'{wy:.0f}%'} ({yes.r:+.1f}R)"
             if no.n == 0:
-                L.append(f"• {p}: {ty} (selalu ✅{', pilar wajib' if p in ('Tren', 'Aliran uang') else ''})")
+                L.append(f"• {p}: {ty} (selalu ✅{', pilar wajib' if p in ('Tren', 'Aliran uang', 'On-chain') else ''})")
             else:
                 L.append(f"• {p}: {ty} · ➖/❌ {no.n} trade win {'-' if wn is None else f'{wn:.0f}%'} ({no.r:+.1f}R)")
         L.append("")
