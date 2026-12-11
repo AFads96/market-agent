@@ -48,6 +48,8 @@ def _journal(sig: dict, cand: dict) -> dict:
         "pillars": {name: ok for name, ok, *_ in cf.get("checks", [])},
         "ok": cf.get("ok"), "total": cf.get("total"), "bad": cf.get("bad"), "bonus": cf.get("bonus"),
         "filters": cf.get("filters") or {}, "engine": sig.get("engine"),
+        "missing_mandatory": cf.get("missing_mandatory") or [],
+        "sub": cf.get("sub") or {},
         "sl_pct": p.get("sl_pct"), "atr_pct": t.get("atr_pct"), "rsi": t.get("rsi14"),
         "kind": ("perp" if getattr(cand.get("asset"), "has_perp", False) else "spot")
         if getattr(cand.get("asset"), "is_crypto", False) else None,

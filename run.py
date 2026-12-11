@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 
@@ -68,6 +69,9 @@ def stock_market_open(cfg: dict) -> bool:
     return now.weekday() < 5 and win[0] <= now.hour < win[1]
 
 
+TVL_7D = [None]   # perubahan TVL DeFi 7 hari (untuk laporan 'tidak ada sinyal')
+
+
 def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     scr, dcfg = cfg["screener"], cfg["derivatives"]
     idx_open = stock_market_open(cfg)
@@ -75,6 +79,9 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         log.info("Di luar jam bursa IDX (WIB); saham IDX dilewati, saham AS & komoditas tetap dipindai")
     stocks = universe.stock_universe(cfg, idx_open=idx_open)
     prices = universe.download_prices(stocks) if stocks else {}
+    # saham AS yang sudah dipindai: versi tokenisasinya di exchange crypto tidak dipindai dua kali
+    cfg["universe"]["crypto"].setdefault("tokenized_stocks", {})["_us_symbols"] = \
+        [a.symbol for a in stocks if a.market == "us"]
     crypto, cprices, ex, funding = load_crypto(cfg)
     prices.update(cprices)
     assets = stocks + crypto
@@ -175,6 +182,7 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         oc = onchain.load({c["asset"].base for c in crypto_c}, occfg)
         for c in crypto_c:
             c["onchain"] = oc.get(c["asset"].base)
+        TVL_7D[0] = next((v.get("market_7d") for v in oc.values() if v and v.get("market_7d") is not None), None)
 
     # Pilar: tren jangka panjang, rezim pasar (IHSG / S&P 500 / BTC / imbal hasil riil + DXY), laporan laba
     from agent import pillars
@@ -214,6 +222,8 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         context["crypto_fear_greed"] = fear_greed()
         if ex:
             context["crypto_exchange"] = ex.name
+    context["n_assets"] = len(assets)
+    context["defi_tvl_7d"] = TVL_7D[0]
     return cands, context
 
 
@@ -276,6 +286,29 @@ def add_shadows(shadow, queue, by_sym: dict, cfg: dict, dry_run: bool) -> None:
         shadow.save()
 
 
+def send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, dry_run) -> None:
+    """Tidak ada sinyal terkirim: kirim ringkasan alasannya (dibatasi tiap N jam agar tidak membanjiri)."""
+    from agent import scan_report
+    meta = book.data.setdefault("meta", {})
+    if not dry_run and not scan_report.due(meta, cfg):
+        return
+    try:
+        text = scan_report.build(signals, by_sym, context.get("n_assets", len(cands)), cands, blocked,
+                                 len(shadow.data["open"]) if shadow is not None else 0, context)
+    except Exception as e:
+        log.warning("Laporan 'tidak ada sinyal' gagal dibuat: %s", e)
+        return
+    if len(text) > 4000:
+        text = text[:3990] + "\n…"
+    if dry_run:
+        print("[TIDAK ADA SINYAL]\n" + text, "\n" + "-" * 40)
+        return
+    if notifier.send_telegram(text):
+        import time as _t
+        meta["last_nosignal_ms"] = int(_t.time() * 1000)
+        log.info("Laporan 'tidak ada sinyal' terkirim")
+
+
 def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False):
     """Laporan kinerja mingguan ke Telegram (jurnal: win rate, R, per pasar/arah/tingkat/pilar)."""
     from agent import report
@@ -288,6 +321,15 @@ def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False
                 text += "\n\n" + report.shadow_section(shadow.data, book.data)
             except Exception as e:
                 log.warning("Bagian sinyal bayangan gagal dibuat: %s", e)
+            try:   # belajar sekali seminggu; uji coba / --report memakai salinan agar tidak mengubah setelan
+                from pathlib import Path
+                from agent import tuning
+                tpath = tuning.PATH if (not dry_run and not force) else Path("/tmp/tuning_preview.json")
+                if tpath != tuning.PATH:
+                    tpath.write_text(json.dumps(tuning.load()))
+                text += "\n\n" + tuning.section(tuning.learn(book.data, shadow.data, cfg, path=tpath))
+            except Exception as e:
+                log.warning("Penyesuaian otomatis gagal: %s", e)
     except Exception as e:
         log.warning("Laporan kinerja gagal dibuat: %s", e)
         return
@@ -313,6 +355,8 @@ def main():
                     help="kirim contoh sinyal + simulasi update TP/SL ke Telegram, tanpa menyimpan apa pun")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
+    from agent import tuning
+    tuning.apply(cfg)   # setelan hasil belajar (state/tuning.json) di atas config.yaml
     if args.test_telegram:
         from agent import telegram_test
         telegram_test.run(cfg, dry_run=args.dry_run)
@@ -413,6 +457,7 @@ def main():
              sum(s["conviction"] == "high" for s in picks), sum(s["conviction"] == "low" for s in picks))
 
     state, sent = AlertState(), 0
+    blocked = []   # (sinyal, alasan) yang lolos pilar tetapi tidak dikirim
     for s in picks:
         if sent >= alcfg["max_alerts_per_run"]:
             break
@@ -423,6 +468,7 @@ def main():
                 hits = " ".join(f"TP{i + 1}✅" for i, h in enumerate(same[0]["hit"]) if h) or "belum ada TP"
                 log.info("TERTAHAN posisi berjalan: %s %s (sinyal sebelumnya masih dilacak, %s)",
                          s["symbol"], label, hits)
+                blocked.append((s, "posisi yang sama masih berjalan"))
                 continue
             # batas posisi searah yang masih BERISIKO (belum TP1) per pasar: satu gerakan pasar tidak
             # boleh memukul terlalu banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung.
@@ -440,6 +486,7 @@ def main():
                     if tcfg.get("exposure_mode", "warn") == "hold":
                         log.info("TERTAHAN batas posisi searah: %s %s (%d posisi %s %s masih berisiko: %s; maks %d)",
                                  s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
+                        blocked.append((s, "batas posisi searah"))
                         continue
                     # mode "warn": tetap dikirim, dengan peringatan eksposur. Keputusan di tangan trader.
                     s["exposure_warn"] = (f"Eksposur tinggi: sudah ada {len(at_risk)} posisi {mkt_name} {side} "
@@ -449,6 +496,7 @@ def main():
                              s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
         if not state.should_send(s["symbol"], s["direction"], s["conviction"], alcfg["cooldown_hours"]):
             log.info("TERTAHAN cooldown: %s %s (%s)", s["symbol"], label, state.why_blocked(s["symbol"]))
+            blocked.append((s, "cooldown (sinyal serupa baru dikirim)"))
             continue
         cand = by_sym[s["symbol"]]
         try:
@@ -460,6 +508,7 @@ def main():
                     log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > batas %s%% pasar %s)",
                              s["symbol"], label, s["plan"]["sl_pct"], f"{cap:g}", cand["asset"].market)
                     shadow_q.append((s, "SL terlalu lebar"))
+                    blocked.append((s, "SL terlalu lebar"))
                     continue
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
@@ -493,6 +542,8 @@ def main():
                 state.record(s["symbol"], s["direction"], s["conviction"])
     if shadow is not None and shadow_q:
         add_shadows(shadow, shadow_q, by_sym, cfg, args.dry_run)
+    if sent == 0:
+        send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, args.dry_run)
     if not args.dry_run:
         state.save()
         book.save()

@@ -301,6 +301,7 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     checks = [(p[0], p[1], p[2], p[3]) for p in pl if p[4] or (a.is_crypto and p[0] == "Rezim")]
     return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
             "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto, "near_miss": near,
+            "missing_mandatory": [p[0] for p in mand if p[1] is None] if conviction == "low" else [],
             "sub": {"Smart money": sm_ok, "Funding": fund_ok},
             "filters": {"tvl_net_7d": None if not cand.get("onchain") else round(cand["onchain"]["net_7d"], 2),
                         "ext_atr": None if ext is None else round(ext, 2),
@@ -324,8 +325,13 @@ def _tier(pl: list, veto: list, pcfg: dict) -> str:
             and by["Katalis"][1] is True and by["Kekuatan relatif"][1] is True and by["Timing"][1] is True
             and (rez[1] is True or not rez[4])):
         return "high"
-    if (not veto and mand_ok and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
-            and n_bad <= pcfg.get("moderate_max_bad", 1) and not any(p[1] is False for p in mand)):
+    # MODERATE: pilar wajib boleh "➖" (data kosong / netral) maksimal `mandatory_missing_ok`, asalkan tidak ada
+    # yang ❌ dan Tren tetap ✅. Data kosong bukan bukti berlawanan; pilar lain harus menutupinya (min. ok).
+    miss = sum(p[1] is None for p in mand)
+    mand_mod = (not any(p[1] is False for p in mand) and by["Tren"][1] is True
+                and miss <= int(pcfg.get("mandatory_missing_ok", 0)))
+    if (not veto and mand_mod and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
+            and n_bad <= pcfg.get("moderate_max_bad", 1)):
         return "low"   # ditampilkan sebagai MODERATE
     return "skip"
 

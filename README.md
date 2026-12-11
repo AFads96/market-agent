@@ -365,3 +365,39 @@ pasar ≥ $100 miliar atau ada di `always_keep` (MSTR, COIN, HOOD, CRCL, SPY, QQ
 Deteksi memakai `data/us_stocks.json` (market cap saham AS) + nama koin CoinGecko, sehingga koin crypto
 asli dengan tiker mirip (TON, STX, COMP, CAKE) tidak ikut terbuang. Berita untuk saham tokenisasi diambil
 dari berita saham dasarnya. Atur di `config.yaml` → `universe.crypto.tokenized_stocks`.
+
+## Laporan "tidak ada sinyal"
+
+Jika sebuah putaran tidak mengirim sinyal, bot mengirim ringkasan ke Telegram: jumlah aset & kandidat,
+alasan terbanyak sinyal tidak dikirim (pilar wajib kosong, veto anti-chase / smart money / funding, cooldown,
+SL terlalu lebar), 5 setup yang paling dekat lolos beserta kekurangannya, serta suasana pasar (TVL DeFi,
+Fear & Greed). Agar channel tidak banjir, paling sering tiap `no_signal_report.every_hours` jam (default 4;
+isi 1 untuk setiap putaran).
+
+## Pilar wajib netral (MODERATE)
+
+Pilar wajib yang **➖ (data kosong / netral)** tidak sama dengan **❌ (berlawanan)**. Untuk MODERATE, maksimal
+`pillars.mandatory_missing_ok` (default 1) pilar wajib boleh ➖, asalkan Tren ✅, tidak ada pilar wajib ❌, dan
+syarat jumlah pilar tetap terpenuhi. Pesan sinyal menandainya ("ℹ️ Pilar wajib … netral"). HIGH tetap butuh
+semua pilar wajib ✅.
+
+## Penyesuaian otomatis (bot belajar sendiri)
+
+Setiap Senin, bersama laporan kinerja, `agent/tuning.py` menilai trade yang sudah selesai (45 hari):
+sinyal asli (`state/trades.json`) dan sinyal bayangan (`state/shadow.json`). Jika suatu filter terbukti
+membuang setup yang menang, filter dilonggarkan satu langkah; jika suatu kelonggaran terbukti merugi, setelan
+diketatkan satu langkah. Setelan yang bisa diatur bot dan batas amannya:
+
+| Setelan | Batas | Langkah |
+|---|---|---|
+| anti-chase `filters.max_extension_atr` | 2,5–5,0 × ATR | 0,5 |
+| skor berita `news.min_score` | 1,0–3,0 | 0,5 |
+| veto smart money `smart_money.veto_min_signals` | 1–3 tanda | 1 |
+| pilar wajib netral `pillars.mandatory_missing_ok` | 0–1 | 1 |
+| minimal pilar MODERATE `pillars.moderate_min_ok` | 4–5 | 1 |
+| batas SL per pasar `trade_plan.max_sl_pct` | crypto 12–20%, saham 6–12%, komoditas 5–10% | 2 / 1 |
+
+Syarat: minimal 8 trade selesai per kelompok, rata-rata ≥ +0,3R (longgarkan) atau ≤ −0,3R (ketatkan), dan
+setelan yang sama paling cepat diubah lagi 14 hari kemudian. Hasilnya disimpan di `state/tuning.json`
+(mengalahkan `config.yaml`) dan dilaporkan di bagian **🧠 Penyesuaian otomatis**. `tuning.enabled: false`
+membekukan setelan; hapus `state/tuning.json` untuk kembali ke `config.yaml`.

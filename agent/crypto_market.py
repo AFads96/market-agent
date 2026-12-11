@@ -323,16 +323,21 @@ def coin_names(limit_pages: int = 4) -> dict[str, str]:
     names = {}
     for page in range(1, limit_pages + 1):
         try:
-            r = requests.get("https://api.coingecko.com/api/v3/coins/markets",
-                             params={"vs_currency": "usd", "order": "market_cap_desc", "per_page": 250, "page": page},
-                             timeout=20)
+            for attempt in range(3):   # API gratis CoinGecko: 429 jika terlalu cepat -> tunggu lalu ulangi
+                r = requests.get("https://api.coingecko.com/api/v3/coins/markets",
+                                 params={"vs_currency": "usd", "order": "market_cap_desc", "per_page": 250,
+                                         "page": page}, timeout=20)
+                if r.status_code != 429:
+                    break
+                time.sleep(15 * (attempt + 1))
             r.raise_for_status()
             for c in r.json():
                 names.setdefault(c["symbol"].upper(), c["name"])
         except Exception as e:
             log.debug("CoinGecko names gagal: %s", e)
             break
-        time.sleep(1.5)   # batas permintaan API gratis CoinGecko
+        time.sleep(2.5)   # batas permintaan API gratis CoinGecko
+    log.info("Nama koin CoinGecko: %d", len(names))
     return names
 
 

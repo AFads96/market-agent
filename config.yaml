@@ -51,6 +51,7 @@ universe:
       enabled: true
       min_market_cap_usd: 100000000000
       always_keep: [MSTR, COIN, HOOD, CRCL, SPY, QQQ]
+      skip_if_in_us_universe: true       # saham yang sudah dipindai sebagai saham AS tidak dipindai lagi versi tokennya
 
 derivatives:                            # Open Interest & funding rate (crypto perpetual)
   enabled: true
@@ -102,9 +103,17 @@ analyst:
 pillars:
   moderate_min_ok: 4               # MODERATE: minimal 4 pilar ✅ (Tren & Aliran uang wajib, + Katalis atau Kekuatan relatif)
   moderate_max_bad: 1              # MODERATE: maksimal 1 pilar ❌ (bukan pilar wajib)
+  mandatory_missing_ok: 1          # MODERATE: maks. 1 pilar wajib boleh ➖ (data kosong/netral) jika Tren ✅ & tidak ada wajib ❌
+                                   # (HIGH tetap butuh SEMUA pilar wajib ✅). Disesuaikan otomatis oleh bot (lihat tuning).
   high_min_ok: 5                   # HIGH: minimal 5 pilar ✅ ...
   high_max_missing: 1              # ... dan paling banyak 1 pilar yang berlaku boleh netral, tanpa ❌
   earnings_block_days: 2           # saham: jangan kirim sinyal jika laporan laba dalam 2 hari (risiko gap)
+
+# Saat putaran tidak menghasilkan sinyal: kirim ringkasan alasannya & setup yang paling dekat lolos.
+# every_hours = jeda minimum antar laporan (1 = setiap putaran tanpa sinyal; 4 = paling sering tiap 4 jam).
+no_signal_report:
+  enabled: true
+  every_hours: 4
 
 # Laporan kinerja mingguan (jurnal) ke Telegram
 report:
@@ -183,3 +192,15 @@ shadow:
   enabled: true
   max_new_per_run: 8
   max_open: 80
+
+# Penyesuaian otomatis: tiap minggu (bersama laporan Senin) bot menilai hasil sinyal asli & bayangan, lalu
+# menggeser setelan SATU langkah dalam batas aman (anti-chase, skor berita, veto smart money, pilar wajib
+# netral, minimal pilar MODERATE, batas SL per pasar). Disimpan di state/tuning.json & ditulis di laporan.
+# Nilai di state/tuning.json MENGALAHKAN nilai di file ini. enabled: false = bekukan setelan.
+tuning:
+  enabled: true
+  min_trades: 8          # sampel minimal per kelompok sebelum mengubah apa pun
+  lookback_days: 45      # data yang dinilai: trade selesai 45 hari terakhir
+  cooldown_days: 14      # setelan yang sama paling cepat diubah lagi setelah 14 hari
+  relax_avg_r: 0.3       # longgarkan jika yang diblokir rata-rata >= +0.3R (dan menang >= 50%)
+  tighten_avg_r: -0.3    # ketatkan jika yang dikirim rata-rata <= -0.3R
