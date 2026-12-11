@@ -105,6 +105,7 @@ def main(ours_dir: str, repo_dir: str) -> None:
     o, r = Path(ours_dir), Path(repo_dir)
     r.mkdir(parents=True, exist_ok=True)
     for name, fn, kw in (("trades.json", merge_trades, {"indent": 1}),
+                         ("shadow.json", merge_trades, {"indent": 1}),
                          ("alerts.json", merge_alerts, {"indent": 1, "sort_keys": True})):
         a, b = _load(o / name), _load(r / name)
         if not a and not b:
@@ -113,10 +114,10 @@ def main(ours_dir: str, repo_dir: str) -> None:
         (r / name).write_text(json.dumps(merged, **kw))
         print(f"state_merge: {name} digabung"
               + (f" (terbuka {len(merged.get('open', []))}, tertutup {len(merged.get('closed', []))})"
-                 if name == "trades.json" else f" ({len(merged)} simbol)"))
+                 if name != "alerts.json" else f" ({len(merged)} simbol)"))
     # file state lain: versi putaran ini
     for p in o.glob("*"):
-        if p.is_file() and p.name not in ("trades.json", "alerts.json"):
+        if p.is_file() and p.name not in ("trades.json", "shadow.json", "alerts.json"):
             (r / p.name).write_bytes(p.read_bytes())
 
 

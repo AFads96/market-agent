@@ -227,3 +227,42 @@ def due(book_data: dict, cfg: dict, now: datetime | None = None) -> bool:
 def mark_sent(book_data: dict, now: datetime | None = None):
     now = now or datetime.now(WIB)
     book_data.setdefault("meta", {})["last_report"] = now.strftime("%Y-%m-%d")
+
+
+def shadow_section(shadow_data: dict, real_data: dict | None = None, now: datetime | None = None,
+                   days: int = 30) -> str:
+    """Sinyal bayangan: setup yang TIDAK dikirim karena tepat satu filter/pilar, tetapi dilacak diam-diam.
+    Jika sinyal yang diblokir suatu filter ternyata rata-rata menang, filter itu terlalu ketat (dan sebaliknya)."""
+    now = now or datetime.now(WIB)
+    since = (now - timedelta(days=days)).timestamp() * 1000
+    closed = [t for t in (shadow_data or {}).get("closed", []) if (t.get("closed_ms") or 0) >= since]
+    rows = {}
+    for t in closed:
+        r = trade_r(t)
+        if r is None:
+            continue
+        rows.setdefault(t.get("shadow_reason") or "lainnya", []).append(r)
+    n_open = len((shadow_data or {}).get("open", []))
+    L = [f"🧪 <b>Sinyal bayangan</b> (diblokir 1 hal, tidak dikirim; {days} hari)"]
+    if not rows:
+        L.append(f"Belum ada yang selesai dilacak ({n_open} masih berjalan).")
+        return "\n".join(L)
+    real = [trade_r(t) for t in (real_data or {}).get("closed", []) if (t.get("closed_ms") or 0) >= since]
+    real = [r for r in real if r is not None]
+    base = sum(real) / len(real) if real else None
+    if base is not None:
+        L.append(f"Pembanding sinyal terkirim: rata-rata {base:+.2f}R per trade ({len(real)} trade)")
+    for why, rs in sorted(rows.items(), key=lambda kv: -len(kv[1])):
+        avg, wr = sum(rs) / len(rs), sum(r > 0 for r in rs) / len(rs) * 100
+        if len(rs) < 5:
+            verdict = "sampel kecil"
+        elif avg > max(0.2, (base or 0)):
+            verdict = "⚠️ filter membuang pemenang, pertimbangkan dilonggarkan"
+        elif avg < 0:
+            verdict = "✅ filter bekerja (yang diblokir rugi)"
+        else:
+            verdict = "netral"
+        L.append(f"• {html.escape(why)}: {len(rs)} trade, menang {wr:.0f}%, {sum(rs):+.1f}R "
+                 f"(rata {avg:+.2f}R) → {verdict}")
+    L.append(f"<i>{n_open} sinyal bayangan masih berjalan.</i>")
+    return "\n".join(L)

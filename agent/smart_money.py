@@ -138,7 +138,10 @@ def _usd(v):
     return f"${v / 1e6:.2f}jt" if v >= 1e6 else f"${v / 1e3:.0f}rb"
 
 
-def evaluate(sm: dict, direction: str) -> tuple[bool | None, str]:
+VETO_MIN = 2   # perlu >= 2 tanda bersih berlawanan untuk menyatakan "berlawanan" (1 tanda = netral)
+
+
+def evaluate(sm: dict, direction: str, veto_min: int | None = None) -> tuple[bool | None, str]:
     """Hasil: (True=mendukung, False=berlawanan, None=netral/tidak ada data, teks ringkas)."""
     if not sm:
         return None, "tidak ada data"
@@ -251,6 +254,6 @@ def evaluate(sm: dict, direction: str) -> tuple[bool | None, str]:
     text = f"{verdict} ({bull} tanda beli vs {bear} tanda jual): " + ", ".join(parts)
     if support >= 2:
         return True, text
-    if support <= -1:
+    if support <= -(veto_min or VETO_MIN):
         return False, text
     return None, text

@@ -29,7 +29,7 @@ from .fmt import conv_label
 log = logging.getLogger(__name__)
 
 
-def _news(sig: dict, cand: dict) -> tuple[bool | None, str, bool]:
+def _news(sig: dict, cand: dict, th: float = 2.0) -> tuple[bool | None, str, bool]:
     d = sig["direction"]
     ns = rules_analyst.news_sentiment(cand.get("news", []))
     sign = 1 if d == "bullish" else -1
@@ -37,9 +37,9 @@ def _news(sig: dict, cand: dict) -> tuple[bool | None, str, bool]:
     material = any(k[0] == d for k in ns["categories"])
     by_claude = sig.get("engine") == "claude" and sig.get("conviction") == "high"
     top = ns["top"]["title"][:90] if ns["top"] else None
-    if aligned <= -2:
+    if aligned <= -th:
         return False, f"berlawanan: \"{top}\"" if top else "berita berlawanan", False
-    if aligned >= 2 or by_claude:
+    if aligned >= th or by_claude:
         tag = "material" if (material or by_claude) else "umum"
         return True, f"{tag}: \"{top}\"" if top else f"{tag} (penilaian Claude)", material or by_claude
     return None, "tidak ada berita kuat" if not top else f"netral: \"{top}\"", False
@@ -177,7 +177,7 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     pl.append(["Tren", ok, txt, True, True])
 
     # 2. Aliran uang: smart money + OI / volume
-    sm_ok, sm_txt = smart_money.evaluate(cand.get("smart") or {}, d)
+    sm_ok, sm_txt = smart_money.evaluate(cand.get("smart") or {}, d, cfg.get("smart_money", {}).get("veto_min_signals"))
     if a.is_crypto and a.has_perp and dcfg["enabled"]:
         fname, (f_ok, f_txt) = "Open Interest", _oi(t, d, dcfg)
     elif a.market == "commodity":
@@ -201,7 +201,7 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     pl.append(["Rezim", ok, txt, False, applies])
 
     # 4. Katalis: berita spesifik aset (+ kejutan laba saham)
-    n_ok, n_txt, _material = _news(sig, cand)
+    n_ok, n_txt, _material = _news(sig, cand, float(cfg.get("news", {}).get("min_score", 2.0)))
     parts, e_ok = [f"berita {n_txt}"], None
     earn = cand.get("earnings") or {}
     if earn.get("surprise_pct") is not None:
@@ -236,16 +236,13 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
                f"{mk[tc['rsi'][0]]} {tc['rsi'][1]} · {mk[tc['macd'][0]]} {tc['macd'][1]} · "
                f"{mk[tc['ma'][0]]} {tc['ma'][1]}", False, True])
 
-    # ---------- keputusan ----------
     by = {p[0]: p for p in pl}
     applicable = [p for p in pl if p[4]]
     n_app = sum(p[1] is True for p in applicable)
     bonus = sum(p[1] is True for p in pl if not p[4])   # pilar bonus (tren BTC untuk altcoin)
-    n_ok = n_app + bonus
     n_bad = sum(p[1] is False for p in applicable)
     total = len(applicable)
     mand = [p for p in pl if p[3]]
-    mand_ok = all(p[1] is True for p in mand)
     veto = []
     if sm_ok is False:
         veto.append("Smart money berlawanan")
@@ -279,28 +276,58 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
             veto.append(f"harga sudah lari {abs(ext):.1f}x ATR {'di atas' if bull else 'di bawah'} MA20 "
                         f"(maks {lim:g}x), tunggu pullback")
 
-    rez = by["Rezim"]
-    rez_bad = rez[4] and rez[1] is False
-    cat_or_rs = by["Katalis"][1] is True or by["Kekuatan relatif"][1] is True
-
-    high_min = max(pcfg.get("high_min_ok", 5), total - pcfg.get("high_max_missing", 1))
-    if (not veto and mand_ok and n_bad == 0 and n_ok >= high_min
-            and by["Katalis"][1] is True and by["Kekuatan relatif"][1] is True and by["Timing"][1] is True
-            and (rez[1] is True or not rez[4])):
-        conviction = "high"
-    elif (not veto and mand_ok and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
-          and n_bad <= pcfg.get("moderate_max_bad", 1) and not any(p[1] is False for p in mand)):
-        conviction = "low"   # ditampilkan sebagai MODERATE
-    else:
-        conviction = "skip"
+    conviction = _tier(pl, veto, pcfg)
+    # Sinyal "nyaris" (near-miss): gagal karena tepat SATU hal. Dicatat diam-diam & dilacak (sinyal bayangan)
+    # agar laporan mingguan bisa menunjukkan apakah filter itu membuang sinyal yang menang atau yang kalah.
+    near = None
+    if conviction == "skip":
+        if len(veto) == 1 and _tier(pl, [], pcfg) != "skip":
+            v = veto[0]
+            near = "veto: " + ("smart money berlawanan" if v.startswith("Smart money") else
+                               "funding terlalu ramai" if v.startswith("funding") else
+                               "laporan laba dekat" if v.startswith("laporan laba") else
+                               "filter BTC" if v.startswith("BTC") else
+                               "harga sudah lari (anti-chase)" if "lari" in v else v[:40])
+        elif not veto:
+            for i, p in enumerate(pl):
+                if p[1] is True or not (p[4] or p[3]):
+                    continue
+                trial = [list(x) for x in pl]
+                trial[i][1] = True
+                if _tier(trial, [], pcfg) != "skip":
+                    near = f"pilar {p[0]} {'❌' if p[1] is False else '➖'}"
+                    break
     # pilar yang tidak berlaku tidak ditampilkan (kecuali tren BTC sebagai info/bonus untuk altcoin)
     checks = [(p[0], p[1], p[2], p[3]) for p in pl if p[4] or (a.is_crypto and p[0] == "Rezim")]
     return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
-            "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto,
+            "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto, "near_miss": near,
             "sub": {"Smart money": sm_ok, "Funding": fund_ok},
             "filters": {"tvl_net_7d": None if not cand.get("onchain") else round(cand["onchain"]["net_7d"], 2),
                         "ext_atr": None if ext is None else round(ext, 2),
                         "rs_btc": None if rs_btc is None else round(rs_btc, 2), "btc_down": btc_down}}
+
+
+def _tier(pl: list, veto: list, pcfg: dict) -> str:
+    """HIGH / MODERATE ('low') / skip dari daftar pilar [nama, ok, teks, wajib, berlaku]."""
+    by = {p[0]: p for p in pl}
+    applicable = [p for p in pl if p[4]]
+    n_ok = sum(p[1] is True for p in applicable) + sum(p[1] is True for p in pl if not p[4])
+    n_bad = sum(p[1] is False for p in applicable)
+    total = len(applicable)
+    mand = [p for p in pl if p[3]]
+    mand_ok = all(p[1] is True for p in mand)
+    rez = by["Rezim"]
+    rez_bad = rez[4] and rez[1] is False
+    cat_or_rs = by["Katalis"][1] is True or by["Kekuatan relatif"][1] is True
+    high_min = max(pcfg.get("high_min_ok", 5), total - pcfg.get("high_max_missing", 1))
+    if (not veto and mand_ok and n_bad == 0 and n_ok >= high_min
+            and by["Katalis"][1] is True and by["Kekuatan relatif"][1] is True and by["Timing"][1] is True
+            and (rez[1] is True or not rez[4])):
+        return "high"
+    if (not veto and mand_ok and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
+            and n_bad <= pcfg.get("moderate_max_bad", 1) and not any(p[1] is False for p in mand)):
+        return "low"   # ditampilkan sebagai MODERATE
+    return "skip"
 
 
 def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:

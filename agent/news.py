@@ -84,11 +84,28 @@ def asset_news(a: Asset, max_items: int, max_age_hours: float) -> list[dict]:
     if a.market == "idx":
         q, hl, gl, ceid = f"saham {a.symbol}", "id", "ID", "ID:id"
     elif a.is_crypto:
-        q, hl, gl, ceid = f"{a.name or a.base or a.symbol} crypto", "en-US", "US", "US:en"
+        base = a.base or a.symbol.split("/")[0]
+        # nama lengkap + tiker: "SENT crypto" saja sering tidak relevan / kosong
+        q = (f'"{a.name}" OR "{base} token" crypto' if a.name and a.name.upper() != base
+             else f'"{base} token" OR "{base} coin" OR "{base} crypto"')
+        hl, gl, ceid = "en-US", "US", "US:en"
     elif a.market == "commodity":
         q, hl, gl, ceid = a.name, "en-US", "US", "US:en"     # mis. "gold price", "crude oil price"
     else:
         q, hl, gl, ceid = f"{a.symbol} stock", "en-US", "US", "US:en"
     days = max(1, -(-int(max_age_hours) // 24))   # jendela pencarian Google News mengikuti batas umur berita
     url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:{days}d&hl={hl}&gl={gl}&ceid={ceid}"
-    return fetch_feed(url, max_age_hours)[:max_items]
+    items = fetch_feed(url, max_age_hours)
+    if a.is_crypto:
+        items = [it for it in items if _mentions(it, a)]   # buang berita yang tidak menyebut koin ini
+    return items[:max_items]
+
+
+def _mentions(it: dict, a: Asset) -> bool:
+    """Judul/ringkasan benar-benar menyebut koin: nama lengkapnya, atau tiker sebagai kata utuh (huruf besar)."""
+    text = f"{it.get('title', '')} {it.get('summary', '')}"
+    base = (a.base or a.symbol.split("/")[0]).upper()
+    if a.name and len(a.name) >= 3 and a.name.lower() in text.lower():
+        return True
+    return re.search(rf"(?<![A-Za-z0-9$]){re.escape(base)}(?![A-Za-z0-9])", text) is not None \
+        or f"${base}" in text

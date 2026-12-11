@@ -315,7 +315,7 @@ class OISnapshots:
         self.path.write_text(json.dumps(self.data))
 
 
-def coin_names(limit_pages: int = 2) -> dict[str, str]:
+def coin_names(limit_pages: int = 4) -> dict[str, str]:
     """Nama koin dari CoinGecko (untuk mencocokkan berita). Opsional; gagal tidak masalah."""
     import requests
 
@@ -331,6 +331,7 @@ def coin_names(limit_pages: int = 2) -> dict[str, str]:
         except Exception as e:
             log.debug("CoinGecko names gagal: %s", e)
             break
+        time.sleep(1.5)   # batas permintaan API gratis CoinGecko
     return names
 
 
