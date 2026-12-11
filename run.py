@@ -513,29 +513,35 @@ def main():
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
             s["plan"] = None
-        msg = notifier.format_message(s, cand, context)
-        png = make_chart(s, cand, cfg)
-        if args.dry_run:
-            print(msg, "\n" + "-" * 40)
-            if png:
-                import os
-                os.makedirs("charts", exist_ok=True)
-                path = f"charts/{s['symbol'].replace('/', '_')}.png"
-                open(path, "wb").write(png)
-                log.info("Chart disimpan: %s", path)
-            ok = True
-        else:
-            if tcfg.get("enabled", True):   # sinyal lama berlawanan arah ditutup dengan pemberitahuan
-                tracker.close_reversed(book, s["symbol"], s["direction"], cand["tech"]["price"],
-                                       lambda text, rid: notifier.send_telegram(text, reply_to=rid))
-            photo_id = notifier.send_telegram_photo(png, notifier.photo_caption(s, cand)) if png else None
-            text_id = notifier.send_telegram(msg, reply_to=photo_id)   # tanpa chart pun analisis tetap terkirim
-            ok = bool(text_id)
-            if ok and tcfg.get("enabled", True) and s.get("plan"):
-                book.add(s, cand, photo_id or (text_id if text_id and text_id > 0 else None),
-                         (cand["asset"].exchange or LAST_EXCHANGE.name)
-                         if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
+        try:
+            msg = notifier.format_message(s, cand, context)
+            png = make_chart(s, cand, cfg)
+            if args.dry_run:
+                print(msg, "\n" + "-" * 40)
+                if png:
+                    import os
+                    os.makedirs("charts", exist_ok=True)
+                    path = f"charts/{s['symbol'].replace('/', '_')}.png"
+                    open(path, "wb").write(png)
+                    log.info("Chart disimpan: %s", path)
+                ok = True
+            else:
+                if tcfg.get("enabled", True):   # sinyal lama berlawanan arah ditutup dengan pemberitahuan
+                    tracker.close_reversed(book, s["symbol"], s["direction"], cand["tech"]["price"],
+                                           lambda text, rid: notifier.send_telegram(text, reply_to=rid))
+                photo_id = notifier.send_telegram_photo(png, notifier.photo_caption(s, cand)) if png else None
+                text_id = notifier.send_telegram(msg, reply_to=photo_id)   # tanpa chart pun analisis tetap terkirim
+                ok = bool(text_id)
+                if ok and tcfg.get("enabled", True) and s.get("plan"):
+                    book.add(s, cand, photo_id or (text_id if text_id and text_id > 0 else None),
+                             (cand["asset"].exchange or LAST_EXCHANGE.name)
+                             if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
+        except Exception as e:   # satu sinyal bermasalah tidak boleh menghentikan putaran
+            log.error("Gagal memproses sinyal %s: %s", s["symbol"], str(e)[:200])
+            ok = False
         log.info("%s: %s %s", "DIKIRIM" if ok else "GAGAL KIRIM", s["symbol"], label)
+        if not ok:
+            blocked.append((s, "gagal terkirim ke Telegram (gangguan jaringan)"))
         if ok:
             sent += 1
             if not args.dry_run:
