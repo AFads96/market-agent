@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -168,7 +168,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -260,7 +260,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -319,7 +319,7 @@
     false
    ],
    "sent_ms": 1797009053230,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 8,
    "entry_mode": "market",
    "filled": true,
@@ -452,7 +452,7 @@
     false
    ],
    "sent_ms": 1797012699036,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 14,
    "entry_mode": "market",
    "filled": true,
@@ -583,7 +583,7 @@
     false
    ],
    "sent_ms": 1797023947354,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 19,
    "entry_mode": "market",
    "filled": true,
@@ -649,7 +649,7 @@
     false
    ],
    "sent_ms": 1797023949941,
-   "checked_ms": 1797026400000,
+   "checked_ms": 1797030000000,
    "msg_id": 21,
    "entry_mode": "market",
    "filled": true,
@@ -684,6 +684,70 @@
     "sl_pct": -5.354952435062554,
     "atr_pct": 3.57,
     "rsi": 66.3,
+    "kind": "spot"
+   }
+  },
+  {
+   "id": "71bc258c",
+   "symbol": "RSHOP/USDT",
+   "market": "crypto",
+   "data_symbol": "RSHOP/USDT",
+   "exchange": "bitget",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 162.1,
+   "sl_initial": 149.063,
+   "sl": 149.063,
+   "sl_kind": "awal",
+   "tps": [
+    175.137,
+    188.174,
+    201.211
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797030729254,
+   "checked_ms": 1797030729254,
+   "msg_id": 23,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 5,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 2.42,
+     "rs_btc": 45.68,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": true,
+     "Funding": null
+    },
+    "sl_pct": -8.042566317088218,
+    "atr_pct": 5.22,
+    "rsi": 61.1,
     "kind": "spot"
    }
   }

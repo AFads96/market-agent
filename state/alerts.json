@@ -144,6 +144,11 @@
   "direction": "bearish",
   "ts": 1796046005.2855115
  },
+ "RSHOP/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797030729.2548919
+ },
  "RTX": {
   "conviction": "low",
   "direction": "bullish",
