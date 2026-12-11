@@ -78,6 +78,7 @@ news:
     - https://www.coindesk.com/arc/outboundfeeds/rss/
     - https://cointelegraph.com/rss
   max_age_hours: 36
+  crypto_max_age_hours: 72              # berita per koin crypto: 3 hari (berita altcoin lebih jarang, terutama akhir pekan)
   per_asset_headlines: 6                # berita Google News per kandidat
 
 analyst:
@@ -108,8 +109,8 @@ report:
 filters:
   btc_filter: true                 # altcoin BUY saat BTC tren turun hanya jika koin jelas lebih kuat dari BTC
   btc_filter_directions: [bullish] # hanya BUY yang disaring (SELL tidak terpengaruh)
-  btc_filter_min_rs: 5             # koin harus mengungguli BTC >= 5% dalam 1 bulan
-  max_extension_atr: 2.5           # jangan kejar harga: lewati jika harga > 2,5x ATR dari MA20
+  btc_filter_min_rs: 3             # koin harus mengungguli BTC >= 3% dalam 1 bulan
+  max_extension_atr: 3.5           # jangan kejar harga: lewati jika harga > 3,5x ATR dari MA20
 
 smart_money:
   enabled: true
@@ -152,7 +153,7 @@ trade_plan:                        # standar SL/TP ala trader profesional
   tp_r: [1.0, 2.0, 3.0]            # TP1/TP2/TP3 = 1R/2R/3R (R = jarak entry ke SL)
   snap_window_r: [0.2, 0.3]        # level Fibonacci/MA/swing dalam -0,2R..+0,3R dari target dipakai sebagai TP
   max_sl_pct:                      # batas SL per pasar. Lebih lebar -> sinyal tidak dikirim
-    crypto: 12
+    crypto: 15
     us: 8
     idx: 8
     commodity: 7

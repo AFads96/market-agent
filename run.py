@@ -188,7 +188,8 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     x_sentiment.enrich([c for c in cands if c["asset"].is_crypto], cfg["x_sentiment"])
 
     for c in cands:
-        extra = news.asset_news(c["asset"], ncfg["per_asset_headlines"], ncfg["max_age_hours"])
+        age = ncfg.get("crypto_max_age_hours", ncfg["max_age_hours"]) if c["asset"].is_crypto else ncfg["max_age_hours"]
+        extra = news.asset_news(c["asset"], ncfg["per_asset_headlines"], age)
         seen, merged = set(), []
         for n in c["news"] + extra:
             key = n["title"].lower()[:80]
