@@ -87,7 +87,7 @@ def news_sentiment(items: list[dict]) -> dict:
     for it in items:
         text = f"{it.get('title', '')} {it.get('summary', '')}".lower()
         age = it.get("age_hours")
-        w = 1.0 if age is None or age <= 12 else 0.6
+        w = 1.0 if age is None or age <= 12 else 0.6 if age <= 36 else 0.4   # berita lama berbobot lebih kecil
         item_score = 0.0
         for groups, sign in ((POSITIVE, 1), (NEGATIVE, -1)):
             for kws, weight, cat in groups:

@@ -89,5 +89,6 @@ def asset_news(a: Asset, max_items: int, max_age_hours: float) -> list[dict]:
         q, hl, gl, ceid = a.name, "en-US", "US", "US:en"     # mis. "gold price", "crude oil price"
     else:
         q, hl, gl, ceid = f"{a.symbol} stock", "en-US", "US", "US:en"
-    url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}"
+    days = max(1, -(-int(max_age_hours) // 24))   # jendela pencarian Google News mengikuti batas umur berita
+    url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:{days}d&hl={hl}&gl={gl}&ceid={ceid}"
     return fetch_feed(url, max_age_hours)[:max_items]
