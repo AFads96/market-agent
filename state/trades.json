@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -63,7 +63,7 @@
     false
    ],
    "sent_ms": 1796091951060,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 81,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +133,7 @@
     false
    ],
    "sent_ms": 1796144981462,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 91,
    "entry_mode": "market",
    "filled": true,
@@ -168,7 +168,7 @@
     false
    ],
    "sent_ms": 1796404298004,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 165,
    "entry_mode": "market",
    "filled": true,
@@ -202,7 +202,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -236,7 +236,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -294,7 +294,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1797001200000,
+   "checked_ms": 1797008400000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -323,6 +323,139 @@
     "atr_pct": 7.05,
     "rsi": 34.0,
     "kind": "perp"
+   }
+  },
+  {
+   "id": "60443d55",
+   "symbol": "SENT/USDT",
+   "market": "crypto",
+   "data_symbol": "SENT/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.02555,
+   "sl_initial": 0.0223986,
+   "sl": 0.0223986,
+   "sl_kind": "awal",
+   "tps": [
+    0.0287014,
+    0.0313492035,
+    0.0350042
+   ],
+   "tp_rr": [
+    1.0,
+    1.8401991178523835,
+    3.000000000000001
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797009053230,
+   "checked_ms": 1797009053230,
+   "msg_id": 8,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": true
+    },
+    "ok": 5,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 1.17,
+     "rs_btc": 96.35,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": -12.334246575342455,
+    "atr_pct": 9.03,
+    "rsi": 61.1,
+    "kind": "perp"
+   }
+  },
+  {
+   "id": "0ebe6538",
+   "symbol": "RTX",
+   "market": "us",
+   "data_symbol": "RTX",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 207.95,
+   "sl_initial": 201.64,
+   "sl": 201.64,
+   "sl_kind": "awal",
+   "tps": [
+    214.26,
+    220.57,
+    226.49
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    2.938193343898576
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797009057013,
+   "checked_ms": 1797009057013,
+   "msg_id": 10,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": null,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 1.93,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Aliran uang"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -3.034383265207985,
+    "atr_pct": 2.02,
+    "rsi": 63.6,
+    "kind": null
    }
   }
  ],

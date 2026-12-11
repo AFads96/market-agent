@@ -134,6 +134,16 @@
   "direction": "bearish",
   "ts": 1796046005.2855115
  },
+ "RTX": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797009057.0140083
+ },
+ "SENT/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797009053.2306247
+ },
  "SKY/USDT": {
   "conviction": "low",
   "direction": "bullish",
