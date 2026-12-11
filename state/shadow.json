@@ -1,0 +1,186 @@
+{
+ "open": [
+  {
+   "id": "ff18233a",
+   "symbol": "RTX",
+   "market": "us",
+   "data_symbol": "RTX",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 207.48,
+   "sl_initial": 201.22,
+   "sl": 201.22,
+   "sl_kind": "awal",
+   "tps": [
+    213.74,
+    220.0,
+    226.48
+   ],
+   "tp_rr": [
+    1.0000000000000044,
+    2.0000000000000044,
+    3.0351437699680557
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797001902205,
+   "checked_ms": 1797001902205,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": null,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 1.83,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "sl_pct": -3.017158280316168,
+    "atr_pct": 2.01,
+    "rsi": 63.0,
+    "kind": null
+   },
+   "shadow_reason": "pilar Aliran uang \u2796"
+  },
+  {
+   "id": "ec521c65",
+   "symbol": "GOOGL",
+   "market": "us",
+   "data_symbol": "GOOGL",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 264.44,
+   "sl_initial": 284.29,
+   "sl": 284.29,
+   "sl_kind": "awal",
+   "tps": [
+    244.59,
+    224.74,
+    200.0
+   ],
+   "tp_rr": [
+    0.9999999999999986,
+    1.9999999999999971,
+    3.246347607052893
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797001902206,
+   "checked_ms": 1797001902206,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": null,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": -1.72,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "sl_pct": 7.50642867947362,
+    "atr_pct": 3.91,
+    "rsi": 35.2,
+    "kind": null
+   },
+   "shadow_reason": "pilar Aliran uang \u2796"
+  },
+  {
+   "id": "09648f1b",
+   "symbol": "KITE/USDT",
+   "market": "crypto",
+   "data_symbol": "KITE/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 0.09412,
+   "sl_initial": 0.111245,
+   "sl": 0.111245,
+   "sl_kind": "awal",
+   "tps": [
+    0.076995,
+    0.05986999999999999,
+    0.04451163559999999
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    2.8968387970802922
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797001902206,
+   "checked_ms": 1797001902206,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": true,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": true
+    },
+    "ok": 5,
+    "total": 6,
+    "bad": 0,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": -2.19,
+     "rs_btc": 14.83,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "sl_pct": 18.19485762855928,
+    "atr_pct": 12.13,
+    "rsi": 38.7,
+    "kind": "perp"
+   },
+   "shadow_reason": "pilar Katalis \u2796"
+  }
+ ],
+ "closed": []
+}
