@@ -104,6 +104,11 @@
   "direction": "bullish",
   "ts": 1797012699.0369043
  },
+ "METAG/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797023947.3551092
+ },
  "NET/USDT": {
   "conviction": "high",
   "direction": "bullish",
@@ -125,9 +130,9 @@
   "ts": 1796404298.0045884
  },
  "PERAK (XAG)": {
-  "conviction": "high",
+  "conviction": "low",
   "direction": "bearish",
-  "ts": 1796090769.7911096
+  "ts": 1797023944.7396665
  },
  "PLTR": {
   "conviction": "low",
@@ -193,6 +198,11 @@
   "conviction": "low",
   "direction": "bearish",
   "ts": 1796234961.9402795
+ },
+ "XMETA/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797023949.941552
  },
  "XPD/USDT": {
   "conviction": "low",
