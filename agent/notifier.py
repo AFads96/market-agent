@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 import json
 import logging
 import os
@@ -79,6 +80,22 @@ def _creds():
     return token, chat
 
 
+def _post(url: str, **kw):
+    """POST ke Telegram yang tahan gangguan jaringan: koneksi terputus diulang (maks. 3x). Jika tetap gagal
+    mengembalikan None (dicatat di log) dan putaran TIDAK berhenti, sehingga data pelacak tetap tersimpan."""
+    for attempt in range(3):
+        try:
+            return requests.post(url, **kw)
+        except requests.exceptions.ConnectionError as e:   # termasuk "Connection reset by peer"
+            err = e
+            time.sleep(3 * (attempt + 1))
+        except requests.exceptions.RequestException as e:  # timeout dll: jangan ulang (bisa terkirim dobel)
+            log.error("Telegram tidak bisa dihubungi: %s", str(e)[:150])
+            return None
+    log.error("Telegram tidak bisa dihubungi setelah 3 percobaan: %s", str(err)[:150])
+    return None
+
+
 def send_telegram(text: str, reply_to: int | None = None) -> int | None:
     """Kirim pesan. Mengembalikan message_id (atau None jika gagal)."""
     token, chat = _creds()
@@ -87,13 +104,17 @@ def send_telegram(text: str, reply_to: int | None = None) -> int | None:
     payload = {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
     if reply_to:
         payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+    r = _post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+    if r is None:
+        return None
     if not r.ok and r.status_code == 400 and "parse entities" in r.text:
         # format HTML ditolak (mis. karakter "<" di teks): kirim ulang sebagai teks biasa agar tidak hilang
         log.warning("Telegram menolak format HTML (%s); dikirim ulang sebagai teks biasa", r.text[:120])
         payload.pop("parse_mode", None)
         payload["text"] = html.unescape(re.sub(r"</?(b|i|u|s|code|pre|a)( [^>]*)?>", "", text))
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+        r = _post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=20)
+        if r is None:
+            return None
     if not r.ok:
         log.error("Telegram error %s: %s", r.status_code, r.text[:200])
         return None
@@ -111,8 +132,10 @@ def send_telegram_photo(png: bytes, caption: str, reply_to: int | None = None) -
     data = {"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"}
     if reply_to:
         data["reply_parameters"] = json.dumps({"message_id": reply_to, "allow_sending_without_reply": True})
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", data=data,
-                      files={"photo": ("chart.png", png, "image/png")}, timeout=60)
+    r = _post(f"https://api.telegram.org/bot{token}/sendPhoto", data=data,
+              files={"photo": ("chart.png", png, "image/png")}, timeout=60)
+    if r is None:
+        return None
     if not r.ok:
         log.error("Telegram foto error %s: %s", r.status_code, r.text[:200])
         return None
