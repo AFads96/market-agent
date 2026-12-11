@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -63,7 +63,7 @@
     false
    ],
    "sent_ms": 1796091951060,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 81,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -133,46 +133,12 @@
     false
    ],
    "sent_ms": 1796144981462,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 91,
    "entry_mode": "market",
    "filled": true,
    "plan_v": 2,
    "plan_ms": 1796184162697
-  },
-  {
-   "id": "51a7b08a",
-   "symbol": "ORCL/USDT",
-   "market": "crypto",
-   "data_symbol": "ORCL/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "high",
-   "entry": 98.45,
-   "sl_initial": 107.768,
-   "sl": 107.768,
-   "sl_kind": "awal",
-   "tps": [
-    89.132,
-    79.3511395,
-    70.49600000000001
-   ],
-   "tp_rr": [
-    1.0,
-    2.0496738033912862,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1796404298004,
-   "checked_ms": 1797008400000,
-   "msg_id": 165,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2
   },
   {
    "id": "ea16adc7",
@@ -202,7 +168,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -236,7 +202,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -294,7 +260,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1797008400000,
+   "checked_ms": 1797012000000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -353,7 +319,7 @@
     false
    ],
    "sent_ms": 1797009053230,
-   "checked_ms": 1797009053230,
+   "checked_ms": 1797012000000,
    "msg_id": 8,
    "entry_mode": "market",
    "filled": true,
@@ -420,7 +386,7 @@
     false
    ],
    "sent_ms": 1797009057013,
-   "checked_ms": 1797009057013,
+   "checked_ms": 1797012000000,
    "msg_id": 10,
    "entry_mode": "market",
    "filled": true,
@@ -456,6 +422,73 @@
     "atr_pct": 2.02,
     "rsi": 63.6,
     "kind": null
+   }
+  },
+  {
+   "id": "08569672",
+   "symbol": "META/USDT",
+   "market": "crypto",
+   "data_symbol": "META/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 684.89,
+   "sl_initial": 647.392,
+   "sl": 647.392,
+   "sl_kind": "awal",
+   "tps": [
+    731.0719915000001,
+    759.8859999999999,
+    797.3839999999998
+   ],
+   "tp_rr": [
+    1.2315854578910923,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797012699036,
+   "checked_ms": 1797012699036,
+   "msg_id": 14,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": true
+    },
+    "ok": 5,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": 3.47,
+     "ext_atr": 2.23,
+     "rs_btc": 46.15,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": -5.475039787411107,
+    "atr_pct": 3.65,
+    "rsi": 65.7,
+    "kind": "perp"
    }
   }
  ],
@@ -1669,6 +1702,43 @@
    "closed_reason": "SL break-even",
    "closed_price": 17100.0,
    "closed_ms": 1796975100000
+  },
+  {
+   "id": "51a7b08a",
+   "symbol": "ORCL/USDT",
+   "market": "crypto",
+   "data_symbol": "ORCL/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "high",
+   "entry": 98.45,
+   "sl_initial": 107.768,
+   "sl": 107.768,
+   "sl_kind": "awal",
+   "tps": [
+    89.132,
+    79.3511395,
+    70.49600000000001
+   ],
+   "tp_rr": [
+    1.0,
+    2.0496738033912862,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1796404298004,
+   "checked_ms": 1797012000000,
+   "msg_id": 165,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "closed_reason": "time stop",
+   "closed_price": 98.54,
+   "closed_ms": 1797012650971
   }
  ],
  "meta": {
