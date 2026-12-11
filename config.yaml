@@ -45,6 +45,12 @@ universe:
     min_volume_usd: 300000              # volume 24 jam minimum ($300 ribu) agar koin "zombie" tidak ikut
     top_n: 200                          # hanya untuk source: coingecko
     exclude_stablecoins: true
+    # Saham tokenisasi (rIBM, TSLAX, AAPLON, stock perps OKX) hanya dipertahankan jika saham dasarnya
+    # berkapitalisasi besar (>= $100 miliar) atau ada di always_keep (saham yang umum ditradingkan di crypto).
+    tokenized_stocks:
+      enabled: true
+      min_market_cap_usd: 100000000000
+      always_keep: [MSTR, COIN, HOOD, CRCL, SPY, QQQ]
 
 derivatives:                            # Open Interest & funding rate (crypto perpetual)
   enabled: true

@@ -356,3 +356,12 @@ dan R per alasan blokir dalam 30 hari, dibandingkan dengan sinyal yang benar-ben
 - Kurang dari 5 trade → sampel kecil, belum disimpulkan.
 
 Atur di `config.yaml` bagian `shadow` (`enabled`, `max_new_per_run`, `max_open`).
+
+## Saham tokenisasi di daftar crypto
+
+Exchange crypto kini menjual saham tokenisasi (Bitget `rIBM`, xStocks `TSLAX`, Ondo `AAPLON`, stock perps
+OKX `NKE`). Agar slot kandidat crypto tidak habis untuk saham kecil, hanya yang saham dasarnya bernilai
+pasar ≥ $100 miliar atau ada di `always_keep` (MSTR, COIN, HOOD, CRCL, SPY, QQQ) yang dipertahankan.
+Deteksi memakai `data/us_stocks.json` (market cap saham AS) + nama koin CoinGecko, sehingga koin crypto
+asli dengan tiker mirip (TON, STX, COMP, CAKE) tidak ikut terbuang. Berita untuk saham tokenisasi diambil
+dari berita saham dasarnya. Atur di `config.yaml` → `universe.crypto.tokenized_stocks`.

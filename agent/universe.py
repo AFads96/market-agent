@@ -26,6 +26,7 @@ class Asset:
     has_perp: bool = False  # crypto: punya kontrak perpetual (ada OI & funding)
     vol_24h: float = 0.0    # crypto: volume 24 jam (USD)
     exchange: str = ""      # crypto: exchange sumber data (kosong = exchange utama)
+    tokenized_stock: str = ""  # crypto: ticker saham dasar jika ini saham tokenisasi (mis. rAAPL -> AAPL)
 
     @property
     def is_crypto(self) -> bool:

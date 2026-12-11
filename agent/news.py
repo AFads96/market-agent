@@ -83,6 +83,8 @@ def match_assets(items: list[dict], assets: list[Asset]) -> dict[str, list[dict]
 def asset_news(a: Asset, max_items: int, max_age_hours: float) -> list[dict]:
     if a.market == "idx":
         q, hl, gl, ceid = f"saham {a.symbol}", "id", "ID", "ID:id"
+    elif a.is_crypto and getattr(a, "tokenized_stock", ""):
+        q, hl, gl, ceid = f"{a.tokenized_stock} stock", "en-US", "US", "US:en"   # berita saham dasarnya
     elif a.is_crypto:
         base = a.base or a.symbol.split("/")[0]
         # nama lengkap + tiker: "SENT crypto" saja sering tidak relevan / kosong
@@ -96,7 +98,7 @@ def asset_news(a: Asset, max_items: int, max_age_hours: float) -> list[dict]:
     days = max(1, -(-int(max_age_hours) // 24))   # jendela pencarian Google News mengikuti batas umur berita
     url = f"https://news.google.com/rss/search?q={quote_plus(q)}+when:{days}d&hl={hl}&gl={gl}&ceid={ceid}"
     items = fetch_feed(url, max_age_hours)
-    if a.is_crypto:
+    if a.is_crypto and not getattr(a, "tokenized_stock", ""):
         items = [it for it in items if _mentions(it, a)]   # buang berita yang tidak menyebut koin ini
     return items[:max_items]
 

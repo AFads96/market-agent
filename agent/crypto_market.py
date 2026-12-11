@@ -182,7 +182,8 @@ class CryptoExchange:
             log.info("Crypto tambahan dari %s: %d koin", v.name, added)
         log.info("Crypto likuid (vol 24j >= $%s): %d aset (%s %d + tambahan %d)", f"{min_vol:,.0f}", len(out),
                  self.name, n_main, len(out) - n_main)
-        return out
+        from .tokenized import filter_assets
+        return filter_assets(out, names, self.cfg.get("tokenized_stocks", {}))
 
     # ---------- harga ----------
     def _fetch_daily(self, v, a: Asset, days: int):
