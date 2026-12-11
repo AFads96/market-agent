@@ -343,3 +343,16 @@ Untuk menekan biaya, turunkan `max_candidates_stock` / `max_candidates_crypto` a
   cooldown, kecuali conviction naik dari MODERATE ke HIGH atau arahnya berbalik.
 - Ingin mengubah perilaku bot? Buka folder ini dengan Claude Code dan minta perubahannya langsung,
   misalnya "tambahkan indikator Stochastic" atau "kirim ringkasan harian jam 8 pagi".
+
+## Sinyal bayangan (belajar dari sinyal yang diblokir)
+
+Setup yang gagal karena **tepat satu hal** (satu veto: smart money / funding / anti-chase / laporan laba;
+atau satu pilar yang kurang; atau SL terlalu lebar) dicatat di `state/shadow.json` dan dilacak TP/SL-nya
+secara diam-diam (tanpa pesan Telegram). Laporan mingguan menambah bagian **🧪 Sinyal bayangan**: win rate
+dan R per alasan blokir dalam 30 hari, dibandingkan dengan sinyal yang benar-benar dikirim.
+
+- Rata-rata R yang diblokir **positif** (dan lebih baik dari sinyal terkirim) → filter itu membuang pemenang; pertimbangkan dilonggarkan.
+- Rata-rata R yang diblokir **negatif** → filter bekerja; pertahankan.
+- Kurang dari 5 trade → sampel kecil, belum disimpulkan.
+
+Atur di `config.yaml` bagian `shadow` (`enabled`, `max_new_per_run`, `max_open`).

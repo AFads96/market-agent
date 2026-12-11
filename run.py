@@ -239,13 +239,55 @@ def make_chart(s: dict, cand: dict, cfg: dict) -> bytes | None:
         return None
 
 
-def send_report(book, cfg: dict, dry_run: bool, force: bool = False):
+def add_shadows(shadow, queue, by_sym: dict, cfg: dict, dry_run: bool) -> None:
+    """Catat sinyal 'nyaris' (diblokir tepat satu filter/pilar) sebagai sinyal bayangan: tidak dikirim ke
+    Telegram, tetapi TP/SL-nya dilacak seperti sinyal asli, untuk menilai apakah filter itu tepat."""
+    scfg = cfg.get("shadow", {})
+    max_new, max_open = int(scfg.get("max_new_per_run", 8)), int(scfg.get("max_open", 80))
+    added = 0
+    rules = cfg.get("signal_rules", {})
+    for s, why in queue:
+        r = rules.get(by_sym[s["symbol"]]["asset"].market)
+        if r and s["direction"] not in r.get("directions", ["bullish", "bearish"]):
+            continue   # arah yang memang tidak diperdagangkan di pasar ini (mis. SELL saham IDX)
+        if added >= max_new or len(shadow.data["open"]) >= max_open:
+            break
+        if any(t["direction"] == s["direction"] for t in shadow.open_for(s["symbol"])):
+            continue
+        cand = by_sym[s["symbol"]]
+        plan = s.get("plan")
+        if plan is None:
+            try:
+                plan = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
+                                        market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
+            except Exception as e:
+                log.debug("Rencana bayangan %s gagal: %s", s["symbol"], e)
+                plan = None
+        if not plan:
+            continue
+        sig = dict(s, plan=plan, conviction=s.get("conviction") if s.get("conviction") in ("high", "low") else "low")
+        shadow.add(sig, cand, None, (cand["asset"].exchange or LAST_EXCHANGE.name)
+                   if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
+        shadow.data["open"][-1]["shadow_reason"] = why
+        added += 1
+        log.info("BAYANGAN dicatat: %s %s (diblokir: %s)", s["symbol"],
+                 "BUY" if s["direction"] == "bullish" else "SELL", why)
+    if added and not dry_run:
+        shadow.save()
+
+
+def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False):
     """Laporan kinerja mingguan ke Telegram (jurnal: win rate, R, per pasar/arah/tingkat/pilar)."""
     from agent import report
     if not force and not report.due(book.data, cfg):
         return
     try:
         text = report.build(book.data)
+        if shadow is not None:
+            try:
+                text += "\n\n" + report.shadow_section(shadow.data, book.data)
+            except Exception as e:
+                log.warning("Bagian sinyal bayangan gagal dibuat: %s", e)
     except Exception as e:
         log.warning("Laporan kinerja gagal dibuat: %s", e)
         return
@@ -276,7 +318,7 @@ def main():
         telegram_test.run(cfg, dry_run=args.dry_run)
         return
     if args.report:
-        send_report(tracker.TradeBook(), cfg, args.dry_run, force=True)
+        send_report(tracker.TradeBook(), cfg, args.dry_run, tracker.TradeBook("state/shadow.json"), force=True)
         return
 
     cands, context = find_candidates(cfg)
@@ -284,6 +326,8 @@ def main():
     # Pelacak: cek sinyal yang sudah dikirim (TP1/TP2/TP3/SL) sebelum mencari sinyal baru
     tcfg = cfg.get("tracking", {})
     book = tracker.TradeBook()
+    scfg = cfg.get("shadow", {})
+    shadow = tracker.TradeBook("state/shadow.json") if scfg.get("enabled", True) else None
     if tcfg.get("enabled", True) and not args.no_llm:
         def send_update(text, reply_to, png=None):
             if args.dry_run:
@@ -309,7 +353,13 @@ def main():
                  st["dicek"], st["update"], st["ditutup"], st["gagal"])
         if not args.dry_run:
             book.save()
-        send_report(book, cfg, args.dry_run)   # laporan mingguan (Senin pagi), sekali per minggu
+        if shadow is not None:   # sinyal bayangan: dilacak tanpa kirim apa pun ke Telegram
+            sst = tracker.run(shadow, tcfg, lambda *a, **k: None, LAST_EXCHANGE, charts=False)
+            log.info("Sinyal bayangan: %d dilacak, %d ditutup, %d gagal ambil data",
+                     sst["dicek"], sst["ditutup"], sst["gagal"])
+            if not args.dry_run:
+                shadow.save()
+        send_report(book, cfg, args.dry_run, shadow)   # laporan mingguan (Senin pagi), sekali per minggu
 
     if args.no_llm:
         print("Konteks:", context)
@@ -353,6 +403,9 @@ def main():
                 s["conviction"] = "skip"
 
     allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
+    shadow_q = [(s, s["confluence"]["near_miss"]) for s in signals
+                if s.get("conviction") == "skip" and (s.get("confluence") or {}).get("near_miss")
+                and s.get("symbol") in by_sym]
     picks = [s for s in signals if s.get("conviction") in allowed and s.get("symbol") in by_sym
              and s.get("direction") in ("bullish", "bearish")]
     picks.sort(key=lambda s: (s["conviction"] != "high", -by_sym[s["symbol"]]["score"]))
@@ -406,6 +459,7 @@ def main():
                 if abs(s["plan"]["sl_pct"]) > cap + 1e-9:
                     log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > batas %s%% pasar %s)",
                              s["symbol"], label, s["plan"]["sl_pct"], f"{cap:g}", cand["asset"].market)
+                    shadow_q.append((s, "SL terlalu lebar"))
                     continue
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
@@ -437,6 +491,8 @@ def main():
             sent += 1
             if not args.dry_run:
                 state.record(s["symbol"], s["direction"], s["conviction"])
+    if shadow is not None and shadow_q:
+        add_shadows(shadow, shadow_q, by_sym, cfg, args.dry_run)
     if not args.dry_run:
         state.save()
         book.save()

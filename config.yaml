@@ -78,6 +78,7 @@ news:
     - https://www.coindesk.com/arc/outboundfeeds/rss/
     - https://cointelegraph.com/rss
   max_age_hours: 36
+  min_score: 1.5                        # skor sentimen berita minimum agar Katalis ✅/❌ (1 kata kunci kuat yang baru)
   crypto_max_age_hours: 72              # berita per koin crypto: 3 hari (berita altcoin lebih jarang, terutama akhir pekan)
   per_asset_headlines: 6                # berita Google News per kandidat
 
@@ -120,6 +121,7 @@ filters:
 
 smart_money:
   enabled: true
+  veto_min_signals: 2              # "berlawanan" (veto) hanya jika >= 2 tanda bersih melawan arah; 1 tanda = netral
   idx_foreign_flow: true         # coba ambil net beli/jual asing dari BEI (diblokir dari server luar negeri)
   whale_min_usd: 50000           # transaksi >= $50 ribu dihitung sebagai whale
   whale_vol_fraction: 0.0001     # atau >= 0,01% volume 24 jam koin itu (mana yang lebih besar)
@@ -167,3 +169,11 @@ trade_plan:                        # standar SL/TP ala trader profesional
 alerts:
   cooldown_hours: 12                    # jangan kirim alert yang sama untuk aset yang sama dalam X jam
   max_alerts_per_run: 10
+
+# Sinyal bayangan (belajar dari sinyal yang diblokir): setup yang gagal karena tepat SATU filter/pilar
+# dicatat di state/shadow.json & dilacak diam-diam (tanpa Telegram). Laporan mingguan menampilkan hasilnya
+# per alasan blokir, sehingga terlihat filter mana yang membuang pemenang dan mana yang menyelamatkan.
+shadow:
+  enabled: true
+  max_new_per_run: 8
+  max_open: 80
