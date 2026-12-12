@@ -14,6 +14,11 @@
   "direction": "bearish",
   "ts": 1796091951.0607984
  },
+ "APT/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797034321.802769
+ },
  "BE/USDT": {
   "conviction": "low",
   "direction": "bullish",
