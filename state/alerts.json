@@ -144,6 +144,11 @@
   "direction": "bullish",
   "ts": 1796144981.4628007
  },
+ "PROVE/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797066774.5317051
+ },
  "ROBO/USDT": {
   "conviction": "low",
   "direction": "bearish",
