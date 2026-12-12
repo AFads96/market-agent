@@ -74,6 +74,11 @@
   "direction": "bearish",
   "ts": 1796089279.8841238
  },
+ "DGAI/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797088357.103623
+ },
  "EMAS (XAU)": {
   "conviction": "low",
   "direction": "bearish",
