@@ -194,6 +194,11 @@
   "direction": "bullish",
   "ts": 1796252963.4138954
  },
+ "SOL/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797147206.7678537
+ },
  "SPCX": {
   "conviction": "low",
   "direction": "bullish",
