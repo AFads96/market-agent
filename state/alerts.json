@@ -129,6 +129,11 @@
   "direction": "bullish",
   "ts": 1797243226.4177341
  },
+ "MCAT/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797250377.100645
+ },
  "META/USDT": {
   "conviction": "low",
   "direction": "bullish",
