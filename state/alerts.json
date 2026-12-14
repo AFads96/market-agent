@@ -99,6 +99,11 @@
   "direction": "bearish",
   "ts": 1797261282.5238101
  },
+ "EWZ/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797275687.9060006
+ },
  "GGRM": {
   "conviction": "low",
   "direction": "bullish",
