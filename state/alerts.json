@@ -144,6 +144,11 @@
   "direction": "bearish",
   "ts": 1796136267.1893122
  },
+ "NVDA/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797210892.111648
+ },
  "ORCL/USDT": {
   "conviction": "high",
   "direction": "bearish",
