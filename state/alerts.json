@@ -94,10 +94,20 @@
   "direction": "bearish",
   "ts": 1796213363.8682404
  },
+ "EUR/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797261282.5238101
+ },
  "GGRM": {
   "conviction": "low",
   "direction": "bullish",
   "ts": 1796089277.0683653
+ },
+ "GOOGL": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797261285.3452475
  },
  "GTLB/USDT": {
   "conviction": "low",
