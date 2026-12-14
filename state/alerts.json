@@ -129,6 +129,11 @@
   "direction": "bearish",
   "ts": 1797246850.8527339
  },
+ "JPM": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797282810.7917097
+ },
  "KCS/USDT": {
   "conviction": "low",
   "direction": "bearish",
