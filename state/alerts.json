@@ -109,6 +109,11 @@
   "direction": "bearish",
   "ts": 1797120760.3202178
  },
+ "IVVG/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797246850.8527339
+ },
  "KCS/USDT": {
   "conviction": "low",
   "direction": "bearish",
