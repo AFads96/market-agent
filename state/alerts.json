@@ -129,6 +129,11 @@
   "direction": "bearish",
   "ts": 1797261285.3452475
  },
+ "GTBTC/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797329573.8913226
+ },
  "GTLB/USDT": {
   "conviction": "low",
   "direction": "bullish",
