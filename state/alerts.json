@@ -92,7 +92,7 @@
  "ETH/USDT": {
   "conviction": "low",
   "direction": "bearish",
-  "ts": 1796213363.8682404
+  "ts": 1797293644.169848
  },
  "EUR/USDT": {
   "conviction": "low",
@@ -219,6 +219,11 @@
   "direction": "bullish",
   "ts": 1797009057.0140083
  },
+ "RWFC/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797293646.8711467
+ },
  "SENT/USDT": {
   "conviction": "low",
   "direction": "bullish",
@@ -288,5 +293,15 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1796227773.8855512
+ },
+ "XPT/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797293649.4570398
+ },
+ "ZBCN/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797293651.7806985
  }
 }
