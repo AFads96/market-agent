@@ -224,6 +224,11 @@
   "direction": "bearish",
   "ts": 1797066774.5317051
  },
+ "QNT/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797354755.6054065
+ },
  "ROBO/USDT": {
   "conviction": "low",
   "direction": "bearish",
