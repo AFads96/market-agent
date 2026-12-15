@@ -274,6 +274,11 @@
   "direction": "bullish",
   "ts": 1796091947.2847152
  },
+ "SPYG/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797365514.941857
+ },
  "SUSHI/USDT": {
   "conviction": "low",
   "direction": "bullish",
