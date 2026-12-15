@@ -24,6 +24,11 @@
   "direction": "bearish",
   "ts": 1797034321.802769
  },
+ "BACG/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797369119.4754133
+ },
  "BE/USDT": {
   "conviction": "low",
   "direction": "bullish",
