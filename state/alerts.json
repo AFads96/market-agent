@@ -99,6 +99,16 @@
   "direction": "bearish",
   "ts": 1797261282.5238101
  },
+ "EWT/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797311714.4205608
+ },
+ "EWY/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797311711.5558684
+ },
  "EWZ/USDT": {
   "conviction": "low",
   "direction": "bearish",
