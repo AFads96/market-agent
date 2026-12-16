@@ -167,7 +167,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797439500000,
+   "checked_ms": 1797440400000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -351,7 +351,7 @@
     false
    ],
    "sent_ms": 1797023944739,
-   "checked_ms": 1797439500000,
+   "checked_ms": 1797440400000,
    "msg_id": 17,
    "entry_mode": "market",
    "filled": true,
@@ -1077,7 +1077,7 @@
     false
    ],
    "sent_ms": 1797250377100,
-   "checked_ms": 1797439500000,
+   "checked_ms": 1797440400000,
    "msg_id": 58,
    "entry_mode": "market",
    "filled": true,
