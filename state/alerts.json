@@ -144,6 +144,16 @@
   "direction": "bullish",
   "ts": 1796184615.5332267
  },
+ "HOOD/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380021.8137314
+ },
+ "ICP/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380024.068967
+ },
  "IMX/USDT": {
   "conviction": "low",
   "direction": "bearish",
@@ -209,6 +219,11 @@
   "direction": "bearish",
   "ts": 1797210892.111648
  },
+ "ONDO/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380026.6385283
+ },
  "ORCL/USDT": {
   "conviction": "high",
   "direction": "bearish",
@@ -234,6 +249,21 @@
   "direction": "bullish",
   "ts": 1797354755.6054065
  },
+ "QTUM/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380028.914132
+ },
+ "RAXP/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380019.6248832
+ },
+ "RBA/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380016.9453738
+ },
  "ROBO/USDT": {
   "conviction": "low",
   "direction": "bearish",
@@ -243,6 +273,11 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1797030729.2548919
+ },
+ "RSPY/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797380014.3971105
  },
  "RTX": {
   "conviction": "low",
