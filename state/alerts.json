@@ -264,6 +264,11 @@
   "direction": "bearish",
   "ts": 1797380016.9453738
  },
+ "RENDER/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797387275.1345932
+ },
  "ROBO/USDT": {
   "conviction": "low",
   "direction": "bearish",
