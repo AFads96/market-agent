@@ -189,6 +189,11 @@
   "direction": "bearish",
   "ts": 1796292686.941524
  },
+ "KSM/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797477231.074379
+ },
  "LIGHT/USDT": {
   "conviction": "low",
   "direction": "bullish",
