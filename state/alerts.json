@@ -19,6 +19,11 @@
   "direction": "bearish",
   "ts": 1796091951.0607984
  },
+ "AMAT/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797466374.7870011
+ },
  "ANET": {
   "conviction": "low",
   "direction": "bullish",
@@ -189,6 +194,11 @@
   "direction": "bullish",
   "ts": 1796046010.3437104
  },
+ "LINK/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797466365.6824143
+ },
  "MAGIC/USDT": {
   "conviction": "low",
   "direction": "bullish",
@@ -274,6 +284,11 @@
   "direction": "bearish",
   "ts": 1797380016.9453738
  },
+ "RCVS/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797466371.8438046
+ },
  "RENDER/USDT": {
   "conviction": "low",
   "direction": "bearish",
@@ -298,6 +313,11 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1797009057.0140083
+ },
+ "RUBER/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797466368.8033602
  },
  "RWFC/USDT": {
   "conviction": "low",
@@ -339,6 +359,11 @@
   "direction": "bullish",
   "ts": 1796220580.9688559
  },
+ "UNITREE/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797466377.8131597
+ },
  "UNVR": {
   "conviction": "high",
   "direction": "bullish",
@@ -358,6 +383,11 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1796045999.9255047
+ },
+ "VVV/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797466380.6765158
  },
  "WEN/USDT": {
   "conviction": "low",
