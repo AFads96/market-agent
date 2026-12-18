@@ -239,6 +239,11 @@
   "direction": "bullish",
   "ts": 1797511774.5650115
  },
+ "MSFT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797603215.4856737
+ },
  "NET/USDT": {
   "conviction": "high",
   "direction": "bullish",
