@@ -274,6 +274,11 @@
   "direction": "bearish",
   "ts": 1796404298.0045884
  },
+ "PANW": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797605772.8572557
+ },
  "PERAK (XAG)": {
   "conviction": "low",
   "direction": "bearish",
