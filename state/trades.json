@@ -167,7 +167,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797558300000,
+   "checked_ms": 1797559200000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -351,7 +351,7 @@
     false
    ],
    "sent_ms": 1797023944739,
-   "checked_ms": 1797558300000,
+   "checked_ms": 1797559200000,
    "msg_id": 17,
    "entry_mode": "market",
    "filled": true,
@@ -5499,6 +5499,6 @@
  ],
  "meta": {
   "last_report": "2026-12-14",
-  "last_nosignal_ms": 1797545528390
+  "last_nosignal_ms": 1797560066364
  }
 }
