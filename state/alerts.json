@@ -299,6 +299,11 @@
   "direction": "bullish",
   "ts": 1797520409.4707327
  },
+ "PLTRG/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797621154.9019449
+ },
  "PROVE/USDT": {
   "conviction": "low",
   "direction": "bearish",
