@@ -379,6 +379,11 @@
   "direction": "bearish",
   "ts": 1797365514.941857
  },
+ "STX/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797578071.1237752
+ },
  "SUSHI/USDT": {
   "conviction": "low",
   "direction": "bullish",
