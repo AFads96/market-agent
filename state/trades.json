@@ -167,7 +167,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797579900000,
+   "checked_ms": 1797580800000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -351,7 +351,7 @@
     false
    ],
    "sent_ms": 1797023944739,
-   "checked_ms": 1797579900000,
+   "checked_ms": 1797580800000,
    "msg_id": 17,
    "entry_mode": "market",
    "filled": true,
@@ -1077,7 +1077,7 @@
     false
    ],
    "sent_ms": 1797250377100,
-   "checked_ms": 1797579900000,
+   "checked_ms": 1797580800000,
    "msg_id": 58,
    "entry_mode": "market",
    "filled": true,
@@ -2603,7 +2603,7 @@
     false
    ],
    "sent_ms": 1797466368803,
-   "checked_ms": 1797579900000,
+   "checked_ms": 1797580800000,
    "msg_id": 151,
    "entry_mode": "market",
    "filled": true,
@@ -3064,7 +3064,7 @@
     false
    ],
    "sent_ms": 1797552846700,
-   "checked_ms": 1797579000000,
+   "checked_ms": 1797580800000,
    "msg_id": 184,
    "entry_mode": "market",
    "filled": true,
