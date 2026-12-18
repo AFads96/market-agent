@@ -44,6 +44,11 @@
   "direction": "bearish",
   "ts": 1797394431.0192652
  },
+ "AVGOG/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797617600.2337577
+ },
  "BACG/USDT": {
   "conviction": "low",
   "direction": "bearish",
