@@ -394,6 +394,11 @@
   "direction": "bullish",
   "ts": 1796089274.1770372
  },
+ "US500/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797567763.0615246
+ },
  "USAR/USDT": {
   "conviction": "low",
   "direction": "bullish",
