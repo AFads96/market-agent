@@ -299,6 +299,11 @@
   "direction": "bearish",
   "ts": 1797380016.9453738
  },
+ "RCRM/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797552846.7005548
+ },
  "RCVS/USDT": {
   "conviction": "low",
   "direction": "bearish",
