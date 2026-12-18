@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +133,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -167,7 +167,7 @@
     false
    ],
    "sent_ms": 1796584226319,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797630300000,
    "msg_id": 186,
    "entry_mode": "market",
    "filled": true,
@@ -225,7 +225,7 @@
     false
    ],
    "sent_ms": 1796861498901,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 209,
    "entry_mode": "market",
    "filled": true,
@@ -284,7 +284,7 @@
     false
    ],
    "sent_ms": 1797023944739,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797630300000,
    "msg_id": 17,
    "entry_mode": "market",
    "filled": true,
@@ -321,138 +321,6 @@
    }
   },
   {
-   "id": "8030907a",
-   "symbol": "METAG/USDT",
-   "market": "crypto",
-   "data_symbol": "METAG/USDT",
-   "exchange": "gate",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 686.57,
-   "sl_initial": 650.731,
-   "sl": 650.731,
-   "sl_kind": "awal",
-   "tps": [
-    730.4520763999999,
-    758.2480000000002,
-    794.0870000000002
-   ],
-   "tp_rr": [
-    1.2244224559836987,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797023947354,
-   "checked_ms": 1797627600000,
-   "msg_id": 19,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": null,
-     "Katalis": null,
-     "Kekuatan relatif": true,
-     "Timing": true
-    },
-    "ok": 4,
-    "total": 5,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": 2.42,
-     "rs_btc": 46.78,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "Katalis"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": -5.220006699972335,
-    "atr_pct": 3.48,
-    "rsi": 66.5,
-    "kind": "spot"
-   }
-  },
-  {
-   "id": "2597effa",
-   "symbol": "XMETA/USDT",
-   "market": "crypto",
-   "data_symbol": "XMETA/USDT",
-   "exchange": "okx",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 686.43,
-   "sl_initial": 649.672,
-   "sl": 649.672,
-   "sl_kind": "awal",
-   "tps": [
-    731.3400249,
-    759.9459999999998,
-    796.7039999999997
-   ],
-   "tp_rr": [
-    1.2217755291365184,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797023949941,
-   "checked_ms": 1797627600000,
-   "msg_id": 21,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": null,
-     "Katalis": null,
-     "Kekuatan relatif": true,
-     "Timing": true
-    },
-    "ok": 4,
-    "total": 5,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": 2.35,
-     "rs_btc": 46.7,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "Katalis"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": -5.354952435062554,
-    "atr_pct": 3.57,
-    "rsi": 66.3,
-    "kind": "spot"
-   }
-  },
-  {
    "id": "71bc258c",
    "symbol": "RSHOP/USDT",
    "market": "crypto",
@@ -480,7 +348,7 @@
     false
    ],
    "sent_ms": 1797030729254,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 23,
    "entry_mode": "market",
    "filled": true,
@@ -544,7 +412,7 @@
     false
    ],
    "sent_ms": 1797034321802,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 25,
    "entry_mode": "market",
    "filled": true,
@@ -611,7 +479,7 @@
     false
    ],
    "sent_ms": 1797088357103,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 33,
    "entry_mode": "market",
    "filled": true,
@@ -678,7 +546,7 @@
     false
    ],
    "sent_ms": 1797120757212,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 37,
    "entry_mode": "market",
    "filled": true,
@@ -745,7 +613,7 @@
     false
    ],
    "sent_ms": 1797147206767,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 43,
    "entry_mode": "market",
    "filled": true,
@@ -810,7 +678,7 @@
     false
    ],
    "sent_ms": 1797246850852,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 56,
    "entry_mode": "market",
    "filled": true,
@@ -942,7 +810,7 @@
     false
    ],
    "sent_ms": 1797261282523,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 61,
    "entry_mode": "market",
    "filled": true,
@@ -1074,7 +942,7 @@
     false
    ],
    "sent_ms": 1797275687905,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 69,
    "entry_mode": "market",
    "filled": true,
@@ -1114,71 +982,6 @@
    }
   },
   {
-   "id": "94581e46",
-   "symbol": "ETH/USDT",
-   "market": "crypto",
-   "data_symbol": "ETH/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 1386.68,
-   "sl_initial": 1539.22,
-   "sl": 1539.22,
-   "sl_kind": "awal",
-   "tps": [
-    1234.14,
-    1081.6000000000001,
-    929.0600000000002
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797293644169,
-   "checked_ms": 1797627600000,
-   "msg_id": 74,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": true,
-     "Katalis": true,
-     "Kekuatan relatif": null,
-     "Posisi": true,
-     "Timing": null
-    },
-    "ok": 4,
-    "total": 6,
-    "bad": 0,
-    "bonus": 1,
-    "filters": {
-     "tvl_net_7d": -1.65,
-     "ext_atr": -1.41,
-     "rs_btc": 5.46,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [],
-    "sub": {
-     "Smart money": true,
-     "Funding": true
-    },
-    "sl_pct": 11.000374996394257,
-    "atr_pct": 6.85,
-    "rsi": 31.2,
-    "kind": "perp"
-   }
-  },
-  {
    "id": "8da51001",
    "symbol": "XPT/USDT",
    "market": "crypto",
@@ -1206,7 +1009,7 @@
     false
    ],
    "sent_ms": 1797293649456,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 78,
    "entry_mode": "market",
    "filled": true,
@@ -1273,7 +1076,7 @@
     false
    ],
    "sent_ms": 1797311711555,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 86,
    "entry_mode": "market",
    "filled": true,
@@ -1340,7 +1143,7 @@
     false
    ],
    "sent_ms": 1797315287516,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 91,
    "entry_mode": "market",
    "filled": true,
@@ -1406,7 +1209,7 @@
     false
    ],
    "sent_ms": 1797322352606,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 94,
    "entry_mode": "market",
    "filled": true,
@@ -1472,7 +1275,7 @@
     false
    ],
    "sent_ms": 1797354755605,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 102,
    "entry_mode": "market",
    "filled": true,
@@ -1539,7 +1342,7 @@
     false
    ],
    "sent_ms": 1797376337604,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 110,
    "entry_mode": "market",
    "filled": true,
@@ -1605,7 +1408,7 @@
     false
    ],
    "sent_ms": 1797380024068,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 122,
    "entry_mode": "market",
    "filled": true,
@@ -1672,7 +1475,7 @@
     false
    ],
    "sent_ms": 1797380026638,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 124,
    "entry_mode": "market",
    "filled": true,
@@ -1739,7 +1542,7 @@
     false
    ],
    "sent_ms": 1797380028913,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 126,
    "entry_mode": "market",
    "filled": true,
@@ -1806,7 +1609,7 @@
     false
    ],
    "sent_ms": 1797387275134,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 130,
    "entry_mode": "market",
    "filled": true,
@@ -1873,7 +1676,7 @@
     false
    ],
    "sent_ms": 1797394431019,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 132,
    "entry_mode": "market",
    "filled": true,
@@ -1940,7 +1743,7 @@
     false
    ],
    "sent_ms": 1797405248725,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 135,
    "entry_mode": "market",
    "filled": true,
@@ -2072,7 +1875,7 @@
     false
    ],
    "sent_ms": 1797463227671,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 147,
    "entry_mode": "market",
    "filled": true,
@@ -2112,73 +1915,6 @@
    }
   },
   {
-   "id": "4bbb0570",
-   "symbol": "LINK/USDT",
-   "market": "crypto",
-   "data_symbol": "LINK/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 6.959,
-   "sl_initial": 7.84168,
-   "sl": 7.84168,
-   "sl_kind": "awal",
-   "tps": [
-    6.076319999999999,
-    5.1936399999999985,
-    4.29514674
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0179150541532582
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797466365682,
-   "checked_ms": 1797627600000,
-   "msg_id": 149,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": true,
-     "Katalis": null,
-     "Kekuatan relatif": true,
-     "Posisi": true,
-     "Timing": null
-    },
-    "ok": 4,
-    "total": 6,
-    "bad": 0,
-    "bonus": 1,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": -1.65,
-     "rs_btc": 6.96,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "Katalis"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": true
-    },
-    "sl_pct": 12.684006322747532,
-    "atr_pct": 6.86,
-    "rsi": 30.0,
-    "kind": "perp"
-   }
-  },
-  {
    "id": "dee4327b",
    "symbol": "RUBER/USDT",
    "market": "crypto",
@@ -2206,7 +1942,7 @@
     false
    ],
    "sent_ms": 1797466368803,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 151,
    "entry_mode": "market",
    "filled": true,
@@ -2272,7 +2008,7 @@
     false
    ],
    "sent_ms": 1797466371843,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 153,
    "entry_mode": "market",
    "filled": true,
@@ -2338,7 +2074,7 @@
     false
    ],
    "sent_ms": 1797466374786,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 155,
    "entry_mode": "market",
    "filled": true,
@@ -2405,7 +2141,7 @@
     false
    ],
    "sent_ms": 1797466380676,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 159,
    "entry_mode": "market",
    "filled": true,
@@ -2472,7 +2208,7 @@
     false
    ],
    "sent_ms": 1797477231074,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 162,
    "entry_mode": "market",
    "filled": true,
@@ -2601,7 +2337,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -2667,7 +2403,7 @@
     false
    ],
    "sent_ms": 1797552846700,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 184,
    "entry_mode": "market",
    "filled": true,
@@ -2733,7 +2469,7 @@
     false
    ],
    "sent_ms": 1797563679841,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 187,
    "entry_mode": "market",
    "filled": true,
@@ -2800,7 +2536,7 @@
     false
    ],
    "sent_ms": 1797567763061,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 189,
    "entry_mode": "market",
    "filled": true,
@@ -2867,7 +2603,7 @@
     false
    ],
    "sent_ms": 1797578071123,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 193,
    "entry_mode": "market",
    "filled": true,
@@ -3066,7 +2802,7 @@
     false
    ],
    "sent_ms": 1797606860815,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 205,
    "entry_mode": "market",
    "filled": true,
@@ -3133,7 +2869,7 @@
     false
    ],
    "sent_ms": 1797617600233,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 211,
    "entry_mode": "market",
    "filled": true,
@@ -3199,7 +2935,7 @@
     false
    ],
    "sent_ms": 1797621154901,
-   "checked_ms": 1797627600000,
+   "checked_ms": 1797631200000,
    "msg_id": 214,
    "entry_mode": "market",
    "filled": true,
@@ -3265,7 +3001,7 @@
     false
    ],
    "sent_ms": 1797628393544,
-   "checked_ms": 1797628393544,
+   "checked_ms": 1797631200000,
    "msg_id": 218,
    "entry_mode": "market",
    "filled": true,
@@ -3362,6 +3098,70 @@
     "sl_pct": -6.799641989515415,
     "atr_pct": 4.83,
     "rsi": 67.5,
+    "kind": null
+   }
+  },
+  {
+   "id": "fa7a844a",
+   "symbol": "PG",
+   "market": "us",
+   "data_symbol": "PG",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 174.28,
+   "sl_initial": 170.07,
+   "sl": 170.07,
+   "sl_kind": "awal",
+   "tps": [
+    178.49,
+    182.7,
+    187.86
+   ],
+   "tp_rr": [
+    1.0,
+    1.9999999999999933,
+    3.2256532066508283
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797632038312,
+   "checked_ms": 1797632038312,
+   "msg_id": 226,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": true,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 0.3,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": true,
+     "Funding": null
+    },
+    "sl_pct": -2.415652972228599,
+    "atr_pct": 1.61,
+    "rsi": 58.9,
     "kind": null
    }
   }
@@ -6176,6 +5976,282 @@
    "closed_reason": "SL awal",
    "closed_price": 141.96,
    "closed_ms": 1797627600000
+  },
+  {
+   "id": "94581e46",
+   "symbol": "ETH/USDT",
+   "market": "crypto",
+   "data_symbol": "ETH/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 1386.68,
+   "sl_initial": 1539.22,
+   "sl": 1539.22,
+   "sl_kind": "awal",
+   "tps": [
+    1234.14,
+    1081.6000000000001,
+    929.0600000000002
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797293644169,
+   "checked_ms": 1797631200000,
+   "msg_id": 74,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": true,
+     "Katalis": true,
+     "Kekuatan relatif": null,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": -1.65,
+     "ext_atr": -1.41,
+     "rs_btc": 5.46,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": true,
+     "Funding": true
+    },
+    "sl_pct": 11.000374996394257,
+    "atr_pct": 6.85,
+    "rsi": 31.2,
+    "kind": "perp"
+   },
+   "closed_reason": "SL awal",
+   "closed_price": 1539.22,
+   "closed_ms": 1797630300000
+  },
+  {
+   "id": "4bbb0570",
+   "symbol": "LINK/USDT",
+   "market": "crypto",
+   "data_symbol": "LINK/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 6.959,
+   "sl_initial": 7.84168,
+   "sl": 7.84168,
+   "sl_kind": "awal",
+   "tps": [
+    6.076319999999999,
+    5.1936399999999985,
+    4.29514674
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0179150541532582
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797466365682,
+   "checked_ms": 1797631200000,
+   "msg_id": 149,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": true,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": -1.65,
+     "rs_btc": 6.96,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": 12.684006322747532,
+    "atr_pct": 6.86,
+    "rsi": 30.0,
+    "kind": "perp"
+   },
+   "closed_reason": "SL awal",
+   "closed_price": 7.84168,
+   "closed_ms": 1797630300000
+  },
+  {
+   "id": "8030907a",
+   "symbol": "METAG/USDT",
+   "market": "crypto",
+   "data_symbol": "METAG/USDT",
+   "exchange": "gate",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 686.57,
+   "sl_initial": 650.731,
+   "sl": 650.731,
+   "sl_kind": "awal",
+   "tps": [
+    730.4520763999999,
+    758.2480000000002,
+    794.0870000000002
+   ],
+   "tp_rr": [
+    1.2244224559836987,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797023947354,
+   "checked_ms": 1797631200000,
+   "msg_id": 19,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 5,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 2.42,
+     "rs_btc": 46.78,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -5.220006699972335,
+    "atr_pct": 3.48,
+    "rsi": 66.5,
+    "kind": "spot"
+   },
+   "closed_reason": "time stop",
+   "closed_price": 713.52,
+   "closed_ms": 1797631861672
+  },
+  {
+   "id": "2597effa",
+   "symbol": "XMETA/USDT",
+   "market": "crypto",
+   "data_symbol": "XMETA/USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 686.43,
+   "sl_initial": 649.672,
+   "sl": 649.672,
+   "sl_kind": "awal",
+   "tps": [
+    731.3400249,
+    759.9459999999998,
+    796.7039999999997
+   ],
+   "tp_rr": [
+    1.2217755291365184,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797023949941,
+   "checked_ms": 1797631200000,
+   "msg_id": 21,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 5,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 2.35,
+     "rs_btc": 46.7,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -5.354952435062554,
+    "atr_pct": 3.57,
+    "rsi": 66.3,
+    "kind": "spot"
+   },
+   "closed_reason": "time stop",
+   "closed_price": 713.87,
+   "closed_ms": 1797631861672
   }
  ],
  "meta": {

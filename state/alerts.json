@@ -299,6 +299,11 @@
   "direction": "bearish",
   "ts": 1797023944.7396665
  },
+ "PG": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797632038.3126976
+ },
  "PLTR": {
   "conviction": "low",
   "direction": "bullish",
