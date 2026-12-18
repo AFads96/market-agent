@@ -44,6 +44,11 @@
   "direction": "bearish",
   "ts": 1797394431.0192652
  },
+ "AVGO": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797628396.291497
+ },
  "AVGOG/USDT": {
   "conviction": "low",
   "direction": "bullish",
@@ -368,6 +373,11 @@
   "conviction": "low",
   "direction": "bearish",
   "ts": 1797466368.8033602
+ },
+ "RVZ/USDT": {
+  "conviction": "high",
+  "direction": "bullish",
+  "ts": 1797628393.544812
  },
  "RWFC/USDT": {
   "conviction": "low",
