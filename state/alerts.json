@@ -29,6 +29,11 @@
   "direction": "bullish",
   "ts": 1797440558.0487263
  },
+ "APP/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797606860.815951
+ },
  "APT/USDT": {
   "conviction": "low",
   "direction": "bearish",
