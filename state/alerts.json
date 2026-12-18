@@ -84,6 +84,11 @@
   "direction": "bearish",
   "ts": 1796346766.5914352
  },
+ "COMP/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797563679.8412325
+ },
  "CRDO/USDT": {
   "conviction": "low",
   "direction": "bearish",
