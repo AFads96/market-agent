@@ -139,6 +139,11 @@
   "direction": "bearish",
   "ts": 1796584464.987007
  },
+ "ENA/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797714888.1726873
+ },
  "ETH/USDT": {
   "conviction": "low",
   "direction": "bearish",
@@ -338,6 +343,11 @@
   "conviction": "low",
   "direction": "bearish",
   "ts": 1797380028.914132
+ },
+ "RAPP/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797714885.5822408
  },
  "RAXP/USDT": {
   "conviction": "low",
