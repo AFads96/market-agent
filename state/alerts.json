@@ -232,7 +232,7 @@
  "MAGIC/USDT": {
   "conviction": "low",
   "direction": "bullish",
-  "ts": 1797243226.4177341
+  "ts": 1797668048.4653218
  },
  "MCAT/USDT": {
   "conviction": "low",
@@ -293,6 +293,11 @@
   "conviction": "low",
   "direction": "bullish",
   "ts": 1797605772.8572557
+ },
+ "PEPE/USDT": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797668056.169187
  },
  "PERAK (XAG)": {
   "conviction": "low",
