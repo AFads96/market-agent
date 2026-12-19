@@ -59,6 +59,11 @@
   "direction": "bearish",
   "ts": 1797369119.4754133
  },
+ "BAND/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797704118.290663
+ },
  "BE/USDT": {
   "conviction": "low",
   "direction": "bullish",
