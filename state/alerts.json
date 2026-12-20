@@ -179,6 +179,11 @@
   "direction": "bearish",
   "ts": 1797275687.9060006
  },
+ "FET/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797801243.951237
+ },
  "GGRM": {
   "conviction": "low",
   "direction": "bullish",
