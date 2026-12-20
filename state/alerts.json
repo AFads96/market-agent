@@ -79,6 +79,11 @@
   "direction": "bearish",
   "ts": 1796411510.8103998
  },
+ "BRK-B": {
+  "conviction": "low",
+  "direction": "bullish",
+  "ts": 1797768814.8112361
+ },
  "BSSR": {
   "conviction": "low",
   "direction": "bearish",
