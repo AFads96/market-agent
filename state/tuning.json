@@ -1,5 +1,62 @@
 {
- "values": {},
- "history": [],
- "last_run": "2026-12-14T08:14:45.905021+07:00"
+ "values": {
+  "news.min_score": 2.0,
+  "smart_money.veto_min_signals": 1,
+  "pillars.mandatory_missing_ok": 0,
+  "pillars.moderate_min_ok": 5,
+  "trade_plan.max_sl_pct.crypto": 17
+ },
+ "history": [
+  {
+   "date": "2026-12-21T08:13:51.615423+07:00",
+   "knob": "news.min_score",
+   "from": 1.5,
+   "to": 2.0,
+   "why": "sinyal dengan Katalis ✅ justru merugi (berita terlalu lemah)",
+   "n": 10,
+   "avg_r": -0.648,
+   "win": 0.2
+  },
+  {
+   "date": "2026-12-21T08:13:51.615423+07:00",
+   "knob": "smart_money.veto_min_signals",
+   "from": 2,
+   "to": 1,
+   "why": "sinyal dengan smart money netral merugi",
+   "n": 17,
+   "avg_r": -0.482,
+   "win": 0.235
+  },
+  {
+   "date": "2026-12-21T08:13:51.615423+07:00",
+   "knob": "pillars.mandatory_missing_ok",
+   "from": 1,
+   "to": 0,
+   "why": "sinyal dengan pilar wajib netral merugi",
+   "n": 30,
+   "avg_r": -0.621,
+   "win": 0.167
+  },
+  {
+   "date": "2026-12-21T08:13:51.615423+07:00",
+   "knob": "pillars.moderate_min_ok",
+   "from": 4,
+   "to": 5,
+   "why": "sinyal MODERATE secara keseluruhan merugi",
+   "n": 60,
+   "avg_r": -0.377,
+   "win": 0.3
+  },
+  {
+   "date": "2026-12-21T08:13:51.615423+07:00",
+   "knob": "trade_plan.max_sl_pct.crypto",
+   "from": 15,
+   "to": 17,
+   "why": "setup dengan SL lebar ternyata menang",
+   "n": 8,
+   "avg_r": 0.515,
+   "win": 0.625
+  }
+ ],
+ "last_run": "2026-12-21T08:13:51.615423+07:00"
 }
