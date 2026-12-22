@@ -198,8 +198,11 @@ def format_html(plan: dict, esc) -> list[str]:
         lines.append(f"   ⭐ <b>Recommended Entry:</b> {tf(z[0])} ({esc(z[1])}, saat {'pullback' if bull else 'pantulan'})"
                      f" · SL {plan['zone_sl_pct']:+.1f}% · R:R TP1 1:{zr[0]:.1f} · TP2 1:{zr[1]:.1f} · TP3 1:{zr[2]:.1f}")
     tips = ["keluar bertahap: 1/3 di TP1 lalu SL ke entry, 1/3 di TP2 lalu SL ke TP1, sisa di TP3"]
-    if plan.get("size_pct_for_1pct_risk"):
-        tips.append(f"jika risiko maks 1% modal, ukuran posisi ±{plan['size_pct_for_1pct_risk']:.0f}% modal")
+    risk_pct = plan.get("risk_pct") or 1.0
+    size = plan.get("size_pct_for_risk") or (plan["size_pct_for_1pct_risk"] * risk_pct
+                                             if plan.get("size_pct_for_1pct_risk") else None)
+    if size:
+        tips.append(f"risiko maks {risk_pct:g}% modal untuk kelas ini, ukuran posisi ±{size:.0f}% modal")
     tip = "; ".join(tips)
     lines.append("   💡 " + esc(tip[:1].upper() + tip[1:]))
     return lines

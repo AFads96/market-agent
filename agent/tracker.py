@@ -49,6 +49,8 @@ def _journal(sig: dict, cand: dict) -> dict:
         "ok": cf.get("ok"), "total": cf.get("total"), "bad": cf.get("bad"), "bonus": cf.get("bonus"),
         "filters": cf.get("filters") or {}, "engine": sig.get("engine"),
         "missing_mandatory": cf.get("missing_mandatory") or [],
+        "regime": cf.get("regime_state"), "score": cf.get("score"),
+        "risk_pct": (sig.get("plan") or {}).get("risk_pct"), "rr_room": sig.get("rr_room"),
         "sub": cf.get("sub") or {},
         "sl_pct": p.get("sl_pct"), "atr_pct": t.get("atr_pct"), "rsi": t.get("rsi14"),
         "kind": ("perp" if getattr(cand.get("asset"), "has_perp", False) else "spot")

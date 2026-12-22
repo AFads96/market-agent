@@ -108,6 +108,13 @@ pillars:
   high_min_ok: 5                   # HIGH: minimal 5 pilar ✅ ...
   high_max_missing: 1              # ... dan paling banyak 1 pilar yang berlaku boleh netral, tanpa ❌
   earnings_block_days: 2           # saham: jangan kirim sinyal jika laporan laba dalam 2 hari (risiko gap)
+  # Skor berbobot -1..+1 (pilar ✅ +bobot, ❌ -bobot, ➖ 0; penyebut total bobot yang berlaku).
+  weights: {Rezim: 3, Tren: 3, "Aliran uang": 2, "On-chain": 2, Posisi: 2, "Kekuatan relatif": 1, Katalis: 1, Timing: 1}
+  high_min_score: 0.6              # HIGH: skor minimal + tanpa ❌ + tanpa data kosong (data tidak lengkap != HIGH)
+  moderate_min_score: 0.3          # MODERATE: skor minimal
+  moderate_max_weak: 1             # MODERATE: maksimal 1 pilar lemah (berlawanan + wajib kosong)
+  risk_pct: {high: 1.0, low: 0.5}  # risiko modal per sinyal: HIGH 1%, MODERATE 0,5% (ukuran posisi menyesuaikan)
+  min_rr: {high: 2.5, low: 2.0}    # ruang gerak minimum ke level lawan; HIGH yang kurang turun ke MODERATE bila >= 2R
 
 # Saat putaran tidak menghasilkan sinyal: kirim ringkasan alasannya & setup yang paling dekat lolos.
 # every_hours = jeda minimum antar laporan (1 = setiap putaran tanpa sinyal; 4 = paling sering tiap 4 jam).
@@ -202,5 +209,7 @@ tuning:
   min_trades: 8          # sampel minimal per kelompok sebelum mengubah apa pun
   lookback_days: 45      # data yang dinilai: trade selesai 45 hari terakhir
   cooldown_days: 14      # setelan yang sama paling cepat diubah lagi setelah 14 hari
+  max_changes_per_week: 1  # pagar anti-overfit: maksimal 1 perubahan parameter per minggu
+  skip_profitable_relax_pct: 40  # >40% SKIP untung setelah 7 hari -> longgarkan threshold satu tingkat
   relax_avg_r: 0.3       # longgarkan jika yang diblokir rata-rata >= +0.3R (dan menang >= 50%)
   tighten_avg_r: -0.3    # ketatkan jika yang dikirim rata-rata <= -0.3R

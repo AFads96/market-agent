@@ -52,6 +52,11 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     if checks:
         lines.append(f"🧭 <b>Pilar: {cf['ok']}/{cf['total']} ✅{' (+bonus BTC)' if cf.get('bonus') else ''} · ⭐ wajib {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}"
                      f"{' · ' + str(cf['bad']) + ' berlawanan' if cf.get('bad') else ''}</b>\n{checks}")
+        if cf.get("score") is not None:
+            lines.append(f"<i>Skor berbobot {cf['score']:+.2f} · risiko kelas ini "
+                         f"{(cf.get('risk_pct') or 1):g}% modal"
+                         + (f" · ruang ke level lawan {sig['rr_room']:.2f}R" if sig.get("rr_room") else "")
+                         + (" · candle terakhir searah ✅" if sig.get("candle_confirmed") else "") + "</i>")
         if cf.get("missing_mandatory"):
             lines.append(f"<i>ℹ️ Pilar wajib {html.escape(', '.join(cf['missing_mandatory']))} netral/tanpa data "
                          f"(bukan berlawanan), ditutup pilar lain → maksimal MODERATE. Pertimbangkan ukuran posisi lebih kecil.</i>")

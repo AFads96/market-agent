@@ -114,8 +114,17 @@ def learn(real: dict, shadow: dict, cfg: dict, now: datetime | None = None, path
     R, S = _closed(real, since), _closed(shadow, since)
     notes, changes = [], []
 
+    # Pagar anti-overfit: maksimal 1 perubahan parameter per minggu (bukan per putaran belajar).
+    max_per_week = int(tc.get("max_changes_per_week", 1))
+    recent_changes = [h for h in st["history"]
+                      if now - datetime.fromisoformat(h["date"]) < timedelta(days=7)]
+
     def move(knob: str, direction: int, why: str, n: int, avg: float, wr: float) -> None:
         lo, hi, step, label = KNOBS[knob]
+        if len(changes) + len(recent_changes) >= max_per_week:
+            notes.append(f"{label}: ada bukti ({why}) tapi kuota {max_per_week} perubahan/minggu sudah terpakai; "
+                         "tunggu minggu depan agar hasil perubahan sebelumnya teramati (walk-forward)")
+            return
         if knob in last and now - datetime.fromisoformat(last[knob]) < cool:
             notes.append(f"{label}: ada bukti ({why}) tapi baru diubah, tunggu jeda {cool.days} hari")
             return
@@ -196,6 +205,18 @@ def learn(real: dict, shadow: dict, cfg: dict, now: datetime | None = None, path
             n, avg, wr = _stats(rs)
             if n >= n_min and avg <= tight_r:
                 move(knob, -1, "sinyal dengan SL mendekati batas merugi", n, avg, wr)
+
+    # 7) evaluasi SKIP: >40% SKIP ternyata untung (7 hari) = filter terlalu ketat -> longgarkan satu tingkat.
+    try:
+        from .skip_log import summary as _skip_summary
+        sk = _skip_summary()
+        relax_pct = float(tc.get("skip_profitable_relax_pct", 40))
+        if sk["n_7d"] >= max(20, n_min) and (sk["profitable_7d_pct"] or 0) > relax_pct:
+            move("pillars.moderate_min_ok", -1,
+                 f"{sk['profitable_7d_pct']:.0f}% SKIP ternyata untung setelah 7 hari (filter terlalu ketat)",
+                 sk["n_7d"], (sk["avg_7d_pct"] or 0) / 100, sk["profitable_7d_pct"] / 100)
+    except Exception as e:
+        log.warning("Evaluasi SKIP untuk tuning gagal: %s", e)
 
     st["last_run"] = now.isoformat()
     st["history"] = st["history"][-200:]
