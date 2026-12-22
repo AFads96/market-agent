@@ -819,6 +819,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797974069478,
+   "symbol": "LONGXIA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01412,
+   "score": -0.125,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797974069478,
+   "symbol": "GALFT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.8636,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797974069478,
+   "symbol": "CYPH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 10.9327,
+   "score": 0.9,
+   "reasons": [
+    "harga sudah lari 3.8x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797974069478,
+   "symbol": "GTETH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1536.33,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
