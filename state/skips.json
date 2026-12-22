@@ -766,6 +766,59 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797966434602,
+   "symbol": "EMAS (XAU)",
+   "direction": "bearish",
+   "market": "commodity",
+   "price": 3607.9,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797966434602,
+   "symbol": "INIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.17376,
+   "score": -0.7,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797966434602,
+   "symbol": "BWET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 719.38,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797966434602,
+   "symbol": "ENSO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.3164,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
