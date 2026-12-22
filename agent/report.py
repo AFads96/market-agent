@@ -155,6 +155,9 @@ def build(book_data: dict, now: datetime | None = None, days: int = 7) -> str:
     # ---- per pasar & arah / per tingkat ----
     for title, keyf in (("🧭 <b>Per pasar & arah</b>", _key_md),
                         ("🎚️ <b>Per tingkat sinyal</b>", lambda t: conv_label(t["conviction"])),
+                        ("🌦️ <b>Per rezim pasar</b>",
+                         lambda t: {"bullish": "Bullish", "bearish": "Bearish", "sideways": "Sideways"}.get(
+                             (t.get("journal") or {}).get("regime"), "tidak tercatat")),
                         ("⚙️ <b>Per versi sistem</b>",
                          lambda t: "7 pilar (dengan jurnal)" if t.get("journal") else "sebelum jurnal pilar")):
         g = defaultdict(Stat)
@@ -265,4 +268,22 @@ def shadow_section(shadow_data: dict, real_data: dict | None = None, now: dateti
         L.append(f"• {html.escape(why)}: {len(rs)} trade, menang {wr:.0f}%, {sum(rs):+.1f}R "
                  f"(rata {avg:+.2f}R) → {verdict}")
     L.append(f"<i>{n_open} sinyal bayangan masih berjalan.</i>")
+    return "\n".join(L)
+
+
+def skip_section(skip_data: dict | None = None) -> str:
+    """Hasil evaluasi SKIP: berapa persen yang ternyata bergerak searah setelah 24 jam / 7 hari."""
+    from .skip_log import summary
+    sk = summary(skip_data) if skip_data is not None else summary()
+    L = ["🚫 <b>Evaluasi SKIP</b> (semua kandidat yang tidak dikirim)"]
+    if not sk["n_7d"] and not sk["n_24h"]:
+        L.append(f"Belum ada yang teramati 24 jam/7 hari ({sk['n_records']} tercatat).")
+        return "\n".join(L)
+    if sk["n_24h"]:
+        L.append(f"• 24 jam: {sk['n_24h']} teramati, {sk['profitable_24h_pct']:.0f}% bergerak searah (untung)")
+    if sk["n_7d"]:
+        verdict = ("⚠️ di atas 40%: filter terlalu ketat, threshold layak dilonggarkan satu tingkat"
+                   if sk["profitable_7d_pct"] > 40 else "✅ filter bekerja")
+        L.append(f"• 7 hari: {sk['n_7d']} teramati, {sk['profitable_7d_pct']:.0f}% untung, "
+                 f"rata-rata {sk['avg_7d_pct']:+.2f}% → {verdict}")
     return "\n".join(L)

@@ -28,6 +28,27 @@ from .fmt import conv_label
 
 log = logging.getLogger(__name__)
 
+# Bobot pilar: rezim & tren menentukan arah besar, timing hanya pemicu (bobot terkecil).
+# "Aliran uang" (saham/komoditas) dan "On-chain" (crypto) menempati slot yang sama.
+WEIGHTS = {"Rezim": 3, "Tren": 3, "Aliran uang": 2, "On-chain": 2, "Posisi": 2,
+           "Kekuatan relatif": 1, "Katalis": 1, "Timing": 1}
+RISK_PCT = {"high": 1.0, "low": 0.5}      # risiko modal per sinyal: HIGH 1%, MODERATE 0,5%
+MIN_RR = {"high": 2.5, "low": 2.0}        # ruang gerak minimum ke level lawan (R)
+
+
+def weighted_score(pl: list, pcfg: dict | None = None) -> float:
+    """Skor -1..+1: pilar ✅ menambah bobotnya, ❌ mengurangi bobotnya, ➖ nol.
+    Penyebut = total bobot pilar yang berlaku, jadi data kosong menurunkan skor (bukan netral gratis)."""
+    w = {**WEIGHTS, **((pcfg or {}).get("weights") or {})}
+    num = den = 0.0
+    for name, ok, _t, _key, applies in pl:
+        if not applies:
+            continue
+        wt = float(w.get(name, 1))
+        den += wt
+        num += wt if ok is True else -wt if ok is False else 0.0
+    return round(num / den, 3) if den else 0.0
+
 
 def _news(sig: dict, cand: dict, th: float = 2.0) -> tuple[bool | None, str, bool]:
     d = sig["direction"]
@@ -277,6 +298,11 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
                         f"(maks {lim:g}x), tunggu pullback")
 
     conviction = _tier(pl, veto, pcfg)
+    score = weighted_score(pl, pcfg)
+    data_complete = all(p[1] is not None for p in applicable)
+    rez_ok = by["Rezim"][1]
+    regime_state = d if rez_ok is True else ("sideways" if rez_ok is None else
+                                             ("bearish" if bull else "bullish"))
     # Sinyal "nyaris" (near-miss): gagal karena tepat SATU hal. Dicatat diam-diam & dilacak (sinyal bayangan)
     # agar laporan mingguan bisa menunjukkan apakah filter itu membuang sinyal yang menang atau yang kalah.
     near = None
@@ -302,6 +328,9 @@ def evaluate(sig: dict, cand: dict, cfg: dict) -> dict:
     return {"checks": checks, "ok": n_app, "bonus": bonus, "bad": n_bad, "total": total, "conviction": conviction,
             "key_ok": sum(p[1] is True for p in mand), "key_total": len(mand), "veto": veto, "near_miss": near,
             "missing_mandatory": [p[0] for p in mand if p[1] is None] if conviction == "low" else [],
+            "score": score, "data_complete": data_complete, "regime_state": regime_state,
+            "risk_pct": (pcfg.get("risk_pct") or RISK_PCT).get(conviction),
+            "min_rr": (pcfg.get("min_rr") or MIN_RR).get(conviction),
             "sub": {"Smart money": sm_ok, "Funding": fund_ok},
             "filters": {"tvl_net_7d": None if not cand.get("onchain") else round(cand["onchain"]["net_7d"], 2),
                         "ext_atr": None if ext is None else round(ext, 2),
@@ -321,7 +350,11 @@ def _tier(pl: list, veto: list, pcfg: dict) -> str:
     rez_bad = rez[4] and rez[1] is False
     cat_or_rs = by["Katalis"][1] is True or by["Kekuatan relatif"][1] is True
     high_min = max(pcfg.get("high_min_ok", 5), total - pcfg.get("high_max_missing", 1))
-    if (not veto and mand_ok and n_bad == 0 and n_ok >= high_min
+    score = weighted_score(pl, pcfg)
+    data_complete = all(p[1] is not None for p in applicable)
+    # HIGH keras: tanpa ❌, tanpa data kosong, skor berbobot tinggi. Data tidak lengkap tidak boleh HIGH.
+    if (not veto and mand_ok and n_bad == 0 and n_ok >= high_min and data_complete
+            and score >= float(pcfg.get("high_min_score", 0.6))
             and by["Katalis"][1] is True and by["Kekuatan relatif"][1] is True and by["Timing"][1] is True
             and (rez[1] is True or not rez[4])):
         return "high"
@@ -330,8 +363,11 @@ def _tier(pl: list, veto: list, pcfg: dict) -> str:
     miss = sum(p[1] is None for p in mand)
     mand_mod = (not any(p[1] is False for p in mand) and by["Tren"][1] is True
                 and miss <= int(pcfg.get("mandatory_missing_ok", 0)))
+    weak = n_bad + miss   # pilar lemah = berlawanan + wajib kosong; MODERATE maksimal 1
     if (not veto and mand_mod and cat_or_rs and not rez_bad and n_ok >= pcfg.get("moderate_min_ok", 4)
-            and n_bad <= pcfg.get("moderate_max_bad", 1)):
+            and n_bad <= pcfg.get("moderate_max_bad", 1)
+            and weak <= int(pcfg.get("moderate_max_weak", 1))
+            and score >= float(pcfg.get("moderate_min_score", 0.3))):
         return "low"   # ditampilkan sebagai MODERATE
     return "skip"
 
@@ -343,6 +379,12 @@ def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:
             continue
         before = s["conviction"]
         res = evaluate(s, c, cfg)
+        # Fallback aturan (Claude gagal): kualitas lebih rendah -> turun satu tingkat.
+        if s.get("fallback") and res["conviction"] in ("high", "low"):
+            res = {**res, "conviction": "low" if res["conviction"] == "high" else "skip",
+                   "downgraded": "fallback aturan (Claude gagal)"}
+            res["risk_pct"] = RISK_PCT.get(res["conviction"])
+            res["min_rr"] = MIN_RR.get(res["conviction"])
         s["confluence"] = res
         s["conviction"] = res["conviction"]
         mark = {True: "✅", False: "❌", None: "➖"}
@@ -350,4 +392,6 @@ def apply(signals: list[dict], by_sym: dict, cfg: dict) -> None:
         log.info("%-12s %-7s awal %-8s -> AKHIR %-8s | %d/%d pilar%s, wajib %d/%d, berlawanan %d%s | %s",
                  s["symbol"], s["direction"], conv_label(before), conv_label(res["conviction"]), res["ok"],
                  res["total"], " +BTC" if res.get("bonus") else "", res["key_ok"], res["key_total"], res["bad"],
-                 f", VETO: {'; '.join(res['veto'])}" if res.get("veto") else "", detail)
+                 f", VETO: {'; '.join(res['veto'])}" if res.get("veto") else "",
+                 f"skor {res.get('score', 0):+.2f}" + (f", turun kelas: {res['downgraded']}" if res.get("downgraded") else "")
+                 + " | " + detail)

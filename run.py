@@ -14,7 +14,7 @@ import sys
 import yaml
 
 from agent.fmt import action_label, conv_label
-from agent import analyst, confluence, news, notifier, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
+from agent import analyst, confluence, news, notifier, skip_log, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
 from agent.state import AlertState
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -319,6 +319,7 @@ def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False
         if shadow is not None:
             try:
                 text += "\n\n" + report.shadow_section(shadow.data, book.data)
+                text += "\n\n" + report.skip_section()
             except Exception as e:
                 log.warning("Bagian sinyal bayangan gagal dibuat: %s", e)
             try:   # belajar sekali seminggu; uji coba / --report memakai salinan agar tidak mengubah setelan
@@ -455,6 +456,35 @@ def main():
     picks.sort(key=lambda s: (s["conviction"] != "high", -by_sym[s["symbol"]]["score"]))
     log.info("Sinyal: %d (high %d, moderate %d)", len(picks),
              sum(s["conviction"] == "high" for s in picks), sum(s["conviction"] == "low" for s in picks))
+    # Laporan run: kandidat, HIGH, MODERATE, SKIP, 3 alasan SKIP terbanyak.
+    from collections import Counter
+    skip_reasons = Counter()
+    for s in signals:
+        if s.get("conviction") != "skip":
+            continue
+        cf = s.get("confluence") or {}
+        if cf.get("veto"):
+            skip_reasons.update("veto: " + v.split(" (")[0] for v in cf["veto"])
+        elif cf.get("downgraded"):
+            skip_reasons["turun kelas: " + cf["downgraded"]] += 1
+        else:
+            weak = [n for n, ok, *_ in cf.get("checks", []) if ok is not True]
+            skip_reasons["pilar belum cukup: " + ", ".join(weak[:2]) if weak else "skor belum cukup"] += 1
+    log.info("Laporan run: %d kandidat, HIGH %d, MODERATE %d, SKIP %d | alasan SKIP terbanyak: %s",
+             len(cands), sum(s["conviction"] == "high" for s in picks),
+             sum(s["conviction"] == "low" for s in picks),
+             sum(s.get("conviction") == "skip" for s in signals),
+             "; ".join(f"{k} ({n})" for k, n in skip_reasons.most_common(3)) or "-")
+    if not args.dry_run:
+        n_skip = skip_log.record(signals, by_sym)
+        sk = skip_log.evaluate(by_sym)
+        log.info("SKIP dicatat: %d baru (total %d) | evaluasi 7 hari: %d teramati, %s%% ternyata untung",
+                 n_skip, sk["n_records"], sk["n_7d"],
+                 "-" if sk["profitable_7d_pct"] is None else f"{sk['profitable_7d_pct']:.0f}")
+        streak = skip_log.note_run(len(picks))
+        if streak >= 7:
+            log.warning("MASALAH FILTER: %d hari berturut-turut 0 sinyal. Ini bukan sekadar pasar buruk; "
+                        "periksa threshold pilar/skor dan hasil evaluasi SKIP.", streak)
 
     state, sent = AlertState(), 0
     blocked = []   # (sinyal, alasan) yang lolos pilar tetapi tidak dikirim
@@ -513,6 +543,49 @@ def main():
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
             s["plan"] = None
+        if s.get("plan"):
+            # Kelas keras: risiko modal per kelas + ruang gerak ke level lawan harus memenuhi RR minimum.
+            cf = s.get("confluence") or {}
+            s["plan"]["risk_pct"] = cf.get("risk_pct") or (1.0 if s["conviction"] == "high" else 0.5)
+            if s["plan"].get("size_pct_for_1pct_risk"):
+                s["plan"]["size_pct_for_risk"] = s["plan"]["size_pct_for_1pct_risk"] * s["plan"]["risk_pct"]
+            entry, risk = s["plan"]["entry"], abs(s["plan"]["entry"] - s["plan"]["sl"])
+            level = cand["tech"].get("resistance" if s["direction"] == "bullish" else "support")
+            room = None
+            if level and risk and ((level > entry) if s["direction"] == "bullish" else (level < entry)):
+                room = abs(level - entry) / risk
+            s["rr_room"] = round(room, 2) if room is not None else None
+            min_rr = cf.get("min_rr") or (2.5 if s["conviction"] == "high" else 2.0)
+            if room is not None and room < min_rr:
+                if s["conviction"] == "high" and room >= 2.0:
+                    log.info("TURUN KELAS RR: %s HIGH->MODERATE (ruang ke level lawan %.2fR < %.1fR)",
+                             s["symbol"], room, min_rr)
+                    s["conviction"] = "low"
+                    s["plan"]["risk_pct"] = 0.5
+                    if s["plan"].get("size_pct_for_1pct_risk"):
+                        s["plan"]["size_pct_for_risk"] = s["plan"]["size_pct_for_1pct_risk"] * 0.5
+                else:
+                    log.info("DILEWATI RR kurang: %s %s (ruang ke level lawan %.2fR < %.1fR)",
+                             s["symbol"], label, room, min_rr)
+                    shadow_q.append((s, "RR kurang"))
+                    blocked.append((s, "RR kurang"))
+                    continue
+            if s["conviction"] == "low":
+                # MODERATE wajib konfirmasi candle: candle terakhir harus searah.
+                df = cand.get("df")
+                confirmed = None
+                try:
+                    last = df.dropna(subset=["Close"]).iloc[-1]
+                    body = float(last["Close"]) - float(last["Open"])
+                    confirmed = body > 0 if s["direction"] == "bullish" else body < 0
+                except Exception:
+                    confirmed = None
+                s["candle_confirmed"] = confirmed
+                if confirmed is False:
+                    log.info("TERTAHAN konfirmasi candle: %s MODERATE (candle terakhir berlawanan)", s["symbol"])
+                    shadow_q.append((s, "menunggu konfirmasi candle"))
+                    blocked.append((s, "menunggu konfirmasi candle"))
+                    continue
         try:
             msg = notifier.format_message(s, cand, context)
             png = make_chart(s, cand, cfg)

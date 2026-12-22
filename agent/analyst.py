@@ -118,7 +118,10 @@ def analyze(candidates: list[dict], acfg: dict, dcfg: dict, context: dict | None
                             "Beralih ke mode ATURAN untuk sisa putaran ini." if fallback else "Batch dilewati.")
                 use_claude = False
         if fallback:
-            results += rules_analyst.analyze(batch, dcfg)
+            batch_out = rules_analyst.analyze(batch, dcfg)
+            for o in batch_out:
+                o["fallback"] = True   # mode aturan karena Claude gagal -> turun satu tingkat di confluence
+            results += batch_out
     log.info("Analisis selesai: %d sinyal (claude %d, aturan %d)", len(results),
              sum(r.get("engine") == "claude" for r in results), sum(r.get("engine") == "rules" for r in results))
     return results
