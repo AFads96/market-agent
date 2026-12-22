@@ -623,6 +623,84 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "AMD",
+   "direction": "bullish",
+   "market": "us",
+   "price": 468.97,
+   "score": 0.364,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "NVDA",
+   "direction": "bearish",
+   "market": "us",
+   "price": 135.435,
+   "score": 0.273,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "AMZNG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 271.51,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "ENSO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.3233,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "ALGO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10497,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797955985933,
+   "symbol": "ZAMA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02831,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
