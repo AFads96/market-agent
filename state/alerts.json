@@ -184,6 +184,11 @@
   "direction": "bearish",
   "ts": 1797801243.951237
  },
+ "FORM/USDT": {
+  "conviction": "low",
+  "direction": "bearish",
+  "ts": 1797898690.6338108
+ },
  "GGRM": {
   "conviction": "low",
   "direction": "bullish",
@@ -442,7 +447,7 @@
  "SOL/USDT": {
   "conviction": "low",
   "direction": "bearish",
-  "ts": 1797147206.7678537
+  "ts": 1797898693.183749
  },
  "SPCX": {
   "conviction": "low",
