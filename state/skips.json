@@ -701,6 +701,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797959629493,
+   "symbol": "TXN",
+   "direction": "bullish",
+   "market": "us",
+   "price": 286.855,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Rezim, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797959629493,
+   "symbol": "MEME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0003722,
+   "score": -0.1,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797959629493,
+   "symbol": "HYUNDAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 234.68,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
