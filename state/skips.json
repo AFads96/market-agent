@@ -871,6 +871,97 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "GRIFFAIN/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.011373,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "ZEC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 792.65,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "FLUX/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03964,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "AIOZ/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06219,
+   "score": -0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "MSTU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 5.47,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "TRUST/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08519,
+   "score": 0.3,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797977641399,
+   "symbol": "JTO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1484,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
