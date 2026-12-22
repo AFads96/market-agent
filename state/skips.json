@@ -740,6 +740,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797963242804,
+   "symbol": "CC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08594,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797963242804,
+   "symbol": "STX/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1695,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
