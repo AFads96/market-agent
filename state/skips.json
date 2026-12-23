@@ -2057,6 +2057,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798002897099,
+   "symbol": "BBRI",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 3000.0,
+   "score": -0.364,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798002897099,
+   "symbol": "PPRI",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 71.0,
+   "score": -0.818,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798002897099,
+   "symbol": "CT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.14837,
+   "score": 0.0,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798002897099,
+   "symbol": "TRB/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 11.77,
+   "score": 0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
