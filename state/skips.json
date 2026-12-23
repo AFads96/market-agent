@@ -2708,6 +2708,136 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "INTC",
+   "direction": "bearish",
+   "market": "us",
+   "price": 56.4065,
+   "score": -0.182,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "SPCX",
+   "direction": "bullish",
+   "market": "us",
+   "price": 158.898,
+   "score": 0.364,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "BRK-A",
+   "direction": "bullish",
+   "market": "us",
+   "price": 881334.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "PM",
+   "direction": "bullish",
+   "market": "us",
+   "price": 183.9,
+   "score": 0.273,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "RTX",
+   "direction": "bullish",
+   "market": "us",
+   "price": 207.85,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "NIGHT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.036131,
+   "score": -0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "ZRO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.6062,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "ANTHROPIC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 150.51,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "EDGE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.2153,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798038824910,
+   "symbol": "METIS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.725,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
