@@ -218,7 +218,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.27,
    "eval_7d_pct": null
   },
   {
@@ -660,7 +660,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.39,
    "eval_7d_pct": null
   },
   {
@@ -777,7 +777,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.4,
    "eval_7d_pct": null
   },
   {
@@ -804,7 +804,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.76,
    "eval_7d_pct": null
   },
   {
@@ -2965,6 +2965,45 @@
    "score": 0.625,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798053224819,
+   "symbol": "HSBC",
+   "direction": "bullish",
+   "market": "us",
+   "price": 78.2099,
+   "score": -0.273,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798053224819,
+   "symbol": "GPRO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.6264,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798053224819,
+   "symbol": "JTO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1579,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
