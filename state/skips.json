@@ -2552,6 +2552,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798024419498,
+   "symbol": "AMZNG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 273.71,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798024419498,
+   "symbol": "STRK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05249,
+   "score": 0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798024419498,
+   "symbol": "YB/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05619,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798024419498,
+   "symbol": "SKHYNIX/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 889.9,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
