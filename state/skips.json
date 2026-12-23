@@ -1978,6 +1978,85 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "PKPK",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 6350.0,
+   "score": 0.182,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "TEBE",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 1435.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "GAIN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.000552,
+   "score": 0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "ZEC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 723.21,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "LIGHT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.2548,
+   "score": 0.1,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797999249832,
+   "symbol": "SKUU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 10.289,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
