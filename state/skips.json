@@ -2122,6 +2122,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798006577225,
+   "symbol": "SI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.011375,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798006577225,
+   "symbol": "ZHIPUG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 56.45,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798006577225,
+   "symbol": "ZHIPU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 56.29,
+   "score": -0.5,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798006577225,
+   "symbol": "DATA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05639,
+   "score": 0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
