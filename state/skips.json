@@ -2382,6 +2382,110 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "ITMG",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 24875.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Tren, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "CUAN",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 340.0,
+   "score": 0.818,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "BRPT",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 665.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "SI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.013286,
+   "score": 0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "DGAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.808,
+   "score": 0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "LAYER/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03407,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "DOS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05185,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798017225068,
+   "symbol": "RCRM/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 155.2,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
