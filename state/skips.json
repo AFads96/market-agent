@@ -2630,6 +2630,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798031616835,
+   "symbol": "RIVER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.2887,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798031616835,
+   "symbol": "WLFI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.006725,
+   "score": 0.1,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798031616835,
+   "symbol": "LAB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02099,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
