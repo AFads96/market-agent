@@ -2174,6 +2174,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798010012750,
+   "symbol": "DOID",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 181.0,
+   "score": -0.636,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798010012750,
+   "symbol": "HOME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.006761,
+   "score": 0.0,
+   "reasons": [
+    "harga sudah lari 3.7x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798010012750,
+   "symbol": "CHZ/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.006528,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798010012750,
+   "symbol": "SOL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 58.7,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
