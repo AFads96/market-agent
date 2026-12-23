@@ -3033,6 +3033,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798060368478,
+   "symbol": "ALEO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02444,
+   "score": -0.125,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798060368478,
+   "symbol": "IVVG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 736.68,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
