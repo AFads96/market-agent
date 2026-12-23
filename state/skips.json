@@ -2604,6 +2604,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798028029925,
+   "symbol": "WLFI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.006995,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798028029925,
+   "symbol": "IDOL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.023524,
+   "score": -0.75,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
