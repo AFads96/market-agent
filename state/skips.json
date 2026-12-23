@@ -856,7 +856,7 @@
    "reasons": [
     "harga sudah lari 3.8x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 8.87,
    "eval_7d_pct": null
   },
   {
@@ -3056,6 +3056,58 @@
    "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798063943263,
+   "symbol": "PERAK (XAG)",
+   "direction": "bullish",
+   "market": "commodity",
+   "price": 42.23,
+   "score": -0.545,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798063943263,
+   "symbol": "XUSAR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 5.54,
+   "score": 0.125,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798063943263,
+   "symbol": "VVV/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 32.57,
+   "score": 0.5,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798063943263,
+   "symbol": "FIGHT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0241,
+   "score": -0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
