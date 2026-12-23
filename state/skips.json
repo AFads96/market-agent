@@ -2486,6 +2486,72 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798020795061,
+   "symbol": "MINYAK (WTI)",
+   "direction": "bearish",
+   "market": "commodity",
+   "price": 81.57,
+   "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798020795061,
+   "symbol": "DIA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.22005,
+   "score": 0.375,
+   "reasons": [
+    "Smart money berlawanan",
+    "harga sudah lari 4.4x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798020795061,
+   "symbol": "PNUT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.00909,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798020795061,
+   "symbol": "DGAI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.7578,
+   "score": 0.1,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798020795061,
+   "symbol": "RAXP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 301.6,
+   "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
