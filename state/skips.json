@@ -725,7 +725,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.42,
    "eval_7d_pct": null
   },
   {
@@ -3015,6 +3015,19 @@
    "market": "crypto",
    "price": 0.002828,
    "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798056806836,
+   "symbol": "SMHG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 448.52,
+   "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
