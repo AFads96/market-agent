@@ -1770,6 +1770,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797992101801,
+   "symbol": "HEI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01003,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797992101801,
+   "symbol": "GRIFFAIN/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.010179,
+   "score": -0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797992101801,
+   "symbol": "ONDO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.1545,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1797992101801,
+   "symbol": "XSKHY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 125.91,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
