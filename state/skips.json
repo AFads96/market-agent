@@ -751,7 +751,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.19,
    "eval_7d_pct": null
   },
   {
@@ -2926,6 +2926,45 @@
    "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798049646601,
+   "symbol": "KOMA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.014227,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 3.9x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798049646601,
+   "symbol": "Q/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.027258,
+   "score": 0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798049646601,
+   "symbol": "ICNT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.38272,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
