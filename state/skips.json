@@ -2669,6 +2669,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798035244711,
+   "symbol": "SIREN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0085,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 3.5x ATR di bawah MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798035244711,
+   "symbol": "BSB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0666,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798035244711,
+   "symbol": "MSTU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 4.884,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
