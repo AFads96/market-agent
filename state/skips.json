@@ -23,7 +23,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.1,
    "eval_7d_pct": null
   },
   {
@@ -36,7 +36,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.61,
    "eval_7d_pct": null
   },
   {
@@ -62,7 +62,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.16,
    "eval_7d_pct": null
   },
   {
@@ -127,7 +127,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.41,
    "eval_7d_pct": null
   },
   {
@@ -634,7 +634,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Rezim, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.08,
    "eval_7d_pct": null
   },
   {
@@ -647,7 +647,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.17,
    "eval_7d_pct": null
   },
   {
@@ -2887,6 +2887,45 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798045984941,
+   "symbol": "MU",
+   "direction": "bullish",
+   "market": "us",
+   "price": 763.513,
+   "score": 0.091,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798045984941,
+   "symbol": "GRIFFAIN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.007573,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798045984941,
+   "symbol": "CC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0779,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
