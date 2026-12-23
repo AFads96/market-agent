@@ -791,7 +791,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -18.23,
    "eval_7d_pct": null
   },
   {
@@ -3004,6 +3004,19 @@
    "score": -0.4,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798055920985,
+   "symbol": "PUMP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.002828,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
