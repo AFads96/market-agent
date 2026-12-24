@@ -2068,7 +2068,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.33,
    "eval_7d_pct": null
   },
   {
@@ -3968,6 +3968,71 @@
    "score": -0.5,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092044841,
+   "symbol": "CTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0692,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092044841,
+   "symbol": "ZEC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 724.26,
+   "score": 0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092044841,
+   "symbol": "PNUT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.00851,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092044841,
+   "symbol": "ETH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1545.96,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092044841,
+   "symbol": "KORU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 6.66,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
