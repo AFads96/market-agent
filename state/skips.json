@@ -517,7 +517,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.42,
    "eval_7d_pct": null
   },
   {
@@ -2471,7 +2471,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.14,
    "eval_7d_pct": null
   },
   {
@@ -2484,7 +2484,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.26,
    "eval_7d_pct": null
   },
   {
@@ -2589,7 +2589,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.94,
    "eval_7d_pct": null
   },
   {
@@ -2680,7 +2680,7 @@
    "reasons": [
     "harga sudah lari 3.5x ATR di bawah MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.47,
    "eval_7d_pct": null
   },
   {
@@ -2706,7 +2706,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -14.91,
    "eval_7d_pct": null
   },
   {
@@ -4475,6 +4475,84 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "AAPL",
+   "direction": "bullish",
+   "market": "us",
+   "price": 344.655,
+   "score": 0.909,
+   "reasons": [
+    "pilar belum cukup: Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "MA",
+   "direction": "bullish",
+   "market": "us",
+   "price": 681.77,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "ABBV",
+   "direction": "bullish",
+   "market": "us",
+   "price": 291.29,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "YB/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05173,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "VIRTUAL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.3348,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798125196603,
+   "symbol": "SIREN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.00956,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
