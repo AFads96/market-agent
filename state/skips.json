@@ -1677,7 +1677,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.87,
    "eval_7d_pct": null
   },
   {
@@ -4553,6 +4553,19 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798128811893,
+   "symbol": "NVS",
+   "direction": "bullish",
+   "market": "us",
+   "price": 152.495,
+   "score": 0.545,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null

@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1797001902206,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -89,7 +89,7 @@
     false
    ],
    "sent_ms": 1797009057016,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -154,7 +154,7 @@
     false
    ],
    "sent_ms": 1797009057017,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -219,7 +219,7 @@
     false
    ],
    "sent_ms": 1797037954867,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -285,7 +285,7 @@
     false
    ],
    "sent_ms": 1797042318167,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -351,7 +351,7 @@
     false
    ],
    "sent_ms": 1797063142238,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -418,7 +418,7 @@
     false
    ],
    "sent_ms": 1797066774536,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -484,7 +484,7 @@
     false
    ],
    "sent_ms": 1797120760324,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -550,7 +550,7 @@
     false
    ],
    "sent_ms": 1797261285346,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -615,7 +615,7 @@
     false
    ],
    "sent_ms": 1797282810793,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -680,7 +680,7 @@
     false
    ],
    "sent_ms": 1797459216925,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -716,203 +716,6 @@
     "kind": null
    },
    "shadow_reason": "pilar Aliran uang \u2796"
-  },
-  {
-   "id": "da493afb",
-   "symbol": "BTC/USDT",
-   "market": "crypto",
-   "data_symbol": "BTC/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 45752.2,
-   "sl_initial": 50611.1,
-   "sl": 50611.1,
-   "sl_kind": "awal",
-   "tps": [
-    41102.332658,
-    36034.399999999994,
-    31175.499999999993
-   ],
-   "tp_rr": [
-    0.9569794278540403,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797520409473,
-   "checked_ms": 1798124400000,
-   "msg_id": null,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": null,
-     "Rezim": null,
-     "Katalis": true,
-     "Kekuatan relatif": null,
-     "Posisi": true,
-     "Timing": null
-    },
-    "ok": 3,
-    "total": 6,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": -11.36,
-     "ext_atr": -1.34,
-     "rs_btc": null,
-     "btc_down": null
-    },
-    "engine": "rules",
-    "missing_mandatory": [],
-    "sub": {
-     "Smart money": null,
-     "Funding": true
-    },
-    "sl_pct": 10.620035757843338,
-    "atr_pct": 6.89,
-    "rsi": 33.0,
-    "kind": "perp"
-   },
-   "shadow_reason": "pilar On-chain \u2796"
-  },
-  {
-   "id": "4dfb6b86",
-   "symbol": "RSTX/USDT",
-   "market": "crypto",
-   "data_symbol": "RSTX/USDT",
-   "exchange": "bitget",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 614.27,
-   "sl_initial": 552.444,
-   "sl": 552.444,
-   "sl_kind": "awal",
-   "tps": [
-    687.3982983000001,
-    748.6355665000001,
-    799.748
-   ],
-   "tp_rr": [
-    1.1828081761718383,
-    2.173285777828099,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797520409474,
-   "checked_ms": 1798124400000,
-   "msg_id": null,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": false,
-     "On-chain": true,
-     "Rezim": null,
-     "Katalis": null,
-     "Kekuatan relatif": true,
-     "Timing": true
-    },
-    "ok": 3,
-    "total": 5,
-    "bad": 1,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": 1.85,
-     "rs_btc": 53.6,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": -10.064955150015464,
-    "atr_pct": 6.71,
-    "rsi": 62.7,
-    "kind": "spot"
-   },
-   "shadow_reason": "pilar Tren \u274c"
-  },
-  {
-   "id": "e6b68de1",
-   "symbol": "GRVT/USDT",
-   "market": "crypto",
-   "data_symbol": "GRVT/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 0.12816,
-   "sl_initial": 0.156924,
-   "sl": 0.156924,
-   "sl_kind": "awal",
-   "tps": [
-    0.09939599999999998,
-    0.07063199999999997,
-    0.04186799999999996
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797520409475,
-   "checked_ms": 1798124400000,
-   "msg_id": null,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": true,
-     "Katalis": null,
-     "Kekuatan relatif": null,
-     "Posisi": true,
-     "Timing": null
-    },
-    "ok": 3,
-    "total": 6,
-    "bad": 0,
-    "bonus": 1,
-    "filters": {
-     "tvl_net_7d": 1.91,
-     "ext_atr": 0.75,
-     "rs_btc": 6.28,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [],
-    "sub": {
-     "Smart money": true,
-     "Funding": true
-    },
-    "sl_pct": 22.44382022471911,
-    "atr_pct": 12.15,
-    "rsi": 48.7,
-    "kind": "perp"
-   },
-   "shadow_reason": "pilar Katalis \u2796"
   },
   {
    "id": "27279759",
@@ -1007,7 +810,7 @@
     false
    ],
    "sent_ms": 1797588750700,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1072,7 +875,7 @@
     false
    ],
    "sent_ms": 1797603215487,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1137,7 +940,7 @@
     false
    ],
    "sent_ms": 1797614006911,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1202,7 +1005,7 @@
     false
    ],
    "sent_ms": 1797617600236,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1267,7 +1070,7 @@
     false
    ],
    "sent_ms": 1797628396293,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1332,7 +1135,7 @@
     false
    ],
    "sent_ms": 1797628396293,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1397,7 +1200,7 @@
     false
    ],
    "sent_ms": 1797628396294,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1462,7 +1265,7 @@
     false
    ],
    "sent_ms": 1797628396295,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1528,7 +1331,7 @@
     false
    ],
    "sent_ms": 1797632038316,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1594,7 +1397,7 @@
     false
    ],
    "sent_ms": 1797642737736,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1659,7 +1462,7 @@
     false
    ],
    "sent_ms": 1797642737736,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1724,7 +1527,7 @@
     false
    ],
    "sent_ms": 1797642737737,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1772,8 +1575,8 @@
    "conviction": "low",
    "entry": 23.5199,
    "sl_initial": 22.6936,
-   "sl": 22.6936,
-   "sl_kind": "awal",
+   "sl": 23.5199,
+   "sl_kind": "break-even",
    "tps": [
     24.421874653,
     25.1725,
@@ -1785,12 +1588,12 @@
     3.0
    ],
    "hit": [
-    false,
+    true,
     false,
     false
    ],
    "sent_ms": 1797642737738,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1855,7 +1658,7 @@
     false
    ],
    "sent_ms": 1797642737738,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1920,7 +1723,7 @@
     false
    ],
    "sent_ms": 1797646403900,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -1986,7 +1789,7 @@
     false
    ],
    "sent_ms": 1797646403902,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2051,7 +1854,7 @@
     false
    ],
    "sent_ms": 1797646403902,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2117,7 +1920,7 @@
     false
    ],
    "sent_ms": 1797646403903,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2183,7 +1986,7 @@
     false
    ],
    "sent_ms": 1797650030968,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2248,7 +2051,7 @@
     false
    ],
    "sent_ms": 1797650030969,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2313,7 +2116,7 @@
     false
    ],
    "sent_ms": 1797653681452,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2379,7 +2182,7 @@
     false
    ],
    "sent_ms": 1797664486370,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2444,7 +2247,7 @@
     false
    ],
    "sent_ms": 1797664486371,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2510,7 +2313,7 @@
     false
    ],
    "sent_ms": 1797671614224,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2576,7 +2379,7 @@
     false
    ],
    "sent_ms": 1797693323776,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2641,7 +2444,7 @@
     false
    ],
    "sent_ms": 1797707630815,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2706,7 +2509,7 @@
     false
    ],
    "sent_ms": 1797711257952,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2772,7 +2575,7 @@
     false
    ],
    "sent_ms": 1797711257952,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2838,7 +2641,7 @@
     false
    ],
    "sent_ms": 1797714888175,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2904,7 +2707,7 @@
     false
    ],
    "sent_ms": 1797718502570,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -2970,7 +2773,7 @@
     false
    ],
    "sent_ms": 1797725641958,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3035,7 +2838,7 @@
     false
    ],
    "sent_ms": 1797729269243,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3100,7 +2903,7 @@
     false
    ],
    "sent_ms": 1797729269243,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3168,7 +2971,7 @@
     false
    ],
    "sent_ms": 1797732837274,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3234,7 +3037,7 @@
     false
    ],
    "sent_ms": 1797732837275,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3300,7 +3103,7 @@
     false
    ],
    "sent_ms": 1797736388263,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3366,7 +3169,7 @@
     false
    ],
    "sent_ms": 1797776024688,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3432,7 +3235,7 @@
     false
    ],
    "sent_ms": 1797779644036,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3498,7 +3301,7 @@
     false
    ],
    "sent_ms": 1797801243953,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3564,7 +3367,7 @@
     false
    ],
    "sent_ms": 1797822899557,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3629,7 +3432,7 @@
     false
    ],
    "sent_ms": 1797829556821,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3694,7 +3497,7 @@
     false
    ],
    "sent_ms": 1797862454943,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3759,7 +3562,7 @@
     false
    ],
    "sent_ms": 1797866096782,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3825,7 +3628,7 @@
     false
    ],
    "sent_ms": 1797869596364,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3890,7 +3693,7 @@
     false
    ],
    "sent_ms": 1797873201362,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -3956,7 +3759,7 @@
     false
    ],
    "sent_ms": 1797873201363,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4021,7 +3824,7 @@
     false
    ],
    "sent_ms": 1797884059722,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4086,7 +3889,7 @@
     false
    ],
    "sent_ms": 1797909761552,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4152,7 +3955,7 @@
     false
    ],
    "sent_ms": 1797920102924,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4218,7 +4021,7 @@
     false
    ],
    "sent_ms": 1797937968056,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4284,7 +4087,7 @@
     false
    ],
    "sent_ms": 1797948854355,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4349,7 +4152,7 @@
     false
    ],
    "sent_ms": 1797952463089,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4419,7 +4222,7 @@
     false
    ],
    "sent_ms": 1797955985936,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4489,7 +4292,7 @@
     false
    ],
    "sent_ms": 1797966434605,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4628,7 +4431,7 @@
     false
    ],
    "sent_ms": 1798017225075,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4698,7 +4501,7 @@
     false
    ],
    "sent_ms": 1798042362564,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4767,7 +4570,7 @@
     false
    ],
    "sent_ms": 1798045984949,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4836,7 +4639,7 @@
     false
    ],
    "sent_ms": 1798045984950,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4905,7 +4708,7 @@
     false
    ],
    "sent_ms": 1798053224827,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -4974,7 +4777,7 @@
     false
    ],
    "sent_ms": 1798117999674,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -5112,7 +4915,7 @@
     false
    ],
    "sent_ms": 1798121609774,
-   "checked_ms": 1798124400000,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -5182,7 +4985,7 @@
     false
    ],
    "sent_ms": 1798125196611,
-   "checked_ms": 1798125196611,
+   "checked_ms": 1798128000000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -5222,6 +5025,146 @@
     "kind": null
    },
    "shadow_reason": "pilar Aliran uang \u2796"
+  },
+  {
+   "id": "4c7fc924",
+   "symbol": "ZIL/USDT",
+   "market": "crypto",
+   "data_symbol": "ZIL/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 0.001176,
+   "sl_initial": 0.00100852,
+   "sl": 0.00100852,
+   "sl_kind": "awal",
+   "tps": [
+    0.00137338984,
+    0.00151096,
+    0.00167844
+   ],
+   "tp_rr": [
+    1.1785875328397417,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1798128811901,
+   "checked_ms": 1798128811901,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": false,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 1,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 3.07,
+     "rs_btc": 63.97,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "regime": "sideways",
+    "score": 0.3,
+    "risk_pct": null,
+    "rr_room": null,
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": -14.241496598639458,
+    "atr_pct": 10.41,
+    "rsi": 66.7,
+    "kind": "perp"
+   },
+   "shadow_reason": "pilar Tren \u274c"
+  },
+  {
+   "id": "3503f0e0",
+   "symbol": "ZEC/USDT",
+   "market": "crypto",
+   "data_symbol": "ZEC/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 768.45,
+   "sl_initial": 632.895,
+   "sl": 632.895,
+   "sl_kind": "awal",
+   "tps": [
+    904.0050000000001,
+    1039.5600000000002,
+    1175.1150000000002
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1798128811902,
+   "checked_ms": 1798128811902,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": null,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 0.58,
+     "rs_btc": 21.22,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "regime": "sideways",
+    "score": 0.6,
+    "risk_pct": null,
+    "rr_room": null,
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": -17.64005465547531,
+    "atr_pct": 11.76,
+    "rsi": 51.6,
+    "kind": "perp"
+   },
+   "shadow_reason": "pilar Tren \u2796"
   }
  ],
  "closed": [
@@ -13405,6 +13348,212 @@
    "closed_reason": "SL break-even",
    "closed_price": 0.0766,
    "closed_ms": 1798122600000
+  },
+  {
+   "id": "da493afb",
+   "symbol": "BTC/USDT",
+   "market": "crypto",
+   "data_symbol": "BTC/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 45752.2,
+   "sl_initial": 50611.1,
+   "sl": 50611.1,
+   "sl_kind": "awal",
+   "tps": [
+    41102.332658,
+    36034.399999999994,
+    31175.499999999993
+   ],
+   "tp_rr": [
+    0.9569794278540403,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797520409473,
+   "checked_ms": 1798128000000,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": null,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": null,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 3,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": -11.36,
+     "ext_atr": -1.34,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": 10.620035757843338,
+    "atr_pct": 6.89,
+    "rsi": 33.0,
+    "kind": "perp"
+   },
+   "shadow_reason": "pilar On-chain \u2796",
+   "closed_reason": "time stop",
+   "closed_price": 49587.5,
+   "closed_ms": 1798128674976
+  },
+  {
+   "id": "4dfb6b86",
+   "symbol": "RSTX/USDT",
+   "market": "crypto",
+   "data_symbol": "RSTX/USDT",
+   "exchange": "bitget",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 614.27,
+   "sl_initial": 552.444,
+   "sl": 552.444,
+   "sl_kind": "awal",
+   "tps": [
+    687.3982983000001,
+    748.6355665000001,
+    799.748
+   ],
+   "tp_rr": [
+    1.1828081761718383,
+    2.173285777828099,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797520409474,
+   "checked_ms": 1798128000000,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": false,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 3,
+    "total": 5,
+    "bad": 1,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 1.85,
+     "rs_btc": 53.6,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -10.064955150015464,
+    "atr_pct": 6.71,
+    "rsi": 62.7,
+    "kind": "spot"
+   },
+   "shadow_reason": "pilar Tren \u274c",
+   "closed_reason": "time stop",
+   "closed_price": 608.215,
+   "closed_ms": 1798128674976
+  },
+  {
+   "id": "e6b68de1",
+   "symbol": "GRVT/USDT",
+   "market": "crypto",
+   "data_symbol": "GRVT/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 0.12816,
+   "sl_initial": 0.156924,
+   "sl": 0.156924,
+   "sl_kind": "awal",
+   "tps": [
+    0.09939599999999998,
+    0.07063199999999997,
+    0.04186799999999996
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797520409475,
+   "checked_ms": 1798128000000,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": true,
+     "Katalis": null,
+     "Kekuatan relatif": null,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 3,
+    "total": 6,
+    "bad": 0,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": 1.91,
+     "ext_atr": 0.75,
+     "rs_btc": 6.28,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": true,
+     "Funding": true
+    },
+    "sl_pct": 22.44382022471911,
+    "atr_pct": 12.15,
+    "rsi": 48.7,
+    "kind": "perp"
+   },
+   "shadow_reason": "pilar Katalis \u2796",
+   "closed_reason": "time stop",
+   "closed_price": 0.12946,
+   "closed_ms": 1798128674976
   }
  ]
 }
