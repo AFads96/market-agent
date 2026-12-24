@@ -4712,6 +4712,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798146807035,
+   "symbol": "SD/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03265,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798146807035,
+   "symbol": "BREV/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06197,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
