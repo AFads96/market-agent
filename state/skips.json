@@ -504,7 +504,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -15.69,
    "eval_7d_pct": null
   },
   {
@@ -2992,7 +2992,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.85,
    "eval_7d_pct": null
   },
   {
@@ -4696,6 +4696,19 @@
    "score": 0.625,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798142277295,
+   "symbol": "CSCOG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 133.13,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
