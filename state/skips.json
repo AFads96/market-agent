@@ -192,7 +192,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 16.84,
    "eval_7d_pct": null
   },
   {
@@ -296,7 +296,7 @@
    "reasons": [
     "pilar belum cukup: Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.46,
    "eval_7d_pct": null
   },
   {
@@ -1807,7 +1807,7 @@
    "reasons": [
     "pilar belum cukup: Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.83,
    "eval_7d_pct": null
   },
   {
@@ -4098,6 +4098,84 @@
    "score": 0.4,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "COCO",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 66.0,
+   "score": 0.818,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "BMT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01839,
+   "score": 0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "GRIFFAIN/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00845,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "FIGHT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.025378,
+   "score": -0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "ARB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.11181,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798100093160,
+   "symbol": "ONDO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.1666,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
