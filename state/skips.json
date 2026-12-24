@@ -1989,7 +1989,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Rezim, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 11.42,
    "eval_7d_pct": null
   },
   {
@@ -2002,7 +2002,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.35,
    "eval_7d_pct": null
   },
   {
@@ -2028,7 +2028,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.54,
    "eval_7d_pct": null
   },
   {
@@ -3942,6 +3942,32 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798089233944,
+   "symbol": "Q/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.026496,
+   "score": -0.125,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798089233944,
+   "symbol": "BDX/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06894,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
