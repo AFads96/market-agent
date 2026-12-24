@@ -2914,7 +2914,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -11.44,
    "eval_7d_pct": null
   },
   {
@@ -4566,6 +4566,45 @@
    "score": 0.545,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798132405162,
+   "symbol": "BTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 49798.9,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798132405162,
+   "symbol": "MSTR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 66.04,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798132405162,
+   "symbol": "XMSTR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 65.99,
+   "score": -0.375,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
