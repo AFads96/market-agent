@@ -2823,7 +2823,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.88,
    "eval_7d_pct": null
   },
   {
@@ -2953,7 +2953,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.91,
    "eval_7d_pct": null
   },
   {
@@ -4644,6 +4644,58 @@
    "score": 0.9,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798139560624,
+   "symbol": "MRK",
+   "direction": "bullish",
+   "market": "us",
+   "price": 138.86,
+   "score": 0.455,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798139560624,
+   "symbol": "XCN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.002631,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: On-chain, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798139560624,
+   "symbol": "XPT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1387.0,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798139560624,
+   "symbol": "FOLKS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 2.773,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
