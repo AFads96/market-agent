@@ -1846,7 +1846,7 @@
    "reasons": [
     "pilar belum cukup: Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.36,
    "eval_7d_pct": null
   },
   {
@@ -1937,7 +1937,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -24.85,
    "eval_7d_pct": null
   },
   {
@@ -3929,6 +3929,19 @@
    "score": 0.375,
    "reasons": [
     "harga sudah lari 3.5x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798085611523,
+   "symbol": "KIOXIA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 55.2,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
