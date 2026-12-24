@@ -1729,7 +1729,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.27,
    "eval_7d_pct": null
   },
   {
@@ -1794,7 +1794,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -19.55,
    "eval_7d_pct": null
   },
   {
@@ -2211,7 +2211,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.8,
    "eval_7d_pct": null
   },
   {
@@ -4046,6 +4046,58 @@
    "score": -0.4,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798096438361,
+   "symbol": "PACK",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 238.0,
+   "score": 0.909,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798096438361,
+   "symbol": "ART/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0001507,
+   "score": 0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798096438361,
+   "symbol": "BR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.35486,
+   "score": 0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798096438361,
+   "symbol": "RE/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.14299,
+   "score": 0.4,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
