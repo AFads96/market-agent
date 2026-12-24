@@ -3070,7 +3070,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.24,
    "eval_7d_pct": null
   },
   {
@@ -3083,7 +3083,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -16.37,
    "eval_7d_pct": null
   },
   {
@@ -4735,6 +4735,19 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798150428911,
+   "symbol": "CTR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.016203,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
