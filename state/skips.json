@@ -4426,6 +4426,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798121609767,
+   "symbol": "BIRB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10122,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798121609767,
+   "symbol": "BABY/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00609,
+   "score": -0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798121609767,
+   "symbol": "MSTU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 5.308,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798121609767,
+   "symbol": "MET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1663,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
