@@ -4036,6 +4036,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798092840955,
+   "symbol": "BLUR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.003144,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
