@@ -1950,7 +1950,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.75,
    "eval_7d_pct": null
   },
   {
@@ -4605,6 +4605,45 @@
    "score": -0.375,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798136005534,
+   "symbol": "XUSAR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 6.17,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798136005534,
+   "symbol": "CHIP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01888,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798136005534,
+   "symbol": "SENT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02869,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
