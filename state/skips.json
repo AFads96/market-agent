@@ -1456,7 +1456,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -6.92,
    "eval_7d_pct": null
   },
   {
@@ -1469,7 +1469,7 @@
    "reasons": [
     "harga sudah lari 5.1x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.17,
    "eval_7d_pct": null
   },
   {
@@ -1482,7 +1482,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -6.12,
    "eval_7d_pct": null
   },
   {
@@ -1495,7 +1495,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.35,
    "eval_7d_pct": null
   },
   {
@@ -1521,7 +1521,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.0,
    "eval_7d_pct": null
   },
   {
@@ -1547,7 +1547,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -1560,7 +1560,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 6.38,
    "eval_7d_pct": null
   },
   {
@@ -1573,7 +1573,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.59,
    "eval_7d_pct": null
   },
   {
@@ -1586,7 +1586,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.5,
    "eval_7d_pct": null
   },
   {
@@ -1612,7 +1612,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.56,
    "eval_7d_pct": null
   },
   {
@@ -1742,7 +1742,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.94,
    "eval_7d_pct": null
   },
   {
@@ -3733,6 +3733,32 @@
    "score": 0.25,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798078444474,
+   "symbol": "ITMG",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 24925.0,
+   "score": -0.364,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798078444474,
+   "symbol": "NOT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0003005,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
