@@ -1352,7 +1352,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.28,
    "eval_7d_pct": null
   },
   {
@@ -1378,7 +1378,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.98,
    "eval_7d_pct": null
   },
   {
@@ -1820,7 +1820,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.08,
    "eval_7d_pct": null
   },
   {
@@ -3759,6 +3759,176 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "RATU",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 3750.0,
+   "score": -0.182,
+   "reasons": [
+    "harga sudah lari 5.4x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "SKHY",
+   "direction": "bullish",
+   "market": "us",
+   "price": 125.34,
+   "score": -0.182,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "NVDA",
+   "direction": "bullish",
+   "market": "us",
+   "price": 140.81,
+   "score": -0.273,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "V",
+   "direction": "bullish",
+   "market": "us",
+   "price": 440.76,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "HSBC",
+   "direction": "bullish",
+   "market": "us",
+   "price": 78.12,
+   "score": -0.273,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "PERAK (XAG)",
+   "direction": "bearish",
+   "market": "commodity",
+   "price": 42.495,
+   "score": 0.545,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "PNG/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0183,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "UNITREE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 108.84,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "VR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.002445,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 6.7x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "BWET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 702.99,
+   "score": -0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "INIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.20707,
+   "score": -0.7,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "ZHONGJI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 57.01,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798082006933,
+   "symbol": "XGPRO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.6859,
+   "score": 0.375,
+   "reasons": [
+    "harga sudah lari 3.5x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
