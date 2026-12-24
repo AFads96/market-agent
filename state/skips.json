@@ -2302,7 +2302,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -16.69,
    "eval_7d_pct": null
   },
   {
@@ -2511,7 +2511,7 @@
     "Smart money berlawanan",
     "harga sudah lari 4.4x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -17.43,
    "eval_7d_pct": null
   },
   {
@@ -2524,7 +2524,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.94,
    "eval_7d_pct": null
   },
   {
@@ -4358,6 +4358,45 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: On-chain, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798117999665,
+   "symbol": "CYS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.04311,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798117999665,
+   "symbol": "ALLO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.16618,
+   "score": 0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798117999665,
+   "symbol": "CELO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05195,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
