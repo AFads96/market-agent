@@ -738,7 +738,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.38,
    "eval_7d_pct": null
   },
   {
@@ -2237,7 +2237,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -2250,7 +2250,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.68,
    "eval_7d_pct": null
   },
   {
@@ -2276,7 +2276,7 @@
    "reasons": [
     "pilar belum cukup: Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -2328,7 +2328,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.14,
    "eval_7d_pct": null
   },
   {
@@ -2354,7 +2354,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 6.21,
    "eval_7d_pct": null
   },
   {
@@ -2380,7 +2380,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.66,
    "eval_7d_pct": null
   },
   {
@@ -4176,6 +4176,58 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798103587156,
+   "symbol": "ZIL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.001147,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798103587156,
+   "symbol": "HYUNDAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 244.95,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798103587156,
+   "symbol": "XUSAR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 5.365,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798103587156,
+   "symbol": "SKHYNIX/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 885.2,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
