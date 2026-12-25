@@ -4333,7 +4333,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.06,
    "eval_7d_pct": null
   },
   {
@@ -4567,7 +4567,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.04,
    "eval_7d_pct": null
   },
   {
@@ -5857,6 +5857,19 @@
    "score": 0.1,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798218766465,
+   "symbol": "STRK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06146,
+   "score": 0.5,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
