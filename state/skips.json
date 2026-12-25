@@ -4658,7 +4658,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.0,
    "eval_7d_pct": null
   },
   {
@@ -5922,6 +5922,19 @@
    "score": 0.625,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798226019967,
+   "symbol": "MAGIC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07984,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
