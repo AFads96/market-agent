@@ -3773,7 +3773,7 @@
    "reasons": [
     "harga sudah lari 5.4x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.0,
    "eval_7d_pct": null
   },
   {
@@ -3838,7 +3838,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.61,
    "eval_7d_pct": null
   },
   {
@@ -3904,7 +3904,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -17.78,
    "eval_7d_pct": null
   },
   {
@@ -5337,6 +5337,45 @@
    "score": 0.0,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798172066345,
+   "symbol": "CUAN",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 338.0,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798172066345,
+   "symbol": "BAT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06681,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798172066345,
+   "symbol": "0G/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.07221,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
