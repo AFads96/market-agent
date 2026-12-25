@@ -1391,7 +1391,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.73,
    "eval_7d_pct": null
   },
   {
@@ -5441,6 +5441,45 @@
    "score": -0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798182797306,
+   "symbol": "CORE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0063,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798182797306,
+   "symbol": "EVAA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.5006,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798182797306,
+   "symbol": "SD/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03352,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
