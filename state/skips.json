@@ -4580,7 +4580,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.91,
    "eval_7d_pct": null
   },
   {
@@ -5870,6 +5870,58 @@
    "score": 0.5,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798222396035,
+   "symbol": "PERAK (XAG)",
+   "direction": "bullish",
+   "market": "commodity",
+   "price": 42.424,
+   "score": -0.545,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798222396035,
+   "symbol": "AXIS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07213,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798222396035,
+   "symbol": "RMRNA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 248.474,
+   "score": 0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798222396035,
+   "symbol": "RICE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 182.86,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
