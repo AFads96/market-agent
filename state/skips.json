@@ -2198,7 +2198,7 @@
    "reasons": [
     "harga sudah lari 3.7x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 32.82,
    "eval_7d_pct": null
   },
   {
@@ -2927,7 +2927,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.83,
    "eval_7d_pct": null
   },
   {
@@ -5636,6 +5636,45 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798197180371,
+   "symbol": "INIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.25572,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798197180371,
+   "symbol": "HOME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00898,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 4.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798197180371,
+   "symbol": "CC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.084,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
