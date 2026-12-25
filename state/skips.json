@@ -2784,7 +2784,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.79,
    "eval_7d_pct": null
   },
   {
@@ -4060,7 +4060,7 @@
    "reasons": [
     "pilar belum cukup: Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -4112,7 +4112,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -5480,6 +5480,45 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798186522866,
+   "symbol": "KCS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 2.757,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798186522866,
+   "symbol": "ESPORTS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00865,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798186522866,
+   "symbol": "NIGHT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.038944,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
