@@ -5964,6 +5964,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798233180086,
+   "symbol": "USELESS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.12821,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
