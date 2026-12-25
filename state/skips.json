@@ -3747,7 +3747,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.0,
    "eval_7d_pct": null
   },
   {
@@ -3760,7 +3760,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -6.22,
    "eval_7d_pct": null
   },
   {
@@ -5311,6 +5311,32 @@
    "score": -0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798168365589,
+   "symbol": "BREN",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 2740.0,
+   "score": -0.545,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798168365589,
+   "symbol": "CT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1485,
+   "score": 0.0,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
