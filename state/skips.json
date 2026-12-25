@@ -4424,7 +4424,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.22,
    "eval_7d_pct": null
   },
   {
@@ -4437,7 +4437,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.95,
    "eval_7d_pct": null
   },
   {
@@ -4450,7 +4450,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -16.03,
    "eval_7d_pct": null
   },
   {
@@ -5753,6 +5753,19 @@
    "score": 0.8,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798208039430,
+   "symbol": "UNGON/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 10.296,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
