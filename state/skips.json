@@ -5951,6 +5951,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798229523449,
+   "symbol": "BERT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.007162,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
