@@ -4463,7 +4463,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.79,
    "eval_7d_pct": null
   },
   {
@@ -5766,6 +5766,84 @@
    "score": 0.0,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "CATI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05887,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 4.9x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "AT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04691,
+   "score": 0.3,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "BAN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04408,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "9BIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.070008,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "MSTU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 5.562,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798211590117,
+   "symbol": "MUU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 13.259,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
