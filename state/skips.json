@@ -5730,6 +5730,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798205662265,
+   "symbol": "ESPORTS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.006964,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798205662265,
+   "symbol": "CNPY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03385,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
