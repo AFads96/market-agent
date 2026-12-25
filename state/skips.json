@@ -3200,7 +3200,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.39,
    "eval_7d_pct": null
   },
   {
@@ -3213,7 +3213,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.33,
    "eval_7d_pct": null
   },
   {
@@ -3226,7 +3226,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.37,
    "eval_7d_pct": null
   },
   {
@@ -3239,7 +3239,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.34,
    "eval_7d_pct": null
   },
   {
@@ -3265,7 +3265,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 23.09,
    "eval_7d_pct": null
   },
   {
@@ -3291,7 +3291,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.46,
    "eval_7d_pct": null
   },
   {
@@ -3304,7 +3304,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.29,
    "eval_7d_pct": null
   },
   {
@@ -3382,7 +3382,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.62,
    "eval_7d_pct": null
   },
   {
@@ -5037,6 +5037,46 @@
    "score": 0.625,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798157603689,
+   "symbol": "CTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06904,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798157603689,
+   "symbol": "BABY/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00521,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798157603689,
+   "symbol": "INIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.2256,
+   "score": -0.7,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
