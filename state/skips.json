@@ -4489,7 +4489,7 @@
    "reasons": [
     "pilar belum cukup: Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.29,
    "eval_7d_pct": null
   },
   {
@@ -4502,7 +4502,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.55,
    "eval_7d_pct": null
   },
   {
@@ -4515,7 +4515,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.46,
    "eval_7d_pct": null
   },
   {
@@ -5844,6 +5844,19 @@
    "score": 0.4,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798215161259,
+   "symbol": "RECALL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01699,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
