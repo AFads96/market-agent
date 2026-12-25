@@ -2341,7 +2341,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.13,
    "eval_7d_pct": null
   },
   {
@@ -2966,7 +2966,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -20.59,
    "eval_7d_pct": null
   },
   {
@@ -3408,7 +3408,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -20.64,
    "eval_7d_pct": null
   },
   {
@@ -4008,7 +4008,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -41.48,
    "eval_7d_pct": null
   },
   {
@@ -4125,7 +4125,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.21,
    "eval_7d_pct": null
   },
   {
@@ -5519,6 +5519,58 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798190078876,
+   "symbol": "PNUT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01204,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798190078876,
+   "symbol": "ICNT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.3039,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798190078876,
+   "symbol": "RAY/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.3793,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798190078876,
+   "symbol": "MINIMAX/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 31.68,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
