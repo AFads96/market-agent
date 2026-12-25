@@ -3682,7 +3682,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.55,
    "eval_7d_pct": null
   },
   {
@@ -5428,6 +5428,19 @@
    "score": 0.5,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798176989834,
+   "symbol": "BARD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08158,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
