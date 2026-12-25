@@ -5990,6 +5990,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798240393759,
+   "symbol": "ZBT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05953,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
