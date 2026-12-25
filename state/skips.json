@@ -4268,7 +4268,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.85,
    "eval_7d_pct": null
   },
   {
@@ -6000,6 +6000,19 @@
    "score": -0.2,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798242902528,
+   "symbol": "AT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05946,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
