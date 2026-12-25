@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796091944714,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 77,
    "entry_mode": "market",
    "filled": true,
@@ -98,7 +98,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +133,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -231,7 +231,7 @@
     false
    ],
    "sent_ms": 1797354755605,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 102,
    "entry_mode": "market",
    "filled": true,
@@ -428,7 +428,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -494,7 +494,7 @@
     false
    ],
    "sent_ms": 1797563679841,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 187,
    "entry_mode": "market",
    "filled": true,
@@ -663,72 +663,6 @@
     "atr_pct": 5.01,
     "rsi": 70.7,
     "kind": null
-   }
-  },
-  {
-   "id": "d02ef7f9",
-   "symbol": "PLTRG/USDT",
-   "market": "crypto",
-   "data_symbol": "PLTRG/USDT",
-   "exchange": "gate",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 204.14,
-   "sl_initial": 194.336,
-   "sl": 194.336,
-   "sl_kind": "awal",
-   "tps": [
-    213.94399999999996,
-    223.74799999999993,
-    233.5519999999999
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797621154901,
-   "checked_ms": 1798225200000,
-   "msg_id": 214,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": true,
-     "Rezim": null,
-     "Katalis": null,
-     "Kekuatan relatif": true,
-     "Timing": true
-    },
-    "ok": 4,
-    "total": 5,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": 3.07,
-     "rs_btc": 56.13,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "Katalis"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": -4.802586460272352,
-    "atr_pct": 3.66,
-    "rsi": 72.5,
-    "kind": "spot"
    }
   },
   {
@@ -1081,7 +1015,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -1214,7 +1148,7 @@
     false
    ],
    "sent_ms": 1797801243951,
-   "checked_ms": 1798225200000,
+   "checked_ms": 1798227000000,
    "msg_id": 274,
    "entry_mode": "market",
    "filled": true,
@@ -7303,6 +7237,75 @@
    "closed_reason": "time stop",
    "closed_price": 395.9,
    "closed_ms": 1798225808640
+  },
+  {
+   "id": "d02ef7f9",
+   "symbol": "PLTRG/USDT",
+   "market": "crypto",
+   "data_symbol": "PLTRG/USDT",
+   "exchange": "gate",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 204.14,
+   "sl_initial": 194.336,
+   "sl": 194.336,
+   "sl_kind": "awal",
+   "tps": [
+    213.94399999999996,
+    223.74799999999993,
+    233.5519999999999
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797621154901,
+   "checked_ms": 1798227000000,
+   "msg_id": 214,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": true,
+     "Rezim": null,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 5,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 3.07,
+     "rs_btc": 56.13,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Katalis"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -4.802586460272352,
+    "atr_pct": 3.66,
+    "rsi": 72.5,
+    "kind": "spot"
+   },
+   "closed_reason": "time stop",
+   "closed_price": 206.97,
+   "closed_ms": 1798227774013
   }
  ],
  "meta": {

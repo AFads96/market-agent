@@ -5938,6 +5938,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798227935992,
+   "symbol": "RADP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 318.1,
+   "score": 0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
