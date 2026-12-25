@@ -4021,7 +4021,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.53,
    "eval_7d_pct": null
   },
   {
@@ -4307,7 +4307,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.62,
    "eval_7d_pct": null
   },
   {
@@ -4736,7 +4736,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.95,
    "eval_7d_pct": null
   },
   {
@@ -5974,6 +5974,19 @@
    "score": 0.8,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798236750213,
+   "symbol": "KCS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 2.697,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
