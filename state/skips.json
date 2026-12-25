@@ -3669,7 +3669,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.7,
    "eval_7d_pct": null
   },
   {
@@ -5285,6 +5285,32 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798164819659,
+   "symbol": "SKYAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08431,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798164819659,
+   "symbol": "ARB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10864,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
