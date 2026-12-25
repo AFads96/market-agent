@@ -2445,7 +2445,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -17.67,
    "eval_7d_pct": null
   },
   {
@@ -2537,7 +2537,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.22,
    "eval_7d_pct": null
   },
   {
@@ -5376,6 +5376,58 @@
    "score": 0.8,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798175664094,
+   "symbol": "GOTO",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 25.0,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798175664094,
+   "symbol": "BMT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01772,
+   "score": 0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798175664094,
+   "symbol": "NFLXG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 65.43,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798175664094,
+   "symbol": "DGAI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.6652,
+   "score": 0.5,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
