@@ -960,7 +960,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 21.97,
    "eval_7d_pct": null
   },
   {
@@ -3005,7 +3005,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 14.63,
    "eval_7d_pct": null
   },
   {
@@ -3943,7 +3943,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.85,
    "eval_7d_pct": null
   },
   {
@@ -5571,6 +5571,71 @@
    "score": 0.4,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798193613263,
+   "symbol": "USDG/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1.0007,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798193613263,
+   "symbol": "JTO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.181,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798193613263,
+   "symbol": "BIRB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10865,
+   "score": 0.125,
+   "reasons": [
+    "harga sudah lari 3.7x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798193613263,
+   "symbol": "CVX/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.9009,
+   "score": -0.7,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798193613263,
+   "symbol": "KIOXIA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 54.73,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
