@@ -244,7 +244,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.18,
    "eval_7d_pct": null
   },
   {
@@ -5689,7 +5689,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 20.24,
    "eval_7d_pct": null
   },
   {
@@ -5780,7 +5780,7 @@
    "reasons": [
     "harga sudah lari 4.9x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -17.84,
    "eval_7d_pct": null
   },
   {
@@ -5793,7 +5793,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -10.59,
    "eval_7d_pct": null
   },
   {
@@ -5806,7 +5806,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.61,
    "eval_7d_pct": null
   },
   {
@@ -5845,7 +5845,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.77,
    "eval_7d_pct": null
   },
   {
@@ -6927,6 +6927,45 @@
    "score": -0.125,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798301555529,
+   "symbol": "COW/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.11454,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798301555529,
+   "symbol": "CORE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.006684,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798301555529,
+   "symbol": "AEVO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01494,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
