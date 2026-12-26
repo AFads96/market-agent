@@ -6891,6 +6891,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798297968021,
+   "symbol": "RECALL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01603,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798297968021,
+   "symbol": "BAN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04477,
+   "score": 0.125,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798297968021,
+   "symbol": "BLESS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.010222,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
