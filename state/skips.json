@@ -5247,7 +5247,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.1,
    "eval_7d_pct": null
   },
   {
@@ -5260,7 +5260,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 8.96,
    "eval_7d_pct": null
   },
   {
@@ -5286,7 +5286,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.0,
    "eval_7d_pct": null
   },
   {
@@ -6404,6 +6404,32 @@
    "score": 0.4,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798251179826,
+   "symbol": "MOVE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.004694,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798251179826,
+   "symbol": "ME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03377,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
