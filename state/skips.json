@@ -2875,7 +2875,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 8.31,
    "eval_7d_pct": null
   },
   {
@@ -3252,7 +3252,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.65,
    "eval_7d_pct": null
   },
   {
@@ -3434,7 +3434,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.66,
    "eval_7d_pct": null
   },
   {
@@ -6601,6 +6601,32 @@
    "reasons": [
     "Smart money berlawanan",
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798269174329,
+   "symbol": "BAND/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1407,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798269174329,
+   "symbol": "RECALL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0187,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
