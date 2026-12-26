@@ -5754,7 +5754,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -18.17,
    "eval_7d_pct": null
   },
   {
@@ -7057,6 +7057,19 @@
    "score": -0.25,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798319551564,
+   "symbol": "CNPY/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.04,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
