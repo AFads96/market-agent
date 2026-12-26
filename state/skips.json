@@ -5455,7 +5455,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.1,
    "eval_7d_pct": null
   },
   {
@@ -6653,6 +6653,20 @@
    "score": -0.25,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798276351841,
+   "symbol": "INIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.23519,
+   "score": -0.7,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
