@@ -1194,7 +1194,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.98,
    "eval_7d_pct": null
   },
   {
@@ -5650,7 +5650,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.44,
    "eval_7d_pct": null
   },
   {
@@ -5663,7 +5663,7 @@
    "reasons": [
     "harga sudah lari 4.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.95,
    "eval_7d_pct": null
   },
   {
@@ -6756,6 +6756,58 @@
    "market": "crypto",
    "price": 0.6531,
    "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798287145573,
+   "symbol": "2Z/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01409,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798287145573,
+   "symbol": "SAHARA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.004037,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798287145573,
+   "symbol": "FOGO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.001337,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798287145573,
+   "symbol": "BIGTIME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.004144,
+   "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
