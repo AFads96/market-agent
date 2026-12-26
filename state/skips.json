@@ -5858,7 +5858,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.94,
    "eval_7d_pct": null
   },
   {
@@ -6964,6 +6964,32 @@
    "market": "crypto",
    "price": 0.01494,
    "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798305119703,
+   "symbol": "XDP/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.010935,
+   "score": 0.1,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798305119703,
+   "symbol": "BERA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06871,
+   "score": -0.3,
    "reasons": [
     "Smart money berlawanan"
    ],
