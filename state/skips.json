@@ -4632,7 +4632,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 10.22,
    "eval_7d_pct": null
   },
   {
@@ -6836,6 +6836,32 @@
    "score": 0.2,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798290736047,
+   "symbol": "GWEI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.017213,
+   "score": -0.5,
+   "reasons": [
+    "harga sudah lari 3.5x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798290736047,
+   "symbol": "CHIP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02081,
+   "score": -0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
