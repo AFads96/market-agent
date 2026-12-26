@@ -4933,7 +4933,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.31,
    "eval_7d_pct": null
   },
   {
@@ -6535,6 +6535,19 @@
    "reasons": [
     "Smart money berlawanan",
     "harga sudah lari 3.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798263086826,
+   "symbol": "NOT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0002933,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
