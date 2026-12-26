@@ -1233,7 +1233,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 14.09,
    "eval_7d_pct": null
   },
   {
@@ -4034,7 +4034,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.59,
    "eval_7d_pct": null
   },
   {
@@ -4906,7 +4906,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.53,
    "eval_7d_pct": null
   },
   {
@@ -6992,6 +6992,32 @@
    "score": -0.3,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798308218515,
+   "symbol": "EDEN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05242,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798308218515,
+   "symbol": "KORU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 6.421,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
