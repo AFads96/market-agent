@@ -2628,7 +2628,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -26.17,
    "eval_7d_pct": null
   },
   {
@@ -5273,7 +5273,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -23.98,
    "eval_7d_pct": null
   },
   {
@@ -6482,6 +6482,59 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798258394566,
+   "symbol": "KONET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00636,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798258394566,
+   "symbol": "PNUT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0113,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798258394566,
+   "symbol": "IDOL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02968,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798258394566,
+   "symbol": "CATI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0545,
+   "score": 0.25,
+   "reasons": [
+    "Smart money berlawanan",
+    "harga sudah lari 3.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
