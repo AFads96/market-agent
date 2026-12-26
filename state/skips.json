@@ -6865,6 +6865,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798294345119,
+   "symbol": "EMAS (XAU)",
+   "direction": "bullish",
+   "market": "commodity",
+   "price": 3646.7,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798294345119,
+   "symbol": "PIEVERSE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 4.4154,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
