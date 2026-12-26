@@ -4528,7 +4528,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.53,
    "eval_7d_pct": null
   },
   {
@@ -6430,6 +6430,58 @@
    "score": 0.1,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798255004700,
+   "symbol": "YB/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04887,
+   "score": -0.1,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798255004700,
+   "symbol": "DATA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06047,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798255004700,
+   "symbol": "INIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.25584,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798255004700,
+   "symbol": "MRVL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 159.13,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
