@@ -5533,7 +5533,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -13.79,
    "eval_7d_pct": null
   },
   {
@@ -5546,7 +5546,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 17.63,
    "eval_7d_pct": null
   },
   {
@@ -6667,6 +6667,58 @@
    "reasons": [
     "Smart money berlawanan",
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798279949757,
+   "symbol": "AI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01356,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798279949757,
+   "symbol": "PONS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.12619,
+   "score": -0.1,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798279949757,
+   "symbol": "HOME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.008301,
+   "score": 0.0,
+   "reasons": [
+    "harga sudah lari 3.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798279949757,
+   "symbol": "ETH/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1560.87,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
