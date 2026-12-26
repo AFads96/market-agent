@@ -4920,7 +4920,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.21,
    "eval_7d_pct": null
   },
   {
@@ -4947,7 +4947,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.79,
    "eval_7d_pct": null
   },
   {
@@ -5064,7 +5064,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.24,
    "eval_7d_pct": null
   },
   {
@@ -5442,7 +5442,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.99,
    "eval_7d_pct": null
   },
   {
@@ -6548,6 +6548,59 @@
    "score": -0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798265523165,
+   "symbol": "FOGO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00152,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798265523165,
+   "symbol": "BABY/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.005041,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798265523165,
+   "symbol": "LUNA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02775,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798265523165,
+   "symbol": "RIVER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.2717,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
