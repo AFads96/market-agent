@@ -5078,7 +5078,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -11.66,
    "eval_7d_pct": null
   },
   {
@@ -6365,6 +6365,45 @@
    "score": 0.5,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798247539810,
+   "symbol": "AT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05892,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798247539810,
+   "symbol": "BARD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08503,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798247539810,
+   "symbol": "NES/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0656,
+   "score": 0.4,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
