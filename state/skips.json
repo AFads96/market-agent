@@ -6223,7 +6223,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 6.43,
    "eval_7d_pct": null
   },
   {
@@ -6641,7 +6641,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 23.77,
    "eval_7d_pct": null
   },
   {
@@ -6746,7 +6746,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.35,
    "eval_7d_pct": null
   },
   {
@@ -7747,6 +7747,32 @@
    "score": 0.125,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798369942060,
+   "symbol": "PIXEL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.002819,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798369942060,
+   "symbol": "SKYAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.11886,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
