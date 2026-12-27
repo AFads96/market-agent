@@ -401,3 +401,14 @@ Syarat: minimal 8 trade selesai per kelompok, rata-rata ≥ +0,3R (longgarkan) a
 setelan yang sama paling cepat diubah lagi 14 hari kemudian. Hasilnya disimpan di `state/tuning.json`
 (mengalahkan `config.yaml`) dan dilaporkan di bagian **🧠 Penyesuaian otomatis**. `tuning.enabled: false`
 membekukan setelan; hapus `state/tuning.json` untuk kembali ke `config.yaml`.
+
+## Backtest (menguji strategi dengan data historis)
+
+`backtest/` berisi mesin backtest harian (data 2022–sekarang: ±70 crypto OKX, 50 saham AS, 20 saham IDX,
+emas/perak/minyak). Ia menguji 108 varian: keluarga sinyal masuk (`core` = bagian teknikal bot sekarang,
+`breakout` = Donchian 55 hari searah MA200, `pullback` = koreksi ke MA20 dalam tren) × cara keluar
+(`live` = TP 1/2/3R seperti sekarang, `trail` = trailing 3×ATR, `hybrid`) × lebar SL × arah × filter rezim.
+Varian dipilih dari data **in-sample** (s.d. 30 Jun 2025) lalu diuji di **out-of-sample** (sesudahnya).
+
+Jalankan: tab **Actions → backtest → Run workflow** (±10–30 menit). Hasil tersimpan di
+`backtest/REPORT.md`, `backtest/results.json`, `backtest/trades_top.csv.gz`.

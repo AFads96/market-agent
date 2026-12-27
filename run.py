@@ -1,633 +1,154 @@
-"""Market Agent: pindai -> saring -> berita + X + derivatif -> analisis Claude -> Telegram.
+"""Jalankan seluruh backtest:  python -m backtest.run   (di GitHub Actions: workflow "backtest").
 
-  python run.py              # jalan normal, kirim ke Telegram
-  python run.py --dry-run    # analisis lengkap, pesan dicetak (tidak dikirim)
-  python run.py --no-llm     # hanya screener (teknikal, berita, derivatif), tanpa Claude
+Walk-forward: varian dipilih HANYA dari data IN-SAMPLE (sampai IS_END), lalu dinilai di OUT-OF-SAMPLE
+(sesudah IS_END) yang tidak pernah dipakai untuk memilih. Varian dianggap "terbukti" hanya jika
+OOS juga positif dengan sampel cukup. Hasil: backtest/REPORT.md, backtest/results.json, backtest/trades_top.csv
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import logging
-import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
 
-import yaml
+import pandas as pd
 
-from agent.fmt import action_label, conv_label
-from agent import analyst, confluence, news, notifier, skip_log, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
-from agent.state import AlertState
+from . import data as D
+from . import engine as E
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-for noisy in ("yfinance", "peewee", "ccxt"):
-    logging.getLogger(noisy).setLevel(logging.CRITICAL)
-log = logging.getLogger("market-agent")
+log = logging.getLogger("backtest")
+
+IS_END = pd.Timestamp("2025-06-30")
+OUT = Path("backtest")
+FAMILIES = ["core", "breakout", "pullback"]
+EXITS = ["live", "trail", "hybrid"]
+SLS = {"core": ["struct", 2.0, 3.0], "breakout": [1.5, 2.0, 3.0], "pullback": [1.5, 2.0, 3.0]}
+SIDES = ["both", "long"]
+REGIMES = ["off", "on"]
+MIN_N_IS, MIN_N_OOS = 80, 30
 
 
-def liquid_enough(a: universe.Asset, tech: dict, cfg: dict) -> bool:
-    val = tech.get("avg_value_20d") or 0
-    u = cfg["universe"]
-    if a.market == "idx":
-        return val >= u["idx"]["min_avg_value_idr"]
-    if a.market == "us":
-        return val >= u["us"]["min_avg_value_usd"]
-    return True  # crypto sudah disaring berdasarkan volume 24 jam
+def prepare(data: dict) -> list[tuple[str, str, pd.DataFrame]]:
+    assets = []
+    for market in ("crypto", "us", "idx", "commodity"):
+        bench = data["bench"].get(market) if market != "commodity" else None
+        for sym, df in (data.get(market) or {}).items():
+            if df is None or len(df) < 260:
+                continue
+            assets.append((sym, market, E.indicators(df, bench)))
+    log.info("Aset siap: %d (%s)", len(assets), ", ".join(
+        f"{m} {sum(a[1] == m for a in assets)}" for m in ("crypto", "us", "idx", "commodity")))
+    return assets
 
 
-LAST_EXCHANGE = None   # exchange crypto yang dipakai putaran ini (dipakai ulang oleh pelacak sinyal)
-
-
-def load_crypto(cfg: dict):
-    """Kembalikan (assets, prices, exchange|None, funding)."""
-    ccfg = cfg["universe"]["crypto"]
-    if not ccfg["enabled"]:
-        return [], {}, None, {}
-    if ccfg.get("source", "exchange") == "exchange":
-        try:
-            from agent.crypto_market import CryptoExchange, coin_names
-
-            ex = CryptoExchange(ccfg)
-            global LAST_EXCHANGE
-            LAST_EXCHANGE = ex
-            assets = ex.assets(coin_names())
-            prices = ex.ohlcv(assets)
-            funding = ex.funding_rates() if cfg["derivatives"]["enabled"] else {}
-            return assets, prices, ex, funding
-        except Exception as e:
-            log.error("Data exchange crypto gagal (%s); memakai CoinGecko + Yahoo", e)
-    assets = universe.coingecko_crypto(ccfg)
-    return assets, universe.download_prices(assets), None, {}
-
-
-def stock_market_open(cfg: dict) -> bool:
-    """Saham hanya dipindai Senin-Jumat pada jam yang diatur (WIB). Crypto selalu dipindai."""
-    from datetime import datetime, timedelta, timezone
-
-    win = cfg["universe"].get("stock_hours_wib")
-    if not win:
-        return True
-    now = datetime.now(timezone(timedelta(hours=7)))
-    return now.weekday() < 5 and win[0] <= now.hour < win[1]
-
-
-TVL_7D = [None]   # perubahan TVL DeFi 7 hari (untuk laporan 'tidak ada sinyal')
-
-
-def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
-    scr, dcfg = cfg["screener"], cfg["derivatives"]
-    idx_open = stock_market_open(cfg)
-    if not idx_open:
-        log.info("Di luar jam bursa IDX (WIB); saham IDX dilewati, saham AS & komoditas tetap dipindai")
-    stocks = universe.stock_universe(cfg, idx_open=idx_open)
-    prices = universe.download_prices(stocks) if stocks else {}
-    # saham AS yang sudah dipindai: versi tokenisasinya di exchange crypto tidak dipindai dua kali
-    cfg["universe"]["crypto"].setdefault("tokenized_stocks", {})["_us_symbols"] = \
-        [a.symbol for a in stocks if a.market == "us"]
-    crypto, cprices, ex, funding = load_crypto(cfg)
-    prices.update(cprices)
-    assets = stocks + crypto
-
-    snaps: dict[str, dict] = {}
-    for a in assets:
-        df = prices.get(a.yf_symbol)
-        if df is None:
-            continue
-        try:
-            t = technicals.snapshot(df, scr["breakout_lookback"])
-        except Exception as e:
-            log.debug("snapshot %s gagal: %s", a.yf_symbol, e)
-            continue
-        if t and liquid_enough(a, t, cfg):
-            if a.is_crypto and a.base in funding:
-                t["funding"] = funding[a.base]
-            snaps[a.yf_symbol] = t
-
-    ncfg = cfg["news"]
-    general = [it for url in ncfg["general_feeds"] for it in news.fetch_feed(url, ncfg["max_age_hours"])]
-    mentioned = news.match_assets(general, [a for a in assets if a.yf_symbol in snaps])
-    log.info("Berita umum: %d item, %d aset disebut", len(general), len(mentioned))
-
-    scr_by = {"crypto": {**scr, "funding_extreme": dcfg["funding_extreme"]},
-              "commodity": {**scr, "big_move_pct_stock": scr.get("big_move_pct_commodity", 2.0)}}
-    pools = {"idx": [], "us": [], "commodity": [], "crypto": []}
-    for a in assets:
-        t = snaps.get(a.yf_symbol)
-        if not t:
-            continue
-        score, why = technicals.trigger_score(t, a.is_crypto, scr_by.get(a.market, scr))
-        hits = mentioned.get(a.yf_symbol, [])
-        if hits:
-            score += min(len(hits), 3) * 1.5
-            why.append(f"disebut di {len(hits)} berita")
-        # komoditas jumlahnya sedikit & penting: selalu dianalisis
-        if score > 0 or a.market == "commodity":
-            pools[a.market].append({"asset": a, "tech": t, "score": score, "triggers": why, "news": hits})
-
-    cands = []
-    limits = {"idx": scr["max_candidates_stock"], "us": scr.get("max_candidates_us", 15),
-              "commodity": 99, "crypto": scr["max_candidates_crypto"]}
-    for kind, pool in pools.items():
-        cands += sorted(pool, key=lambda c: c["score"], reverse=True)[: limits[kind]]
-    log.info("Kandidat: %d saham IDX, %d saham AS, %d komoditas, %d crypto",
-             *(sum(c["asset"].market == m for c in cands) for m in ("idx", "us", "commodity", "crypto")))
-
-    # Open Interest untuk kandidat crypto perpetual
-    if ex and dcfg["enabled"]:
-        from agent.crypto_market import OISnapshots
-
-        oisnap = OISnapshots()
-        for c in cands:
-            if c["asset"].is_crypto and c["asset"].has_perp:
-                oi = ex.open_interest(c["asset"].base, oisnap)
-                if oi:
-                    c["tech"].update(oi)
-        oisnap.save()
-
-    # Smart money / whale: arus volume dari grafik (semua), plus whale trades & top trader (crypto)
-    smcfg = cfg["smart_money"]
-    from agent import flows
-
-    foreign = {}
-    if smcfg.get("idx_foreign_flow", True) and any(c["asset"].market == "idx" for c in cands):
-        foreign = flows.idx_foreign({c["asset"].symbol for c in cands if c["asset"].market == "idx"})
-    for c in cands:
-        a = c["asset"]
-        # komoditas: volume futures Yahoo tidak andal, jadi smart money hanya dari laporan resmi CFTC
-        sm = smart_money.volume_flow(prices[a.yf_symbol]) if (a.yf_symbol in prices and a.market != "commodity") else {}
-        if smcfg["enabled"]:
-            try:
-                if a.is_crypto and ex:
-                    sm.update(smart_money.exchange_flow(ex.venue(a), a, smcfg))
-                elif a.market == "commodity" and a.base:
-                    sm.update(flows.cot(a.base))
-                elif a.market == "us":
-                    sm.update(flows.us(a.yf_symbol))
-                elif a.market == "idx" and a.symbol in foreign:
-                    sm.update(foreign[a.symbol])
-            except Exception as e:
-                log.warning("Data aliran dana %s gagal: %s", a.symbol, str(e)[:100])
-        c["smart"] = sm
-        c["df"] = prices.get(a.yf_symbol)
-    log.info("Data smart money: %d kandidat | whale crypto %d, CFTC COT %d, SEC/13F saham AS %d, asing BEI %d",
-             sum(bool(c["smart"]) for c in cands), sum("whale_count" in c["smart"] for c in cands),
-             sum("cot_mm_net" in c["smart"] for c in cands),
-             sum(any(k in c["smart"] for k in ("insider_buy_count_90d", "inst_change_pct", "short_change_pct"))
-                 for c in cands),
-             sum("foreign_days" in c["smart"] for c in cands))
-
-    # On-chain crypto: TVL DefiLlama (uang masuk/keluar di protokol / blockchain)
-    occfg = cfg.get("onchain", {})
-    crypto_c = [c for c in cands if c["asset"].is_crypto]
-    if crypto_c and occfg.get("enabled", True):
-        from agent import onchain
-        oc = onchain.load({c["asset"].base for c in crypto_c}, occfg)
-        for c in crypto_c:
-            c["onchain"] = oc.get(c["asset"].base)
-        TVL_7D[0] = next((v.get("market_7d") for v in oc.values() if v and v.get("market_7d") is not None), None)
-
-    # Pilar: tren jangka panjang, rezim pasar (IHSG / S&P 500 / BTC / imbal hasil riil + DXY), laporan laba
-    from agent import pillars
-
-    btc = next((a for a in crypto if a.base == "BTC"), None)
-    regime = pillars.load_regime({c["asset"].market for c in cands},
-                                 prices.get(btc.yf_symbol) if btc else None)
-    n_earn = 0
-    for c in cands:
-        a = c["asset"]
-        c["regime"] = regime
-        c["trend"] = pillars.trend_state(prices.get(a.yf_symbol))
-        if a.market in ("us", "idx"):
-            c["earnings"] = pillars.earnings(a.yf_symbol)
-            n_earn += bool(c["earnings"])
-    if n_earn:
-        log.info("Data laporan laba: %d saham", n_earn)
-
-    # Sentimen X untuk kandidat crypto
-    x_sentiment.enrich([c for c in cands if c["asset"].is_crypto], cfg["x_sentiment"])
-
-    for c in cands:
-        age = ncfg.get("crypto_max_age_hours", ncfg["max_age_hours"]) if c["asset"].is_crypto else ncfg["max_age_hours"]
-        extra = news.asset_news(c["asset"], ncfg["per_asset_headlines"], age)
-        seen, merged = set(), []
-        for n in c["news"] + extra:
-            key = n["title"].lower()[:80]
-            if key not in seen:
-                seen.add(key)
-                merged.append(n)
-        c["news"] = merged[: ncfg["per_asset_headlines"] + 3]
-
-    context = {}
-    if crypto:
-        from agent.crypto_market import fear_greed
-
-        context["crypto_fear_greed"] = fear_greed()
-        if ex:
-            context["crypto_exchange"] = ex.name
-    context["n_assets"] = len(assets)
-    context["defi_tvl_7d"] = TVL_7D[0]
-    return cands, context
-
-
-def make_chart(s: dict, cand: dict, cfg: dict) -> bytes | None:
-    if not cfg.get("charts", {}).get("enabled", True) or cand.get("df") is None:
-        return None
-    try:
-        from agent import chart
-
-        t, a = cand["tech"], cand["asset"]
-        label = action_label(s["conviction"], s["direction"])
-        cf = s.get("confluence") or {}
-        sub = (f"RSI {t.get('rsi14')} · tren {t.get('trend')} · volume {t.get('volume_ratio')}x · "
-               f"konfluensi {cf.get('ok', 0)}/{cf.get('total', 0)} · utama {cf.get('key_ok', 0)}/{cf.get('key_total', 0)}")
-        if a.is_crypto and t.get("funding") is not None:
-            sub += f" · funding {t['funding'] * 100:+.3f}%"
-        return chart.render(cand["df"], f"{a.symbol} · {label}", sub,
-                            {"support": t.get("support"), "resistance": t.get("resistance"),
-                             "plan": s.get("plan")},
-                            bars=cfg.get("charts", {}).get("bars", 120))
-    except Exception as e:
-        log.warning("Gagal membuat chart %s: %s", s["symbol"], e)
-        return None
-
-
-def add_shadows(shadow, queue, by_sym: dict, cfg: dict, dry_run: bool) -> None:
-    """Catat sinyal 'nyaris' (diblokir tepat satu filter/pilar) sebagai sinyal bayangan: tidak dikirim ke
-    Telegram, tetapi TP/SL-nya dilacak seperti sinyal asli, untuk menilai apakah filter itu tepat."""
-    scfg = cfg.get("shadow", {})
-    max_new, max_open = int(scfg.get("max_new_per_run", 8)), int(scfg.get("max_open", 80))
-    added = 0
-    rules = cfg.get("signal_rules", {})
-    for s, why in queue:
-        r = rules.get(by_sym[s["symbol"]]["asset"].market)
-        if r and s["direction"] not in r.get("directions", ["bullish", "bearish"]):
-            continue   # arah yang memang tidak diperdagangkan di pasar ini (mis. SELL saham IDX)
-        if added >= max_new or len(shadow.data["open"]) >= max_open:
-            break
-        if any(t["direction"] == s["direction"] for t in shadow.open_for(s["symbol"])):
-            continue
-        cand = by_sym[s["symbol"]]
-        plan = s.get("plan")
-        if plan is None:
-            try:
-                plan = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
-                                        market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
-            except Exception as e:
-                log.debug("Rencana bayangan %s gagal: %s", s["symbol"], e)
-                plan = None
-        if not plan:
-            continue
-        sig = dict(s, plan=plan, conviction=s.get("conviction") if s.get("conviction") in ("high", "low") else "low")
-        shadow.add(sig, cand, None, (cand["asset"].exchange or LAST_EXCHANGE.name)
-                   if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
-        shadow.data["open"][-1]["shadow_reason"] = why
-        added += 1
-        log.info("BAYANGAN dicatat: %s %s (diblokir: %s)", s["symbol"],
-                 "BUY" if s["direction"] == "bullish" else "SELL", why)
-    if added and not dry_run:
-        shadow.save()
-
-
-def send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, dry_run) -> None:
-    """Tidak ada sinyal terkirim: kirim ringkasan alasannya (dibatasi tiap N jam agar tidak membanjiri)."""
-    from agent import scan_report
-    meta = book.data.setdefault("meta", {})
-    if not dry_run and not scan_report.due(meta, cfg):
-        return
-    try:
-        text = scan_report.build(signals, by_sym, context.get("n_assets", len(cands)), cands, blocked,
-                                 len(shadow.data["open"]) if shadow is not None else 0, context)
-    except Exception as e:
-        log.warning("Laporan 'tidak ada sinyal' gagal dibuat: %s", e)
-        return
-    if len(text) > 4000:
-        text = text[:3990] + "\n…"
-    if dry_run:
-        print("[TIDAK ADA SINYAL]\n" + text, "\n" + "-" * 40)
-        return
-    if notifier.send_telegram(text):
-        import time as _t
-        meta["last_nosignal_ms"] = int(_t.time() * 1000)
-        log.info("Laporan 'tidak ada sinyal' terkirim")
-
-
-def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False):
-    """Laporan kinerja mingguan ke Telegram (jurnal: win rate, R, per pasar/arah/tingkat/pilar)."""
-    from agent import report
-    if not force and not report.due(book.data, cfg):
-        return
-    try:
-        text = report.build(book.data)
-        if shadow is not None:
-            try:
-                text += "\n\n" + report.shadow_section(shadow.data, book.data)
-                text += "\n\n" + report.skip_section()
-            except Exception as e:
-                log.warning("Bagian sinyal bayangan gagal dibuat: %s", e)
-            try:   # belajar sekali seminggu; uji coba / --report memakai salinan agar tidak mengubah setelan
-                from pathlib import Path
-                from agent import tuning
-                tpath = tuning.PATH if (not dry_run and not force) else Path("/tmp/tuning_preview.json")
-                if tpath != tuning.PATH:
-                    tpath.write_text(json.dumps(tuning.load()))
-                text += "\n\n" + tuning.section(tuning.learn(book.data, shadow.data, cfg, path=tpath))
-            except Exception as e:
-                log.warning("Penyesuaian otomatis gagal: %s", e)
-    except Exception as e:
-        log.warning("Laporan kinerja gagal dibuat: %s", e)
-        return
-    if len(text) > 4000:
-        text = text[:3990] + "\n…"
-    if dry_run:
-        print("[LAPORAN]\n" + text, "\n" + "-" * 40)
-        return
-    if notifier.send_telegram(text):
-        log.info("Laporan kinerja mingguan terkirim")
-        report.mark_sent(book.data)
-        book.save()
+def run_variant(assets, fam, ex, sl, side, reg) -> list[E.Trade]:
+    trades = []
+    for sym, market, x in assets:
+        lg, sh = E.signals(x, fam, market)
+        if reg == "on":
+            ok_l, ok_s = E.regime_ok(x, market)
+            lg, sh = lg & ok_l, sh & ok_s
+        if side == "long":
+            sh = sh & False
+        trades += E.simulate(sym, market, x, lg, sh, ex, sl)
+    return trades
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config.yaml")
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--no-llm", action="store_true")
-    ap.add_argument("--report", action="store_true",
-                    help="kirim laporan kinerja (jurnal) ke Telegram sekarang, lalu selesai")
-    ap.add_argument("--test-telegram", action="store_true",
-                    help="kirim contoh sinyal + simulasi update TP/SL ke Telegram, tanpa menyimpan apa pun")
+    ap.add_argument("--no-cache", action="store_true")
+    ap.add_argument("--crypto", type=int, default=70)
     args = ap.parse_args()
-    cfg = yaml.safe_load(open(args.config))
-    from agent import tuning
-    tuning.apply(cfg)   # setelan hasil belajar (state/tuning.json) di atas config.yaml
-    if args.test_telegram:
-        from agent import telegram_test
-        telegram_test.run(cfg, dry_run=args.dry_run)
-        return
-    if args.report:
-        send_report(tracker.TradeBook(), cfg, args.dry_run, tracker.TradeBook("state/shadow.json"), force=True)
-        return
+    t0 = time.time()
+    data = D.load_all(args.crypto, use_cache=not args.no_cache)
+    assets = prepare(data)
+    first = min(x.index[200] for _, _, x in assets if len(x) > 200)
+    last = max(x.index[-1] for _, _, x in assets)
 
-    cands, context = find_candidates(cfg)
+    results, keep = [], {}
+    grid = [(f, e, s, sd, r) for f in FAMILIES for e in EXITS for s in SLS[f] for sd in SIDES for r in REGIMES]
+    for k, (fam, ex, sl, side, reg) in enumerate(grid):
+        name = f"{fam}|{ex}|sl={sl}|{side}|rezim={reg}"
+        tr = run_variant(assets, fam, ex, sl, side, reg)
+        is_t = [t for t in tr if t.t_in <= IS_END]
+        oos_t = [t for t in tr if t.t_in > IS_END]
+        row = {"name": name, "family": fam, "exit": ex, "sl": sl, "side": side, "regime": reg,
+               "all": E.stats(tr), "is": E.stats(is_t), "oos": E.stats(oos_t),
+               "oos_market": E.by(oos_t, lambda t: t.market),
+               "oos_side": E.by(oos_t, lambda t: "BUY" if t.side > 0 else "SELL"),
+               "year": E.by(tr, lambda t: t.t_in.year),
+               "market": E.by(tr, lambda t: t.market)}
+        results.append(row)
+        keep[name] = tr
+        if (k + 1) % 10 == 0:
+            log.info("Varian %d/%d (%.0f dtk)", k + 1, len(grid), time.time() - t0)
 
-    # Pelacak: cek sinyal yang sudah dikirim (TP1/TP2/TP3/SL) sebelum mencari sinyal baru
-    tcfg = cfg.get("tracking", {})
-    book = tracker.TradeBook()
-    scfg = cfg.get("shadow", {})
-    shadow = tracker.TradeBook("state/shadow.json") if scfg.get("enabled", True) else None
-    if tcfg.get("enabled", True) and not args.no_llm:
-        def send_update(text, reply_to, png=None):
-            if args.dry_run:
-                print("[UPDATE]" + (" [+FOTO CHART]" if png else ""), text, "\n" + "-" * 40)
-                return -1
-            if png:   # foto chart + keterangan, sebagai balasan sinyal asli
-                if len(text) <= 1000:
-                    mid = notifier.send_telegram_photo(png, text, reply_to=reply_to)
-                    if mid:
-                        return mid
-                else:
-                    head = text.split("\n")[0]
-                    mid = notifier.send_telegram_photo(png, head, reply_to=reply_to)
-                    if mid:
-                        return notifier.send_telegram(text, reply_to=mid)
-            return notifier.send_telegram(text, reply_to=reply_to)
-        mg = tracker.migrate(book, cfg.get("trade_plan", {}), send_update, LAST_EXCHANGE)
-        if any(mg.values()):
-            log.info("Pembaruan rencana sinyal lama: %d diperbarui, %d dibatalkan, %d tetap (sudah TP), %d gagal",
-                     mg["diperbarui"], mg["dibatalkan"], mg["tetap"], mg["gagal"])
-        st = tracker.run(book, tcfg, send_update, LAST_EXCHANGE)
-        log.info("Pelacak sinyal: %d dicek, %d update terkirim, %d ditutup, %d gagal ambil data",
-                 st["dicek"], st["update"], st["ditutup"], st["gagal"])
-        if not args.dry_run:
-            book.save()
-        if shadow is not None:   # sinyal bayangan: dilacak tanpa kirim apa pun ke Telegram
-            sst = tracker.run(shadow, tcfg, lambda *a, **k: None, LAST_EXCHANGE, charts=False)
-            log.info("Sinyal bayangan: %d dilacak, %d ditutup, %d gagal ambil data",
-                     sst["dicek"], sst["ditutup"], sst["gagal"])
-            if not args.dry_run:
-                shadow.save()
-        send_report(book, cfg, args.dry_run, shadow)   # laporan mingguan (Senin pagi), sekali per minggu
+    # pilih berdasarkan IN-SAMPLE saja
+    cand = [r for r in results if r["is"].get("n", 0) >= MIN_N_IS]
+    cand.sort(key=lambda r: (r["is"]["avg_r"], r["is"]["sum_r"]), reverse=True)
+    top = cand[:12]
+    proven = [r for r in top if r["oos"].get("n", 0) >= MIN_N_OOS and r["oos"]["avg_r"] > 0.05
+              and (r["oos"].get("pf") or 0) > 1.15]
+    baseline = next(r for r in results if r["name"] == "core|live|sl=struct|both|rezim=off")
 
-    if args.no_llm:
-        print("Konteks:", context)
-        for c in cands:
-            t = c["tech"]
-            extra = ""
-            if c["asset"].is_crypto:
-                fr = t.get("funding")
-                extra = (f" | funding {fr * 100:+.3f}%" if fr is not None else "") + \
-                        (f" | OI {t['oi_change_24h_pct']:+.1f}%" if t.get("oi_change_24h_pct") is not None else "") + \
-                        (f" | X {c['x'].get('mention_ratio')}x" if c.get("x") else "")
-            print(f"{c['asset'].symbol:12} skor {c['score']:5.1f}  {', '.join(c['triggers'])}  | berita: {len(c['news'])}{extra}")
-        return
-    if not cands:
-        log.info("Tidak ada kandidat. Selesai.")
-        return
+    # trade detail untuk analisis lanjut: baseline + 12 teratas IS
+    rows = []
+    for r in [baseline] + top:
+        for t in keep[r["name"]]:
+            rows.append({"variant": r["name"], "sym": t.sym, "market": t.market, "side": t.side,
+                         "t_in": t.t_in.date(), "t_out": t.t_out.date(), "entry": t.entry, "sl": t.sl,
+                         "r": round(t.r, 3), "bars": t.bars, "why": t.why})
+    pd.DataFrame(rows).to_csv(OUT / "trades_top.csv.gz", index=False, compression="gzip")
+    meta = {"generated": datetime.now(timezone.utc).isoformat(), "first_bar": str(first.date()),
+            "last_bar": str(last.date()), "is_end": str(IS_END.date()), "assets": {m: sum(a[1] == m for a in assets)
+                                                                                     for m in ("crypto", "us", "idx", "commodity")},
+            "seconds": round(time.time() - t0)}
+    json.dump({"meta": meta, "results": results, "top_is": [r["name"] for r in top],
+               "proven": [r["name"] for r in proven]}, open(OUT / "results.json", "w"), indent=1, default=str)
+    (OUT / "REPORT.md").write_text(report(meta, results, baseline, top, proven))
+    log.info("Selesai dalam %.0f detik. Terbukti: %d varian", time.time() - t0, len(proven))
 
-    acfg, alcfg = cfg["analyst"], cfg["alerts"]
-    signals = analyst.analyze(cands, acfg, cfg["derivatives"], context)
-    by_sym = {c["asset"].symbol: c for c in cands}
-    confluence.apply(signals, by_sym, cfg)
-    rules = cfg.get("signal_rules", {})
-    for s in signals:
-        c = by_sym.get(s.get("symbol"))
-        r = rules.get(c["asset"].market) if c else None
-        if r and s.get("conviction") in ("high", "low") and (
-                s.get("direction") not in r.get("directions", ["bullish", "bearish"])
-                or s.get("conviction") not in r.get("convictions", ["high", "low"])):
-            log.info("DIBUANG aturan pasar %s: %s %s (hanya %s %s)", c["asset"].market, s["symbol"],
-                     action_label(s["conviction"], s["direction"]),
-                     "/".join(conv_label(x) for x in r.get("convictions", [])),
-                     "/".join("BUY" if d == "bullish" else "SELL" for d in r.get("directions", [])))
-            s["conviction"] = "skip"
-        elif r and s.get("conviction") in ("high", "low") and r.get("require_ok"):
-            res = s.get("confluence") or {}
-            okmap = {name: ok for name, ok, *_ in res.get("checks", [])} | (res.get("sub") or {})
-            miss = [n for n in r["require_ok"] if okmap.get(n) is not True]
-            if miss:
-                log.info("DIBUANG aturan pasar %s: %s %s (%s wajib ✅)", c["asset"].market, s["symbol"],
-                         action_label(s["conviction"], s["direction"]), ", ".join(miss))
-                s["conviction"] = "skip"
 
-    allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
-    shadow_q = [(s, s["confluence"]["near_miss"]) for s in signals
-                if s.get("conviction") == "skip" and (s.get("confluence") or {}).get("near_miss")
-                and s.get("symbol") in by_sym]
-    picks = [s for s in signals if s.get("conviction") in allowed and s.get("symbol") in by_sym
-             and s.get("direction") in ("bullish", "bearish")]
-    picks.sort(key=lambda s: (s["conviction"] != "high", -by_sym[s["symbol"]]["score"]))
-    log.info("Sinyal: %d (high %d, moderate %d)", len(picks),
-             sum(s["conviction"] == "high" for s in picks), sum(s["conviction"] == "low" for s in picks))
-    # Laporan run: kandidat, HIGH, MODERATE, SKIP, 3 alasan SKIP terbanyak.
-    from collections import Counter
-    skip_reasons = Counter()
-    for s in signals:
-        if s.get("conviction") != "skip":
-            continue
-        cf = s.get("confluence") or {}
-        if cf.get("veto"):
-            skip_reasons.update("veto: " + v.split(" (")[0] for v in cf["veto"])
-        elif cf.get("downgraded"):
-            skip_reasons["turun kelas: " + cf["downgraded"]] += 1
-        else:
-            weak = [n for n, ok, *_ in cf.get("checks", []) if ok is not True]
-            skip_reasons["pilar belum cukup: " + ", ".join(weak[:2]) if weak else "skor belum cukup"] += 1
-    log.info("Laporan run: %d kandidat, HIGH %d, MODERATE %d, SKIP %d | alasan SKIP terbanyak: %s",
-             len(cands), sum(s["conviction"] == "high" for s in picks),
-             sum(s["conviction"] == "low" for s in picks),
-             sum(s.get("conviction") == "skip" for s in signals),
-             "; ".join(f"{k} ({n})" for k, n in skip_reasons.most_common(3)) or "-")
-    if not args.dry_run:
-        n_skip = skip_log.record(signals, by_sym)
-        sk = skip_log.evaluate(by_sym)
-        log.info("SKIP dicatat: %d baru (total %d) | evaluasi 7 hari: %d teramati, %s%% ternyata untung",
-                 n_skip, sk["n_records"], sk["n_7d"],
-                 "-" if sk["profitable_7d_pct"] is None else f"{sk['profitable_7d_pct']:.0f}")
-        streak = skip_log.note_run(len(picks))
-        if streak >= 7:
-            log.warning("MASALAH FILTER: %d hari berturut-turut 0 sinyal. Ini bukan sekadar pasar buruk; "
-                        "periksa threshold pilar/skor dan hasil evaluasi SKIP.", streak)
+def _fmt(s: dict) -> str:
+    if not s or not s.get("n"):
+        return "0 trade"
+    return (f"{s['n']} trade, menang {s['win']:.0f}%, rata {s['avg_r']:+.2f}R, total {s['sum_r']:+.0f}R, "
+            f"PF {s['pf'] if s['pf'] is not None else '-'}, DD maks {s['max_dd_r']:.0f}R")
 
-    state, sent = AlertState(), 0
-    blocked = []   # (sinyal, alasan) yang lolos pilar tetapi tidak dikirim
-    for s in picks:
-        if sent >= alcfg["max_alerts_per_run"]:
-            break
-        label = action_label(s["conviction"], s["direction"])
-        if tcfg.get("enabled", True):
-            same = [t for t in book.open_for(s["symbol"]) if t["direction"] == s["direction"]]
-            if same:
-                hits = " ".join(f"TP{i + 1}✅" for i, h in enumerate(same[0]["hit"]) if h) or "belum ada TP"
-                log.info("TERTAHAN posisi berjalan: %s %s (sinyal sebelumnya masih dilacak, %s)",
-                         s["symbol"], label, hits)
-                blocked.append((s, "posisi yang sama masih berjalan"))
-                continue
-            # batas posisi searah yang masih BERISIKO (belum TP1) per pasar: satu gerakan pasar tidak
-            # boleh memukul terlalu banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung.
-            caps = tcfg.get("max_open_same_direction", {})
-            mkt = by_sym[s["symbol"]]["asset"].market
-            cap_n = caps.get(mkt) if isinstance(caps, dict) else caps
-            if cap_n:
-                at_risk = [t for t in book.data["open"] if t["market"] == mkt and t["direction"] == s["direction"]
-                           and not any(t["hit"])]
-                if len(at_risk) >= int(cap_n):
-                    names = ", ".join(t["symbol"] for t in at_risk)
-                    side = "BUY" if s["direction"] == "bullish" else "SELL"
-                    mkt_name = {"crypto": "crypto", "us": "saham AS", "idx": "saham IDX",
-                                "commodity": "komoditas"}.get(mkt, mkt)
-                    if tcfg.get("exposure_mode", "warn") == "hold":
-                        log.info("TERTAHAN batas posisi searah: %s %s (%d posisi %s %s masih berisiko: %s; maks %d)",
-                                 s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
-                        blocked.append((s, "batas posisi searah"))
-                        continue
-                    # mode "warn": tetap dikirim, dengan peringatan eksposur. Keputusan di tangan trader.
-                    s["exposure_warn"] = (f"Eksposur tinggi: sudah ada {len(at_risk)} posisi {mkt_name} {side} "
-                                          f"yang masih berisiko ({names}). Satu gerakan pasar bisa mengenai "
-                                          f"semuanya sekaligus; pertimbangkan ukuran posisi lebih kecil atau lewati.")
-                    log.info("PERINGATAN eksposur: %s %s (%d posisi %s %s masih berisiko: %s; batas %d)",
-                             s["symbol"], label, len(at_risk), mkt, side, names, int(cap_n))
-        if not state.should_send(s["symbol"], s["direction"], s["conviction"], alcfg["cooldown_hours"]):
-            log.info("TERTAHAN cooldown: %s %s (%s)", s["symbol"], label, state.why_blocked(s["symbol"]))
-            blocked.append((s, "cooldown (sinyal serupa baru dikirim)"))
-            continue
-        cand = by_sym[s["symbol"]]
-        try:
-            s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
-                                         market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
-            if s["plan"]:
-                cap = s["plan"]["max_sl_pct"]
-                if abs(s["plan"]["sl_pct"]) > cap + 1e-9:
-                    log.info("DILEWATI SL terlalu lebar: %s %s (SL %+.1f%% > batas %s%% pasar %s)",
-                             s["symbol"], label, s["plan"]["sl_pct"], f"{cap:g}", cand["asset"].market)
-                    shadow_q.append((s, "SL terlalu lebar"))
-                    blocked.append((s, "SL terlalu lebar"))
-                    continue
-        except Exception as e:
-            log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
-            s["plan"] = None
-        if s.get("plan"):
-            # Kelas keras: risiko modal per kelas + ruang gerak ke level lawan harus memenuhi RR minimum.
-            cf = s.get("confluence") or {}
-            s["plan"]["risk_pct"] = cf.get("risk_pct") or (1.0 if s["conviction"] == "high" else 0.5)
-            if s["plan"].get("size_pct_for_1pct_risk"):
-                s["plan"]["size_pct_for_risk"] = s["plan"]["size_pct_for_1pct_risk"] * s["plan"]["risk_pct"]
-            entry, risk = s["plan"]["entry"], abs(s["plan"]["entry"] - s["plan"]["sl"])
-            level = cand["tech"].get("resistance" if s["direction"] == "bullish" else "support")
-            room = None
-            if level and risk and ((level > entry) if s["direction"] == "bullish" else (level < entry)):
-                room = abs(level - entry) / risk
-            s["rr_room"] = round(room, 2) if room is not None else None
-            min_rr = cf.get("min_rr") or (2.5 if s["conviction"] == "high" else 2.0)
-            if room is not None and room < min_rr:
-                if s["conviction"] == "high" and room >= 2.0:
-                    log.info("TURUN KELAS RR: %s HIGH->MODERATE (ruang ke level lawan %.2fR < %.1fR)",
-                             s["symbol"], room, min_rr)
-                    s["conviction"] = "low"
-                    s["plan"]["risk_pct"] = 0.5
-                    if s["plan"].get("size_pct_for_1pct_risk"):
-                        s["plan"]["size_pct_for_risk"] = s["plan"]["size_pct_for_1pct_risk"] * 0.5
-                else:
-                    log.info("DILEWATI RR kurang: %s %s (ruang ke level lawan %.2fR < %.1fR)",
-                             s["symbol"], label, room, min_rr)
-                    shadow_q.append((s, "RR kurang"))
-                    blocked.append((s, "RR kurang"))
-                    continue
-            if s["conviction"] == "low":
-                # MODERATE wajib konfirmasi candle: candle terakhir harus searah.
-                df = cand.get("df")
-                confirmed = None
-                try:
-                    last = df.dropna(subset=["Close"]).iloc[-1]
-                    body = float(last["Close"]) - float(last["Open"])
-                    confirmed = body > 0 if s["direction"] == "bullish" else body < 0
-                except Exception:
-                    confirmed = None
-                s["candle_confirmed"] = confirmed
-                if confirmed is False:
-                    log.info("TERTAHAN konfirmasi candle: %s MODERATE (candle terakhir berlawanan)", s["symbol"])
-                    shadow_q.append((s, "menunggu konfirmasi candle"))
-                    blocked.append((s, "menunggu konfirmasi candle"))
-                    continue
-        try:
-            msg = notifier.format_message(s, cand, context)
-            png = make_chart(s, cand, cfg)
-            if args.dry_run:
-                print(msg, "\n" + "-" * 40)
-                if png:
-                    import os
-                    os.makedirs("charts", exist_ok=True)
-                    path = f"charts/{s['symbol'].replace('/', '_')}.png"
-                    open(path, "wb").write(png)
-                    log.info("Chart disimpan: %s", path)
-                ok = True
-            else:
-                if tcfg.get("enabled", True):   # sinyal lama berlawanan arah ditutup dengan pemberitahuan
-                    tracker.close_reversed(book, s["symbol"], s["direction"], cand["tech"]["price"],
-                                           lambda text, rid: notifier.send_telegram(text, reply_to=rid))
-                photo_id = notifier.send_telegram_photo(png, notifier.photo_caption(s, cand)) if png else None
-                text_id = notifier.send_telegram(msg, reply_to=photo_id)   # tanpa chart pun analisis tetap terkirim
-                ok = bool(text_id)
-                if ok and tcfg.get("enabled", True) and s.get("plan"):
-                    book.add(s, cand, photo_id or (text_id if text_id and text_id > 0 else None),
-                             (cand["asset"].exchange or LAST_EXCHANGE.name)
-                             if (cand["asset"].is_crypto and LAST_EXCHANGE) else None)
-        except Exception as e:   # satu sinyal bermasalah tidak boleh menghentikan putaran
-            log.error("Gagal memproses sinyal %s: %s", s["symbol"], str(e)[:200])
-            ok = False
-        log.info("%s: %s %s", "DIKIRIM" if ok else "GAGAL KIRIM", s["symbol"], label)
-        if not ok:
-            blocked.append((s, "gagal terkirim ke Telegram (gangguan jaringan)"))
-        if ok:
-            sent += 1
-            if not args.dry_run:
-                state.record(s["symbol"], s["direction"], s["conviction"])
-    if shadow is not None and shadow_q:
-        add_shadows(shadow, shadow_q, by_sym, cfg, args.dry_run)
-    if sent == 0:
-        send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, args.dry_run)
-    if not args.dry_run:
-        state.save()
-        book.save()
-    log.info("Alert terkirim: %d dari %d sinyal", sent, len(picks))
+
+def report(meta, results, baseline, top, proven) -> str:
+    L = ["# Laporan backtest market-agent", "",
+         f"Data {meta['first_bar']} s.d. {meta['last_bar']} · aset: " + ", ".join(f"{k} {v}" for k, v in meta["assets"].items()),
+         f"In-sample (memilih varian): s.d. {meta['is_end']} · Out-of-sample (menguji): sesudahnya",
+         "Satuan R, sudah dipotong biaya. Masuk di harga tutup candle sinyal. Satu posisi per aset.", "",
+         "## Strategi bot sekarang (bagian teknikal)", "",
+         f"- Semua: {_fmt(baseline['all'])}", f"- In-sample: {_fmt(baseline['is'])}",
+         f"- Out-of-sample: {_fmt(baseline['oos'])}", "",
+         "## 12 varian terbaik menurut IN-SAMPLE, lalu diuji OUT-OF-SAMPLE", "",
+         "| Varian | IS | OOS |", "|---|---|---|"]
+    for r in top:
+        L.append(f"| `{r['name']}` | {_fmt(r['is'])} | {_fmt(r['oos'])} |")
+    L += ["", "## Lolos uji (OOS positif, PF > 1,15, ≥ 30 trade)", ""]
+    if proven:
+        for r in proven:
+            L.append(f"### `{r['name']}`")
+            L.append(f"- OOS per pasar: " + "; ".join(f"{k}: {_fmt(v)}" for k, v in r["oos_market"].items()))
+            L.append(f"- OOS per arah: " + "; ".join(f"{k}: {_fmt(v)}" for k, v in r["oos_side"].items()))
+            L.append(f"- Per tahun: " + "; ".join(f"{k}: {v['sum_r']:+.0f}R ({v['n']})" for k, v in r["year"].items()))
+            L.append("")
+    else:
+        L.append("Tidak ada varian yang lolos. Jangan aktifkan strategi baru; perlu ide masuk/keluar lain.")
+    L += ["", "## Semua varian (urut OOS)", "", "| Varian | Semua | OOS |", "|---|---|---|"]
+    for r in sorted(results, key=lambda r: r["oos"].get("avg_r", -9), reverse=True):
+        L.append(f"| `{r['name']}` | {_fmt(r['all'])} | {_fmt(r['oos'])} |")
+    L += ["", "_Catatan: daftar crypto memakai volume hari ini (survivorship bias) sehingga hasil crypto cenderung "
+              "terlalu bagus. Berita, on-chain, smart money & funding tidak punya data historis sehingga tidak diuji._"]
+    return "\n".join(L) + "\n"
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
