@@ -6954,7 +6954,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 11.19,
    "eval_7d_pct": null
   },
   {
@@ -6980,7 +6980,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.82,
    "eval_7d_pct": null
   },
   {
@@ -8060,6 +8060,19 @@
    "reasons": [
     "Smart money berlawanan",
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798391541034,
+   "symbol": "LMWR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.006222,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
