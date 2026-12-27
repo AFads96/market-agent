@@ -6418,7 +6418,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.5,
    "eval_7d_pct": null
   },
   {
@@ -6431,7 +6431,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.59,
    "eval_7d_pct": null
   },
   {
@@ -7500,6 +7500,19 @@
    "score": 0.3,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798341131738,
+   "symbol": "INIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.2405,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
