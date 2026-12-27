@@ -1,0 +1,44 @@
+name: backtest
+
+# Dijalankan MANUAL saja: tab Actions -> backtest -> Run workflow.
+# Mengunduh data harian 2022-sekarang, menguji 108 varian strategi, lalu menyimpan hasil ke folder backtest/.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run backtest
+        run: python -m backtest.run --no-cache
+      - name: Save results
+        run: |
+          git config user.name "market-agent"
+          git config user.email "market-agent@users.noreply.github.com"
+          mkdir -p /tmp/bt && cp backtest/REPORT.md backtest/results.json backtest/trades_top.csv.gz /tmp/bt/
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/bt/* backtest/
+            git add backtest/REPORT.md backtest/results.json backtest/trades_top.csv.gz
+            if git diff --cached --quiet; then echo "tidak ada perubahan"; break; fi
+            git commit -m "hasil backtest [skip ci]"
+            if git push origin HEAD:main; then echo "hasil tersimpan"; break; fi
+            sleep $((i * 5))
+          done
