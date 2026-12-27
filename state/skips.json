@@ -5975,7 +5975,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -10.58,
    "eval_7d_pct": null
   },
   {
@@ -8217,6 +8217,32 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798413106597,
+   "symbol": "USELESS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.11465,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798413106597,
+   "symbol": "MEY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02989,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
