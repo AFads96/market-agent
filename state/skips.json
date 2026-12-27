@@ -7984,6 +7984,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798384358046,
+   "symbol": "AIOT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05545,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798384358046,
+   "symbol": "INJ/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 5.116,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
