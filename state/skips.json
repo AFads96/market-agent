@@ -6562,7 +6562,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -20.53,
    "eval_7d_pct": null
   },
   {
@@ -6798,7 +6798,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.65,
    "eval_7d_pct": null
   },
   {
@@ -8112,6 +8112,33 @@
    "score": 0.4,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798398756647,
+   "symbol": "FOGO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.001208,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798398756647,
+   "symbol": "SAMSUNG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 135.97,
+   "score": -0.6,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
