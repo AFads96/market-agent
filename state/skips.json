@@ -6379,7 +6379,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.39,
    "eval_7d_pct": null
   },
   {
@@ -7421,6 +7421,33 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798334615544,
+   "symbol": "CNPY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03514,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798334615544,
+   "symbol": "INIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.24099,
+   "score": -0.7,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
