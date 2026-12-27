@@ -6536,7 +6536,7 @@
     "Smart money berlawanan",
     "harga sudah lari 3.6x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -15.5,
    "eval_7d_pct": null
   },
   {
@@ -7667,6 +7667,32 @@
    "market": "crypto",
    "price": 0.06661,
    "score": 0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798359126516,
+   "symbol": "EUL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.7198,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798359126516,
+   "symbol": "CATI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.04605,
+   "score": 0.0,
    "reasons": [
     "Smart money berlawanan"
    ],
