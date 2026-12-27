@@ -7451,6 +7451,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798337530582,
+   "symbol": "API3/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1574,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798337530582,
+   "symbol": "AT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05086,
+   "score": 0.3,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798337530582,
+   "symbol": "DOS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05628,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798337530582,
+   "symbol": "LIGHT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.2542,
+   "score": 0.3,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
