@@ -6733,7 +6733,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.8,
    "eval_7d_pct": null
   },
   {
@@ -8204,6 +8204,19 @@
    "score": -0.4,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798409478658,
+   "symbol": "BERT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.006818,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
