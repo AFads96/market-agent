@@ -6392,7 +6392,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.96,
    "eval_7d_pct": null
   },
   {
@@ -6470,7 +6470,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.73,
    "eval_7d_pct": null
   },
   {
@@ -7513,6 +7513,45 @@
    "score": 0.9,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798344704409,
+   "symbol": "MAGMA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.31991,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798344704409,
+   "symbol": "GMT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.004681,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798344704409,
+   "symbol": "BARD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08251,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
