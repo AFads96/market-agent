@@ -5871,7 +5871,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 8.38,
    "eval_7d_pct": null
   },
   {
@@ -7656,6 +7656,19 @@
    "score": -0.125,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798355534516,
+   "symbol": "STRK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06661,
+   "score": 0.5,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
