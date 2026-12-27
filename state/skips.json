@@ -7776,6 +7776,58 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798373504793,
+   "symbol": "DYM/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.008938,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798373504793,
+   "symbol": "TEL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.001207,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798373504793,
+   "symbol": "AFC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10091,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798373504793,
+   "symbol": "BTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 49974.6,
+   "score": -0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
