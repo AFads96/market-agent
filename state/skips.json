@@ -2458,7 +2458,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.49,
    "eval_7d_pct": null
   },
   {
@@ -3317,7 +3317,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.4,
    "eval_7d_pct": null
   },
   {
@@ -8178,6 +8178,32 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798405961661,
+   "symbol": "AFC/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.09733,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798405961661,
+   "symbol": "LAYER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03526,
+   "score": -0.4,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
