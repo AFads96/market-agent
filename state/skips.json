@@ -6668,7 +6668,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.71,
    "eval_7d_pct": null
   },
   {
@@ -7721,6 +7721,32 @@
    "score": 0.8,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798366299651,
+   "symbol": "CASHCAT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0538,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798366299651,
+   "symbol": "EUL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.7088,
+   "score": 0.125,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
