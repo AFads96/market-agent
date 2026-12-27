@@ -4190,7 +4190,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.27,
    "eval_7d_pct": null
   },
   {
@@ -8152,6 +8152,32 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798403651673,
+   "symbol": "LPT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.6797,
+   "score": 0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798403651673,
+   "symbol": "ZIL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.001121,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
