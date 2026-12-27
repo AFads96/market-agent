@@ -869,7 +869,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.06,
    "eval_7d_pct": null
   },
   {
@@ -7604,6 +7604,58 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: On-chain, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798351902587,
+   "symbol": "GTETH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1583.27,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798351902587,
+   "symbol": "GMT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.004303,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798351902587,
+   "symbol": "RECALL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01678,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798351902587,
+   "symbol": "RGLD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 332.8,
+   "score": -0.125,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
