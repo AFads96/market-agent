@@ -8142,6 +8142,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798402299043,
+   "symbol": "ANIME/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.002024,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
