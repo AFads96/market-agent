@@ -162,17 +162,36 @@ def walk(t: dict, bars: list[list], cfg: dict) -> list[dict]:
 
 
 # ---------- data harga ----------
-def fetch_bars(t: dict, cx=None) -> list[list]:
-    since = int(t["checked_ms"]) - TF_MS   # candle terakhir diproses ulang (bisa belum selesai saat itu)
-    if t["market"] == "crypto":
-        ex = None
+def _crypto_ohlcv(t: dict, cx, tf: str, **kw) -> list[list]:
+    """Candle dari exchange tempat sinyal dicatat. Jika exchange itu tidak bisa diakses lagi (mis. Binance
+    diblokir dari server GitHub), pindah PERMANEN ke exchange utama putaran ini bila pasangan yang sama ada."""
+    try:
         if cx is not None and cx.name == t.get("exchange"):
             ex = cx.ex
-        if ex is None:
+        else:
             import ccxt
             ex = getattr(ccxt, t["exchange"])({"enableRateLimit": True, "timeout": 20000})
             ex.load_markets()
-        return ex.fetch_ohlcv(t["data_symbol"], "15m", since=since, limit=1000) or []
+        return ex.fetch_ohlcv(t["data_symbol"], tf, **kw) or []
+    except Exception as e:
+        if cx is None or cx.name == t.get("exchange"):
+            raise
+        mk = getattr(cx.ex, "markets", None) or {}
+        sym = next((s for s in (t["data_symbol"], t["symbol"], t["symbol"] + ":USDT") if s in mk), None)
+        if sym is None:
+            raise
+        rows = cx.ex.fetch_ohlcv(sym, tf, **kw) or []
+        if rows:
+            log.warning("Pelacak %s: %s tidak bisa diakses (%s); pindah ke %s %s", t["symbol"], t.get("exchange"),
+                        str(e)[:60], cx.name, sym)
+            t["exchange"], t["data_symbol"] = cx.name, sym
+        return rows
+
+
+def fetch_bars(t: dict, cx=None) -> list[list]:
+    since = int(t["checked_ms"]) - TF_MS   # candle terakhir diproses ulang (bisa belum selesai saat itu)
+    if t["market"] == "crypto":
+        return _crypto_ohlcv(t, cx, "15m", since=since, limit=1000)
     import yfinance as yf
     days = max(2, min(59, int((time.time() * 1000 - since) / 86400000) + 2))
     df = yf.download(t["data_symbol"], period=f"{days}d", interval="15m", progress=False, auto_adjust=False)
@@ -397,12 +416,7 @@ def daily_df(t: dict, cx=None, days: int = 200):
     """OHLCV harian (index tanggal) untuk chart & ATR."""
     import pandas as pd
     if t["market"] == "crypto":
-        ex = cx.ex if (cx is not None and cx.name == t.get("exchange")) else None
-        if ex is None:
-            import ccxt
-            ex = getattr(ccxt, t["exchange"])({"enableRateLimit": True, "timeout": 20000})
-            ex.load_markets()
-        rows = ex.fetch_ohlcv(t["data_symbol"], "1d", limit=min(days, 300)) or []
+        rows = _crypto_ohlcv(t, cx, "1d", limit=min(days, 300))
         df = pd.DataFrame(rows, columns=["ts", "Open", "High", "Low", "Close", "Volume"])
         df.index = pd.to_datetime(df["ts"], unit="ms")
         df = df.drop(columns="ts")
