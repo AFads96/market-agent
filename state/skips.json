@@ -10032,6 +10032,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798485152044,
+   "symbol": "BAND/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1326,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
