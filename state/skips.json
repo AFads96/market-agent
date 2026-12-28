@@ -1599,7 +1599,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.43,
    "eval_7d_pct": null
   },
   {
@@ -7696,7 +7696,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.65,
    "eval_7d_pct": null
   },
   {
@@ -9664,6 +9664,71 @@
    "score": 0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798445611344,
+   "symbol": "TMPO",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 208.0,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798445611344,
+   "symbol": "VKTR",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 206.0,
+   "score": 1.0,
+   "reasons": [
+    "skor/kelas belum cukup"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798445611344,
+   "symbol": "AIOT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06415,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798445611344,
+   "symbol": "CATI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.04483,
+   "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798445611344,
+   "symbol": "INIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.24486,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
