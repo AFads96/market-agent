@@ -830,7 +830,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.07,
    "eval_7d_pct": null
   },
   {
@@ -1168,7 +1168,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.74,
    "eval_7d_pct": null
   },
   {
@@ -10120,6 +10120,19 @@
    "score": -0.727,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798495975824,
+   "symbol": "LONGXIA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01298,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
