@@ -9993,6 +9993,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798477983447,
+   "symbol": "CTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07793,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798477983447,
+   "symbol": "FOGO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.001309,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
