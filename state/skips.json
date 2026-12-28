@@ -3930,7 +3930,7 @@
    "reasons": [
     "harga sudah lari 3.5x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 31.55,
    "eval_7d_pct": null
   },
   {
@@ -10133,6 +10133,19 @@
    "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798499573531,
+   "symbol": "GNOT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02927,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
