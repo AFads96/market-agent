@@ -4203,7 +4203,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -5.51,
    "eval_7d_pct": null
   },
   {
@@ -9729,6 +9729,85 @@
    "score": 0.9,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "INTP",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 5850.0,
+   "score": -0.091,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "RITUAL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02521,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "PIPPIN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01038,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "ICNT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.24126,
+   "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "APE/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04703,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798449155721,
+   "symbol": "HYUNDAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 231.46,
+   "score": -0.3,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
