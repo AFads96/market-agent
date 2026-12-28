@@ -8520,6 +8520,47 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798419311985,
+   "symbol": "KORU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 6.42,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798419311985,
+   "symbol": "RIVER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.3421,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798419311985,
+   "symbol": "SOXL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 37.84,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan",
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
