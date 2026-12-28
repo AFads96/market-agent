@@ -6262,7 +6262,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 8.44,
    "eval_7d_pct": null
   },
   {
@@ -7839,7 +7839,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.62,
    "eval_7d_pct": null
   },
   {
@@ -9899,6 +9899,32 @@
    "score": 0.875,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798467177565,
+   "symbol": "MUU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 12.277,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798467177565,
+   "symbol": "SWARM/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02791,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
