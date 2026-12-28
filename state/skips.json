@@ -3096,7 +3096,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.22,
    "eval_7d_pct": null
   },
   {
@@ -8126,7 +8126,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -10.18,
    "eval_7d_pct": null
   },
   {
@@ -8140,7 +8140,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.14,
    "eval_7d_pct": null
   },
   {
@@ -10042,6 +10042,58 @@
    "score": -0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798488714720,
+   "symbol": "UVXY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 15.77,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798488714720,
+   "symbol": "BTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 48722.5,
+   "score": -0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798488714720,
+   "symbol": "ETH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1554.88,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798488714720,
+   "symbol": "VVV/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 36.55,
+   "score": 1.0,
+   "reasons": [
+    "harga sudah lari 3.0x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
