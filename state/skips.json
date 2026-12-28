@@ -8179,7 +8179,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -15.52,
    "eval_7d_pct": null
   },
   {
@@ -10094,6 +10094,32 @@
    "score": 1.0,
    "reasons": [
     "harga sudah lari 3.0x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798492356290,
+   "symbol": "ASML",
+   "direction": "bullish",
+   "market": "us",
+   "price": 1402.11,
+   "score": 0.182,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798492356290,
+   "symbol": "EMAS (XAU)",
+   "direction": "bullish",
+   "market": "commodity",
+   "price": 3606.6,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
