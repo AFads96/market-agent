@@ -7917,7 +7917,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 25.04,
    "eval_7d_pct": null
   },
   {
@@ -10016,6 +10016,19 @@
    "score": -0.2,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798481583345,
+   "symbol": "HUMA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.005553,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
