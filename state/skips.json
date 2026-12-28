@@ -3982,7 +3982,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 41.17,
    "eval_7d_pct": null
   },
   {
@@ -5051,7 +5051,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 41.5,
    "eval_7d_pct": null
   },
   {
@@ -7292,7 +7292,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.0,
    "eval_7d_pct": null
   },
   {
@@ -7774,7 +7774,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -37.18,
    "eval_7d_pct": null
   },
   {
@@ -7826,7 +7826,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.57,
    "eval_7d_pct": null
   },
   {
@@ -9834,6 +9834,32 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798459911438,
+   "symbol": "NMR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 7.468,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798459911438,
+   "symbol": "ALIGN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.00248,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
