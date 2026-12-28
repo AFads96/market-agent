@@ -4216,7 +4216,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -23.82,
    "eval_7d_pct": null
   },
   {
@@ -4619,7 +4619,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.67,
    "eval_7d_pct": null
   },
   {
@@ -6549,7 +6549,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.86,
    "eval_7d_pct": null
   },
   {
@@ -9808,6 +9808,19 @@
    "score": -0.3,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798452765659,
+   "symbol": "XUSAR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 6.643,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
