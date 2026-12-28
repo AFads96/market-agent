@@ -947,7 +947,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 14.88,
    "eval_7d_pct": null
   },
   {
@@ -1339,7 +1339,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 13.59,
    "eval_7d_pct": null
   },
   {
@@ -2797,7 +2797,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.72,
    "eval_7d_pct": null
   },
   {
@@ -9482,6 +9482,71 @@
    "score": 0.6,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798441969520,
+   "symbol": "TRUST/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.09787,
+   "score": 0.5,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798441969520,
+   "symbol": "MINIMAX/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 29.6,
+   "score": -0.1,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798441969520,
+   "symbol": "PUMP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.003031,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798441969520,
+   "symbol": "ELSA/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.09135,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798441969520,
+   "symbol": "ZRO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.5473,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
