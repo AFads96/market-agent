@@ -7553,7 +7553,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.46,
    "eval_7d_pct": null
   },
   {
@@ -9821,6 +9821,19 @@
    "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798456332022,
+   "symbol": "MEY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02785,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
