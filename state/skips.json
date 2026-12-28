@@ -1755,7 +1755,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.57,
    "eval_7d_pct": null
   },
   {
@@ -3864,7 +3864,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -3.72,
    "eval_7d_pct": null
   },
   {
@@ -9274,6 +9274,71 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798434788831,
+   "symbol": "BSDE",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 378.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798434788831,
+   "symbol": "INKP",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 5825.0,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798434788831,
+   "symbol": "TKIM",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 4680.0,
+   "score": 0.818,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798434788831,
+   "symbol": "EGLD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 2.52,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798434788831,
+   "symbol": "FOXSY/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0019849,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
