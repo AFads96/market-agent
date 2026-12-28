@@ -4229,7 +4229,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.74,
    "eval_7d_pct": null
   },
   {
@@ -4999,7 +4999,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.03,
    "eval_7d_pct": null
   },
   {
@@ -5012,7 +5012,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.43,
    "eval_7d_pct": null
   },
   {
@@ -9339,6 +9339,149 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "GOTO",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 24.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "DEWA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 226.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "ZHIPU/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 52.45,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "ZHIPUG/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 52.33,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "LMWR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.005302,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "FET/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.07548,
+   "score": 0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "KSTR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 17.393,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "SKHYNIX/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 852.1,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "UNITREE/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 103.66,
+   "score": -0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "BANK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01434,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798438413637,
+   "symbol": "APP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 499.25,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
