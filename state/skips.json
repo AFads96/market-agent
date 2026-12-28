@@ -9863,6 +9863,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798463522983,
+   "symbol": "CRM",
+   "direction": "bearish",
+   "market": "us",
+   "price": 156.67,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798463522983,
+   "symbol": "ARC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03087,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798463522983,
+   "symbol": "AMCLUB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 2.85,
+   "score": 0.875,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
