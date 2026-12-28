@@ -1651,7 +1651,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.67,
    "eval_7d_pct": null
   },
   {
@@ -1664,7 +1664,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.0,
    "eval_7d_pct": null
   },
   {
@@ -1976,7 +1976,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.0,
    "eval_7d_pct": null
   },
   {
@@ -2888,7 +2888,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 20.61,
    "eval_7d_pct": null
   },
   {
@@ -3278,7 +3278,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.69,
    "eval_7d_pct": null
   },
   {
@@ -4684,7 +4684,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.26,
    "eval_7d_pct": null
   },
   {
@@ -4892,7 +4892,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 9.68,
    "eval_7d_pct": null
   },
   {
@@ -7527,7 +7527,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 48.04,
    "eval_7d_pct": null
   },
   {
@@ -9131,6 +9131,149 @@
    "score": 0.5,
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "BNBR",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 38.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "PACK",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 246.0,
+   "score": -0.727,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "TRIN",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 120.0,
+   "score": 0.818,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "AMMN",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 3560.0,
+   "score": 0.364,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "GPRO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.7817,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 4.1x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "SKYAI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08987,
+   "score": 0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "XPT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1383.4,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "FF/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03367,
+   "score": -0.625,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "CYPH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 12.3683,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "XIAOMI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 3.076,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798431144447,
+   "symbol": "MINIMAXG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 32.3,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
