@@ -948,7 +948,7 @@
     "funding terlalu ramai"
    ],
    "eval_24h_pct": 14.88,
-   "eval_7d_pct": null
+   "eval_7d_pct": -14.1
   },
   {
    "ts_ms": 1797977641399,
@@ -12411,6 +12411,19 @@
    "score": 0.875,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798585942909,
+   "symbol": "BTC/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 48134.2,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
