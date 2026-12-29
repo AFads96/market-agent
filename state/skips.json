@@ -831,7 +831,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": -8.07,
-   "eval_7d_pct": null
+   "eval_7d_pct": -9.92
   },
   {
    "ts_ms": 1797974069478,
@@ -857,7 +857,7 @@
     "harga sudah lari 3.8x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
    "eval_24h_pct": 8.87,
-   "eval_7d_pct": null
+   "eval_7d_pct": 47.94
   },
   {
    "ts_ms": 1797974069478,
@@ -10121,7 +10121,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.4,
    "eval_7d_pct": null
   },
   {
@@ -10134,7 +10134,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.0,
    "eval_7d_pct": null
   },
   {
@@ -12372,6 +12372,45 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798582401288,
+   "symbol": "CRML/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 4.2211,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 3.9x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798582401288,
+   "symbol": "TRUST/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.07425,
+   "score": -0.4,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798582401288,
+   "symbol": "RIRDM/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 48.46,
+   "score": 0.875,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
