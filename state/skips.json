@@ -778,7 +778,7 @@
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
    "eval_24h_pct": -0.4,
-   "eval_7d_pct": null
+   "eval_7d_pct": 1.33
   },
   {
    "ts_ms": 1797966434602,
@@ -4346,7 +4346,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.07,
    "eval_7d_pct": null
   },
   {
@@ -12294,6 +12294,32 @@
    "score": -0.091,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798571524611,
+   "symbol": "HYPE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 63.784,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798571524611,
+   "symbol": "LIT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 2.1919,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
