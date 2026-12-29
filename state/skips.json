@@ -12349,6 +12349,32 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798578726413,
+   "symbol": "AVNT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.04631,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798578726413,
+   "symbol": "BOME/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0004454,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
