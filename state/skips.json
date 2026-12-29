@@ -37,7 +37,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": -0.61,
-   "eval_7d_pct": null
+   "eval_7d_pct": 4.2
   },
   {
    "ts_ms": 1797952463086,
@@ -154,7 +154,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 1.27,
-   "eval_7d_pct": null
+   "eval_7d_pct": -0.62
   },
   {
    "ts_ms": 1797952463086,
@@ -167,7 +167,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": -0.92,
-   "eval_7d_pct": null
+   "eval_7d_pct": -77.11
   },
   {
    "ts_ms": 1797952463086,
@@ -206,7 +206,7 @@
     "funding terlalu ramai"
    ],
    "eval_24h_pct": 28.35,
-   "eval_7d_pct": null
+   "eval_7d_pct": 38.96
   },
   {
    "ts_ms": 1797952463086,
@@ -232,7 +232,7 @@
     "funding terlalu ramai"
    ],
    "eval_24h_pct": 29.8,
-   "eval_7d_pct": null
+   "eval_7d_pct": 64.26
   },
   {
    "ts_ms": 1797952463086,
@@ -271,7 +271,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": -3.14,
-   "eval_7d_pct": null
+   "eval_7d_pct": 56.86
   },
   {
    "ts_ms": 1797952463086,
@@ -349,7 +349,7 @@
     "pilar belum cukup: Rezim, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": -2.68,
-   "eval_7d_pct": null
+   "eval_7d_pct": -5.81
   },
   {
    "ts_ms": 1797952463086,
@@ -570,7 +570,7 @@
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": 2.2,
-   "eval_7d_pct": null
+   "eval_7d_pct": 4.81
   },
   {
    "ts_ms": 1797952463086,
@@ -596,7 +596,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 36.74,
-   "eval_7d_pct": null
+   "eval_7d_pct": 82.5
   },
   {
    "ts_ms": 1797952463086,
@@ -8061,7 +8061,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 18.29,
    "eval_7d_pct": null
   },
   {
@@ -8545,7 +8545,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 16.76,
    "eval_7d_pct": null
   },
   {
@@ -9952,7 +9952,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.38,
    "eval_7d_pct": null
   },
   {
@@ -9978,7 +9978,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.97,
    "eval_7d_pct": null
   },
   {
@@ -12229,6 +12229,19 @@
    "score": -0.625,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798560742355,
+   "symbol": "RIVER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.567,
+   "score": -0.1,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
