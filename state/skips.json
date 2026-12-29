@@ -595,7 +595,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 36.74,
    "eval_7d_pct": null
   },
   {
@@ -3656,7 +3656,7 @@
     "Smart money berlawanan",
     "harga sudah lari 4.1x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -21.9,
    "eval_7d_pct": null
   },
   {
@@ -8910,7 +8910,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.41,
    "eval_7d_pct": null
   },
   {
@@ -9145,7 +9145,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.26,
    "eval_7d_pct": null
   },
   {
@@ -9613,7 +9613,7 @@
    "reasons": [
     "harga sudah lari 6.0x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 65.35,
    "eval_7d_pct": null
   },
   {
@@ -11722,6 +11722,136 @@
    "score": 0.7,
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "ADRO",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 2250.0,
+   "score": 0.364,
+   "reasons": [
+    "pilar belum cukup: Tren, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "FILM",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 300.0,
+   "score": 0.909,
+   "reasons": [
+    "pilar belum cukup: Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "CLO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05743,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 9.5x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "INIT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.23768,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "DIA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.171,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "SWARM/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02661,
+   "score": 0.625,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "CRO/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.03107,
+   "score": 0.2,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "KORU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 6.376,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "PIPPIN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.009668,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798531992879,
+   "symbol": "YFI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1413.0,
+   "score": 0.3,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
