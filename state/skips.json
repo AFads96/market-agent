@@ -388,7 +388,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": -5.53,
-   "eval_7d_pct": null
+   "eval_7d_pct": 8.83
   },
   {
    "ts_ms": 1797952463086,
@@ -12242,6 +12242,45 @@
    "score": -0.1,
    "reasons": [
     "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798564281763,
+   "symbol": "CETUS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0164,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798564281763,
+   "symbol": "FHE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.02467,
+   "score": 0.875,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798564281763,
+   "symbol": "ETH/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1544.14,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
