@@ -1833,7 +1833,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.51,
    "eval_7d_pct": null
   },
   {
@@ -3486,7 +3486,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.67,
    "eval_7d_pct": null
   },
   {
@@ -8585,7 +8585,7 @@
    "reasons": [
     "pilar belum cukup: Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 2.52,
    "eval_7d_pct": null
   },
   {
@@ -11032,6 +11032,110 @@
    "score": 0.75,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "BBRI",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 3010.0,
+   "score": -0.273,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "ASII",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 5625.0,
+   "score": -0.091,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "BMRI",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 3980.0,
+   "score": -0.091,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "ISAT",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 1385.0,
+   "score": 0.909,
+   "reasons": [
+    "pilar belum cukup: Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "UNVR",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 1395.0,
+   "score": -0.636,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "AADI",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 8800.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "BNBR",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 38.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510942050,
+   "symbol": "MAGMA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.98436,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 6.4x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
