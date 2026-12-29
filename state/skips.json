@@ -63,7 +63,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": -0.16,
-   "eval_7d_pct": null
+   "eval_7d_pct": -6.33
   },
   {
    "ts_ms": 1797952463086,
@@ -2901,7 +2901,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -6.18,
    "eval_7d_pct": null
   },
   {
@@ -12281,6 +12281,19 @@
    "score": 0.6,
    "reasons": [
     "pilar belum cukup: On-chain, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798569911098,
+   "symbol": "MU",
+   "direction": "bearish",
+   "market": "us",
+   "price": 716.31,
+   "score": -0.091,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
