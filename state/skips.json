@@ -4385,7 +4385,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.98,
    "eval_7d_pct": null
   },
   {
@@ -9782,7 +9782,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -62.42,
    "eval_7d_pct": null
   },
   {
@@ -11928,6 +11928,45 @@
    "market": "crypto",
    "price": 2.531,
    "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798539126934,
+   "symbol": "COAI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.1439,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798539126934,
+   "symbol": "SPK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01548,
+   "score": 0.4,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798539126934,
+   "symbol": "SKDD/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 7.64,
+   "score": 0.1,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
