@@ -4476,7 +4476,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.63,
    "eval_7d_pct": null
   },
   {
@@ -5585,7 +5585,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.05,
    "eval_7d_pct": null
   },
   {
@@ -8034,7 +8034,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.63,
    "eval_7d_pct": null
   },
   {
@@ -8780,7 +8780,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.14,
    "eval_7d_pct": null
   },
   {
@@ -8793,7 +8793,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.33,
    "eval_7d_pct": null
   },
   {
@@ -8819,7 +8819,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.24,
    "eval_7d_pct": null
   },
   {
@@ -8858,7 +8858,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.87,
    "eval_7d_pct": null
   },
   {
@@ -8884,7 +8884,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.81,
    "eval_7d_pct": null
   },
   {
@@ -10915,6 +10915,123 @@
    "score": -0.5,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "TOBA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 348.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "AKRA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 1220.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "OL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00244,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "AXIS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07754,
+   "score": 0.5,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "CYPH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 13.7212,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "IRYS/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01273,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "MET/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.1586,
+   "score": 0.0,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "NVDL/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 11.382,
+   "score": 0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798510423841,
+   "symbol": "USDG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1.0012,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
