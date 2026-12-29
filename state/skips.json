@@ -1911,7 +1911,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.2,
    "eval_7d_pct": null
   },
   {
@@ -4099,7 +4099,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.68,
    "eval_7d_pct": null
   },
   {
@@ -9158,7 +9158,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.94,
    "eval_7d_pct": null
   },
   {
@@ -9184,7 +9184,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 6.18,
    "eval_7d_pct": null
   },
   {
@@ -9197,7 +9197,7 @@
    "reasons": [
     "harga sudah lari 4.1x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 14.34,
    "eval_7d_pct": null
   },
   {
@@ -9210,7 +9210,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -44.31,
    "eval_7d_pct": null
   },
   {
@@ -9249,7 +9249,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 12.95,
    "eval_7d_pct": null
   },
   {
@@ -9262,7 +9262,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.88,
    "eval_7d_pct": null
   },
   {
@@ -11342,6 +11342,150 @@
    "market": "crypto",
    "price": 330.71,
    "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "ENRG",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 560.0,
+   "score": 0.636,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "PTBA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 2700.0,
+   "score": 0.273,
+   "reasons": [
+    "harga sudah lari 3.1x ATR di bawah MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "BRMS",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 212.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "TMF/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 27.23,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "TRUST/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10984,
+   "score": 0.5,
+   "reasons": [
+    "funding terlalu ramai"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "BANK/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.019762,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan",
+    "harga sudah lari 3.8x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "CTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08015,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "ZHIPUG/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 52.75,
+   "score": 0.0,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "GPRO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.8938,
+   "score": 0.5,
+   "reasons": [
+    "harga sudah lari 4.6x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "KSTR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 17.607,
+   "score": 0.6,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798517624479,
+   "symbol": "RE/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.13773,
+   "score": -0.4,
    "reasons": [
     "Smart money berlawanan"
    ],
