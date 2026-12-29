@@ -6444,7 +6444,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.04,
    "eval_7d_pct": null
   },
   {
@@ -12058,6 +12058,71 @@
    "market": "crypto",
    "price": 0.010173,
    "score": -0.25,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798549937974,
+   "symbol": "AIOT/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.05061,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: Tren, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798549937974,
+   "symbol": "GRASS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.3335,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798549937974,
+   "symbol": "FLR/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.003753,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798549937974,
+   "symbol": "KSM/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1.989,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798549937974,
+   "symbol": "MMT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.1494,
+   "score": 0.1,
    "reasons": [
     "Smart money berlawanan"
    ],
