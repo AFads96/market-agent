@@ -7865,7 +7865,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -4.32,
    "eval_7d_pct": null
   },
   {
@@ -8871,7 +8871,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.6,
    "eval_7d_pct": null
   },
   {
@@ -9171,7 +9171,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.17,
    "eval_7d_pct": null
   },
   {
@@ -11488,6 +11488,71 @@
    "score": -0.4,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798521200979,
+   "symbol": "IDEA",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 610.0,
+   "score": 0.273,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798521200979,
+   "symbol": "MDKA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 1680.0,
+   "score": 0.636,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798521200979,
+   "symbol": "TRIN",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 115.0,
+   "score": 0.818,
+   "reasons": [
+    "pilar belum cukup: Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798521200979,
+   "symbol": "ICNT/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.40812,
+   "score": 0.75,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798521200979,
+   "symbol": "XDP/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.011125,
+   "score": 0.3,
+   "reasons": [
+    "funding terlalu ramai"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
