@@ -375,7 +375,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": -10.49,
-   "eval_7d_pct": null
+   "eval_7d_pct": -22.69
   },
   {
    "ts_ms": 1797952463086,
@@ -6288,7 +6288,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -13.63,
    "eval_7d_pct": null
   },
   {
@@ -10069,7 +10069,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.58,
    "eval_7d_pct": null
   },
   {
@@ -10082,7 +10082,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.34,
    "eval_7d_pct": null
   },
   {
@@ -12320,6 +12320,32 @@
    "score": 0.2,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798575125214,
+   "symbol": "YB/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05792,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798575125214,
+   "symbol": "POWER/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.11688,
+   "score": -0.25,
+   "reasons": [
+    "pilar belum cukup: Tren, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
