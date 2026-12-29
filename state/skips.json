@@ -8728,7 +8728,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -0.08,
    "eval_7d_pct": null
   },
   {
@@ -8845,7 +8845,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -1.22,
    "eval_7d_pct": null
   },
   {
@@ -11969,6 +11969,19 @@
    "score": 0.1,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798541135749,
+   "symbol": "SAMSUNG/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 134.83,
+   "score": -0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
