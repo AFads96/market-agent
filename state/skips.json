@@ -5676,7 +5676,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 5.11,
    "eval_7d_pct": null
   },
   {
@@ -9470,7 +9470,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 81.07,
    "eval_7d_pct": null
   },
   {
@@ -11657,6 +11657,71 @@
    "score": -0.3,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798528420270,
+   "symbol": "FOLK",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 71.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798528420270,
+   "symbol": "MBMA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 360.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798528420270,
+   "symbol": "CATI/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.04314,
+   "score": -0.375,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798528420270,
+   "symbol": "CC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08829,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798528420270,
+   "symbol": "XIAOMI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 3.086,
+   "score": 0.7,
+   "reasons": [
+    "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
