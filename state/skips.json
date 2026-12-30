@@ -14342,6 +14342,45 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798646472049,
+   "symbol": "PANW",
+   "direction": "bullish",
+   "market": "us",
+   "price": 534.63,
+   "score": 0.455,
+   "reasons": [
+    "harga sudah lari 3.0x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798646472049,
+   "symbol": "RS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 40.89,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 3.9x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798646472049,
+   "symbol": "NET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 425.55,
+   "score": 0.9,
+   "reasons": [
+    "harga sudah lari 3.1x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
