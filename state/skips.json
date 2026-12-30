@@ -9106,7 +9106,7 @@
     "Smart money berlawanan",
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -8.99,
    "eval_7d_pct": null
   },
   {
@@ -11879,7 +11879,7 @@
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 30.38,
    "eval_7d_pct": null
   },
   {
@@ -14130,6 +14130,58 @@
    "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798625457431,
+   "symbol": "ACU/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.0925,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798625457431,
+   "symbol": "AIO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.027,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798625457431,
+   "symbol": "ARKM/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06011,
+   "score": 0.1,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798625457431,
+   "symbol": "MAGIC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.08023,
+   "score": 0.8,
+   "reasons": [
+    "pilar belum cukup: Rezim, Katalis, Timing"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
