@@ -14289,6 +14289,59 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798643517319,
+   "symbol": "CRWD",
+   "direction": "bullish",
+   "market": "us",
+   "price": 275.725,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798643517319,
+   "symbol": "RED/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.12409,
+   "score": -0.125,
+   "reasons": [
+    "Smart money berlawanan",
+    "harga sudah lari 3.7x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798643517319,
+   "symbol": "KGEN/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07485,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798643517319,
+   "symbol": "SUPER/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.10193,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }
