@@ -518,7 +518,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": 7.42,
-   "eval_7d_pct": null
+   "eval_7d_pct": 10.5
   },
   {
    "ts_ms": 1797952463086,
@@ -2472,7 +2472,7 @@
     "pilar belum cukup: On-chain, Katalis, Timing"
    ],
    "eval_24h_pct": -9.14,
-   "eval_7d_pct": null
+   "eval_7d_pct": -12.27
   },
   {
    "ts_ms": 1798017225068,
@@ -2577,7 +2577,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 14.73,
-   "eval_7d_pct": null
+   "eval_7d_pct": 28.9
   },
   {
    "ts_ms": 1798024419498,
@@ -2590,7 +2590,7 @@
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": 7.94,
-   "eval_7d_pct": null
+   "eval_7d_pct": -9.81
   },
   {
    "ts_ms": 1798024419498,
@@ -8806,7 +8806,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.15,
    "eval_7d_pct": null
   },
   {
@@ -10864,7 +10864,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -11.24,
    "eval_7d_pct": null
   },
   {
@@ -11801,7 +11801,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -7.1,
    "eval_7d_pct": null
   },
   {
@@ -14219,6 +14219,45 @@
    "market": "crypto",
    "price": 0.01373,
    "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798632665938,
+   "symbol": "ETH/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 1581.78,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798632665938,
+   "symbol": "SWARM/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.0285,
+   "score": 0.375,
+   "reasons": [
+    "pilar belum cukup: On-chain, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798632665938,
+   "symbol": "DOS/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.05821,
+   "score": -0.3,
    "reasons": [
     "Smart money berlawanan"
    ],
