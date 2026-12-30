@@ -6993,7 +6993,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.67,
    "eval_7d_pct": null
   },
   {
@@ -14378,6 +14378,19 @@
    "score": 0.9,
    "reasons": [
     "harga sudah lari 3.1x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798647065432,
+   "symbol": "BERA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.07123,
+   "score": 0.0,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
