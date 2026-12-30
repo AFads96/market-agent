@@ -505,7 +505,7 @@
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
    "eval_24h_pct": -15.69,
-   "eval_7d_pct": null
+   "eval_7d_pct": -37.69
   },
   {
    "ts_ms": 1797952463086,
@@ -1834,7 +1834,7 @@
     "pilar belum cukup: Tren, Rezim"
    ],
    "eval_24h_pct": 0.51,
-   "eval_7d_pct": null
+   "eval_7d_pct": 1.77
   },
   {
    "ts_ms": 1797995631766,
@@ -1885,8 +1885,8 @@
    "reasons": [
     "pilar belum cukup: Tren, Aliran uang, Katalis"
    ],
-   "eval_24h_pct": null,
-   "eval_7d_pct": null
+   "eval_24h_pct": -3.23,
+   "eval_7d_pct": -3.23
   },
   {
    "ts_ms": 1797995631766,
@@ -7969,7 +7969,7 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.86,
    "eval_7d_pct": null
   },
   {
@@ -9040,7 +9040,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 7.43,
    "eval_7d_pct": null
   },
   {
@@ -11202,7 +11202,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 4.6,
    "eval_7d_pct": null
   },
   {
@@ -11306,7 +11306,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -2.77,
    "eval_7d_pct": null
   },
   {
@@ -11319,7 +11319,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 16.11,
    "eval_7d_pct": null
   },
   {
@@ -11437,7 +11437,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -17.03,
    "eval_7d_pct": null
   },
   {
@@ -11463,7 +11463,7 @@
    "reasons": [
     "harga sudah lari 4.6x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.6,
    "eval_7d_pct": null
   },
   {
@@ -11554,7 +11554,7 @@
    "reasons": [
     "funding terlalu ramai"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -9.92,
    "eval_7d_pct": null
   },
   {
@@ -13686,6 +13686,110 @@
    "score": 0.125,
    "reasons": [
     "pilar belum cukup: Tren, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "SINI",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 9900.0,
+   "score": -0.455,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "LSIP",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 1440.0,
+   "score": 0.545,
+   "reasons": [
+    "pilar belum cukup: Tren, Katalis, Kekuatan relatif"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "BANANA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 6.164,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 7.0x ATR di atas MA20 (maks 3x), tunggu pullback"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "GIGADEV/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 26.2,
+   "score": 0.9,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "KONET/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.00632,
+   "score": -0.5,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "ROBO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.002837,
+   "score": 0.2,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "KMNO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01861,
+   "score": -0.3,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798607613236,
+   "symbol": "XDP/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.012229,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
