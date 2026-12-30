@@ -2498,7 +2498,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 1.01,
-   "eval_7d_pct": null
+   "eval_7d_pct": 5.43
   },
   {
    "ts_ms": 1798020795061,
@@ -9652,7 +9652,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Kekuatan relatif, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": -12.36,
    "eval_7d_pct": null
   },
   {
@@ -14182,6 +14182,45 @@
    "score": 0.8,
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798629052279,
+   "symbol": "BTC/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 48746.7,
+   "score": -0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798629052279,
+   "symbol": "XDC/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.02315,
+   "score": 0.875,
+   "reasons": [
+    "pilar belum cukup: Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798629052279,
+   "symbol": "BIO/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.01373,
+   "score": -0.2,
+   "reasons": [
+    "Smart money berlawanan"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
