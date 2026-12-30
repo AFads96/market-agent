@@ -1872,8 +1872,8 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
-   "eval_7d_pct": null
+   "eval_24h_pct": 1.42,
+   "eval_7d_pct": 1.42
   },
   {
    "ts_ms": 1797995631766,
@@ -2199,7 +2199,7 @@
     "harga sudah lari 3.7x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
    "eval_24h_pct": 32.82,
-   "eval_7d_pct": null
+   "eval_7d_pct": 134.71
   },
   {
    "ts_ms": 1798010012750,
@@ -2251,7 +2251,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 1.68,
-   "eval_7d_pct": null
+   "eval_7d_pct": 11.45
   },
   {
    "ts_ms": 1798014100685,
@@ -2329,7 +2329,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": -2.14,
-   "eval_7d_pct": null
+   "eval_7d_pct": -33.82
   },
   {
    "ts_ms": 1798014100685,
@@ -2342,7 +2342,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": 2.13,
-   "eval_7d_pct": null
+   "eval_7d_pct": -21.41
   },
   {
    "ts_ms": 1798014100685,
@@ -11749,7 +11749,7 @@
    "reasons": [
     "pilar belum cukup: Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 6.67,
    "eval_7d_pct": null
   },
   {
@@ -11762,7 +11762,7 @@
    "reasons": [
     "harga sudah lari 9.5x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 20.96,
    "eval_7d_pct": null
   },
   {
@@ -14102,6 +14102,32 @@
    "market": "crypto",
    "price": 0.03496,
    "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798621929816,
+   "symbol": "JSMR",
+   "direction": "bullish",
+   "market": "idx",
+   "price": 2850.0,
+   "score": -0.091,
+   "reasons": [
+    "pilar belum cukup: Tren, Aliran uang, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798621929816,
+   "symbol": "PRL/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.06383,
+   "score": 0.0,
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
