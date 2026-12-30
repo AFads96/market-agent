@@ -699,8 +699,8 @@
    "reasons": [
     "pilar belum cukup: On-chain, Katalis"
    ],
-   "eval_24h_pct": null,
-   "eval_7d_pct": null
+   "eval_24h_pct": -23.49,
+   "eval_7d_pct": -23.49
   },
   {
    "ts_ms": 1797959629493,
@@ -1548,7 +1548,7 @@
     "pilar belum cukup: Aliran uang, Timing"
    ],
    "eval_24h_pct": -0.0,
-   "eval_7d_pct": null
+   "eval_7d_pct": 5.38
   },
   {
    "ts_ms": 1797988506384,
@@ -9600,7 +9600,7 @@
    "reasons": [
     "pilar belum cukup: Aliran uang, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 0.81,
    "eval_7d_pct": null
   },
   {
@@ -14078,6 +14078,32 @@
    "score": -0.2,
    "reasons": [
     "pilar belum cukup: Tren, On-chain, Rezim"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798618365899,
+   "symbol": "DSSA",
+   "direction": "bearish",
+   "market": "idx",
+   "price": 492.0,
+   "score": 0.727,
+   "reasons": [
+    "pilar belum cukup: Aliran uang, Timing"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798618365899,
+   "symbol": "ZAMA/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.03496,
+   "score": 0.3,
+   "reasons": [
+    "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
