@@ -479,7 +479,7 @@
     "pilar belum cukup: On-chain, Rezim, Katalis"
    ],
    "eval_24h_pct": 21.86,
-   "eval_7d_pct": null
+   "eval_7d_pct": 113.79
   },
   {
    "ts_ms": 1797952463086,
@@ -5702,7 +5702,7 @@
    "reasons": [
     "harga sudah lari 8.8x ATR di atas MA20 (maks 3.5x), tunggu pullback"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 13.65,
    "eval_7d_pct": null
   },
   {
@@ -6941,7 +6941,7 @@
    "reasons": [
     "Smart money berlawanan"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 16.14,
    "eval_7d_pct": null
   },
   {
@@ -11593,7 +11593,7 @@
    "reasons": [
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 3.19,
    "eval_7d_pct": null
   },
   {
@@ -14260,6 +14260,32 @@
    "score": -0.3,
    "reasons": [
     "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798639858594,
+   "symbol": "COW/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.13303,
+   "score": -0.125,
+   "reasons": [
+    "Smart money berlawanan"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798639858594,
+   "symbol": "VR/USDT",
+   "direction": "bullish",
+   "market": "crypto",
+   "price": 0.003921,
+   "score": 0.75,
+   "reasons": [
+    "harga sudah lari 5.2x ATR di atas MA20 (maks 3x), tunggu pullback"
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
