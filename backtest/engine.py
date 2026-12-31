@@ -224,7 +224,8 @@ def _run(o, h, l, c, atr, i, side, e, sl0, risk, kind, tstop):
     best = e
     be = False
     lvl = lambda k: e + side * k * risk
-    tps = {"live": [(1, 1 / 3), (2, 1 / 3), (3, 1 / 3)], "hybrid": [(2, 1 / 3)], "trail": []}[kind]
+    tps = {"live": [(1, 1 / 3), (2, 1 / 3), (3, 1 / 3)], "hybrid": [(2, 1 / 3)], "trail": [], "v3": [(1, 1 / 3)]}[kind]
+    k_trail = 4.0 if kind == "v3" else 3.0
     max_bars = 90 if kind == "live" else 120
     for j in range(i + 1, min(n, i + 1 + max_bars)):
         # 1) SL (gap: isi di harga buka)
@@ -250,11 +251,11 @@ def _run(o, h, l, c, atr, i, side, e, sl0, risk, kind, tstop):
                 break
         # 3) trailing / break-even
         best = max(best, c[j]) if side > 0 else min(best, c[j])
-        if kind in ("trail", "hybrid"):
+        if kind in ("trail", "hybrid", "v3"):
             if not be and side * (best - e) >= risk:
                 be = True
                 sl = max(sl, e) if side > 0 else min(sl, e)
-            trail = best - side * 3.0 * atr[i]   # ATR saat masuk (sama dengan pelacak live)
+            trail = best - side * k_trail * atr[i]   # ATR saat masuk (sama dengan pelacak live)
             sl = max(sl, trail) if side > 0 else min(sl, trail)
         # 4) time stop (hanya exit live, jika belum ada TP)
         if kind == "live" and tp_hit == 0 and j - i >= tstop:

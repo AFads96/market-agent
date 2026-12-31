@@ -25,7 +25,7 @@ log = logging.getLogger("backtest")
 IS_END = pd.Timestamp("2025-06-30")
 OUT = Path("backtest")
 FAMILIES = ["core", "breakout", "pullback"]
-EXITS = ["live", "trail", "hybrid"]
+EXITS = ["live", "trail", "hybrid", "v3"]
 SLS = {"core": ["struct", 2.0, 3.0], "breakout": [1.5, 2.0, 3.0], "pullback": [1.5, 2.0, 3.0]}
 SIDES = ["both", "long"]
 REGIMES = ["off", "on"]
@@ -58,9 +58,9 @@ def run_variant(assets, fam, ex, sl, side, reg) -> list[E.Trade]:
     return trades
 
 
-LIVE_V3 = {"us": ["core|trail|sl=struct|long|rezim=on"],
-           "commodity": ["core|trail|sl=struct|long|rezim=off"],
-           "crypto": ["core|trail|sl=3.0|both|rezim=off", "breakout|trail|sl=3.0|both|rezim=off"]}
+LIVE_V3 = {"us": ["core|v3|sl=struct|long|rezim=on"],
+           "commodity": ["core|v3|sl=struct|long|rezim=off"],
+           "crypto": ["core|v3|sl=3.0|long|rezim=off", "breakout|v3|sl=3.0|long|rezim=off"]}
 BASELINE = "core|live|sl=struct|both|rezim=off"
 
 
