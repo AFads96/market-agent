@@ -447,3 +447,14 @@ Satu-satunya yang menahan sinyal: laporan laba ≤ 2 hari. Atur di `config.yaml`
 - **Backtest diperluas**: saham & komoditas sejak 2010, crypto sejak 2019, dengan walk-forward per tahun
   (varian dipilih hanya dari data sebelum tahun yang diuji) dan t-stat. Ekspor `backtest/paths.npz` untuk
   studi win rate (ambil profit sebagian, filter masuk, lebar SL).
+
+## Studi win rate (1 Jan 2027, data 15 tahun, 27.259 sinyal)
+
+- **Keluar v3 final**: ambil 1/3 di TP1 (+1R) → SL ke entry setelah harga tutup ≥ +1R → sisa 2/3 trailing
+  4×ATR. Win rate ±31% → ±49%, rata-rata R hampir sama (saham AS +0,27R/trade, t 7,9; 2022–2026 +0,31R).
+- **Crypto hanya BUY**: SELL crypto rugi selama 2019–2026 (−0,15R/trade; saat BTC < MA200 −0,28R).
+- **Meta-labeling (machine learning) diuji dan TIDAK dipakai**: walk-forward per tahun, AUC 0,50 (sama
+  dengan tebakan acak); menyaring sinyal tidak menaikkan win rate maupun R. Filter RSI/ADX/volume/jarak MA
+  juga tidak konsisten antara periode.
+- **Kill switch**: jeda pasar bila total 50 trade terakhir lebih buruk dari periode 50-trade terburuk backtest
+  (saham AS −38R, komoditas −15R, crypto −10R).

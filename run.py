@@ -305,8 +305,8 @@ def notify_pause(book, market: str, st: dict, dry_run: bool) -> None:
     if done.get(market) == key:
         return
     text = (f"⛔ <b>KILL SWITCH {quant.MK.get(market, market).upper()}</b>\n"
-            f"Hasil live strategi v3 di pasar ini: {st['n']} trade, total {st['sum_r']:+.1f}R, drawdown "
-            f"{st['dd_r']:.1f}R (batas {st['limit']:g}R, ≈ drawdown terburuk di backtest).\n"
+            f"Hasil live strategi v3 di pasar ini: {min(st['n'], st['window'])} trade terakhir {st['recent_r']:+.1f}R, "
+            f"lebih buruk dari periode terburuk di backtest 15 tahun (batas -{st['limit']:g}R).\n"
             f"Sinyal baru pasar ini <b>dihentikan</b> sampai ditinjau. Posisi berjalan tetap dilacak.\n"
             f"<i>Untuk melanjutkan: isi quant.reset_after di config.yaml dengan tanggal hari ini.</i>")
     if dry_run:
@@ -667,7 +667,8 @@ def main():
                 mkt0 = by_sym[s["symbol"]]["asset"].market
                 stop = quant.paused(book.data, cfg).get(mkt0)
                 if stop:
-                    log.info("TERTAHAN kill switch %s: drawdown %.1fR >= batas %gR", mkt0, stop["dd_r"], stop["limit"])
+                    log.info("TERTAHAN kill switch %s: %d trade terakhir %.1fR <= -%gR", mkt0, min(stop["n"], stop["window"]),
+                             stop["recent_r"], stop["limit"])
                     blocked.append((s, f"kill switch {quant.MK.get(mkt0, mkt0)} (drawdown melebihi batas backtest)"))
                     notify_pause(book, mkt0, stop, args.dry_run)
                     continue
