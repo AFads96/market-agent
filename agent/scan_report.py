@@ -62,7 +62,7 @@ def build(signals: list[dict], by_sym: dict, n_assets: int, cands: list[dict], b
             if s.get("conviction") == "skip" and (s["confluence"].get("veto")):
                 L.append(f"• {html.escape(s['symbol'])} ditahan: {html.escape(s['confluence']['veto'][0])}")
         L += ["", "<i>Setup hanya muncul bila syarat yang terbukti di backtest terpenuhi pada candle harian yang "
-                  "sudah tutup. Hari tanpa sinyal itu normal: di backtest strategi ini rata-rata ±5 sinyal per minggu. "
+                  "sudah tutup. Hari tanpa sinyal itu normal: di backtest strategi ini rata-rata ±4-5 sinyal per minggu. "
                   "Bukan nasihat keuangan.</i>"]
         return "\n".join(L)
     L = [f"📭 <b>Tidak ada sinyal</b> · {now.strftime('%d %b %H:%M')} WIB",

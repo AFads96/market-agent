@@ -37,8 +37,9 @@ def trade_r(t: dict) -> float | None:
     why = t.get("closed_reason") or ""
     if why.startswith("dibatalkan") or t.get("closed_price") is None:
         return None
-    if t.get("exit") == "trail":   # strategi v3: seluruh posisi keluar sekaligus
-        return _move_r(t, t["closed_price"])
+    if t.get("exit") == "trail":   # strategi v3: 1/3 di TP1 (bila tercapai), sisanya di harga keluar
+        f = float(t.get("partial_frac") or 0) if t.get("partial_done") else 0.0
+        return f * _move_r(t, t["tps"][0]) + (1 - f) * _move_r(t, t["closed_price"])
     rr, hit = _rr(t), t["hit"]
     n = sum(hit)
     realized = sum(rr[i] for i in range(3) if hit[i]) / 3
@@ -56,7 +57,8 @@ def trade_pct(t: dict) -> float | None:
 def locked_r(t: dict) -> float:
     """Hasil MINIMUM yang sudah terkunci untuk posisi terbuka (SL sudah digeser)."""
     if t.get("exit") == "trail":
-        return _move_r(t, t["sl"])
+        f = float(t.get("partial_frac") or 0) if t.get("partial_done") else 0.0
+        return f * _move_r(t, t["tps"][0]) + (1 - f) * _move_r(t, t["sl"])
     rr, hit = _rr(t), t["hit"]
     n = sum(hit)
     if n == 0:

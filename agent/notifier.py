@@ -25,9 +25,9 @@ def _fmt_price(p, market: str) -> str:
 
 
 BACKTEST_TXT = {
-    "us": "rata-rata +0,28R per trade, menang ±29%, profit factor 1,5 (289 trade Jul 2025-Des 2026)",
-    "crypto": "rata-rata +0,25R s.d. +0,34R per trade, menang ±40%, profit factor 1,6-2,2 (Jul 2025-Des 2026)",
-    "commodity": "positif di semua periode uji, tetapi sampel kecil (14 trade Jul 2025-Des 2026)",
+    "us": "2010-2026: 3.250 trade, menang ±49%, rata-rata +0,27R/trade (t 7,9); 2022-2026 +0,31R",
+    "crypto": "2019-2026 (BUY saja): 118 trade, menang ±55%, rata-rata +0,48R/trade (t 3,2)",
+    "commodity": "2010-2026: 194 trade, menang ±49%, rata-rata +0,32R/trade (sampel kecil, t 1,9)",
 }
 
 
@@ -180,7 +180,7 @@ def _plan_line(plan: dict | None) -> str:
     from .fmt import price
     _f = lambda v: price(v, "." if plan.get("market") == "idx" else ",")
     if plan.get("exit") == "trail":
-        return (f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · 🎯 tanpa TP tetap: "
-                f"SL ke entry di +1R ({_f(plan['tps'][0]['price'])}), lalu trailing {plan.get('trail_atr', 3):g}x ATR")
+        return (f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · 🎯 TP1 {_f(plan['tps'][0]['price'])} "
+                f"(ambil 1/3) · sisa trailing {plan.get('trail_atr', 4):g}x ATR")
     tps = " · ".join(f"TP{i} {_f(tp['price'])}" for i, tp in enumerate(plan["tps"], 1))
     return f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · {tps}"

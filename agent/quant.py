@@ -3,8 +3,8 @@
 1. Risiko per trade tetap kecil (`quant.risk_pct`, default 0,25% modal) sampai hasil live cukup banyak.
 2. Batas risiko portofolio (`quant.max_portfolio_risk_pct`): jumlah risiko semua posisi v3 yang SL-nya
    belum di entry. Sinyal baru ditahan bila batas terlampaui (mencegah banyak posisi searah kena bersamaan).
-3. Kill switch per pasar (`quant.kill_switch_r`): bila drawdown hasil live (dalam R) melebihi batas wajar
-   dari backtest, pasar itu berhenti mengirim sinyal sampai ditinjau. Untuk melanjutkan: isi
+3. Kill switch per pasar (`quant.kill_switch_r`): bila total 50 trade live terakhir (dalam R) lebih buruk dari
+   periode 50-trade terburuk dalam 15 tahun backtest, pasar itu berhenti mengirim sinyal sampai ditinjau. Untuk melanjutkan: isi
    `quant.reset_after: "YYYY-MM-DD"` (trade sebelum tanggal itu tidak dihitung lagi).
 """
 from __future__ import annotations
@@ -18,7 +18,8 @@ MK = {"crypto": "crypto", "us": "saham AS", "idx": "IDX", "commodity": "komodita
 
 def qcfg(cfg: dict) -> dict:
     return {"risk_pct": 0.25, "max_portfolio_risk_pct": 2.5,
-            "kill_switch_r": {"crypto": 20, "us": 25, "commodity": 8, "idx": 15}, "reset_after": None,
+            "kill_switch_r": {"crypto": 10, "us": 38, "commodity": 15, "idx": 15}, "kill_switch_window": 50,
+            "reset_after": None,
             **(cfg.get("quant") or {})}
 
 
@@ -62,10 +63,18 @@ def drawdown(book_data: dict, cfg: dict) -> dict:
         st["sum_r"] += r
         st["peak"] = max(st["peak"], st["sum_r"])
         st["dd_r"] = max(st["dd_r"], st["peak"] - st["sum_r"])
-    lim = q["kill_switch_r"]
+    lim, w = q["kill_switch_r"], int(q.get("kill_switch_window", 50))
+    recent: dict = {}
+    for t in rows:
+        r = trade_r(t)
+        if r is not None:
+            recent.setdefault(t.get("market"), []).append(r)
     for m, st in out.items():
         st["limit"] = float(lim.get(m, 20)) if isinstance(lim, dict) else float(lim)
-        st["paused"] = st["dd_r"] >= st["limit"]
+        st["recent_r"] = sum(recent.get(m, [])[-w:])
+        st["window"] = w
+        # jeda bila total N trade terakhir lebih buruk dari periode N-trade terburuk selama 15 tahun backtest
+        st["paused"] = st["recent_r"] <= -st["limit"]
     return out
 
 
@@ -84,6 +93,7 @@ def section(book_data: dict, cfg: dict) -> str:
     if not dd:
         L.append("• Belum ada trade strategi v3 yang selesai.")
     for m, st in sorted(dd.items()):
-        L.append(f"• {html.escape(MK.get(m, m))}: {st['n']} trade, total {st['sum_r']:+.1f}R, drawdown "
-                 f"{st['dd_r']:.1f}R / batas {st['limit']:g}R" + (" → ⛔ <b>DIJEDA</b>" if st["paused"] else " ✅"))
+        L.append(f"• {html.escape(MK.get(m, m))}: {st['n']} trade, total {st['sum_r']:+.1f}R, {min(st['n'], st['window'])} "
+                 f"trade terakhir {st['recent_r']:+.1f}R / batas -{st['limit']:g}R"
+                 + (" → ⛔ <b>DIJEDA</b>" if st["paused"] else " ✅"))
     return "\n".join(L)

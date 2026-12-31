@@ -102,7 +102,8 @@ class TradeBook:
         })
         if p.get("exit") == "trail":   # strategi v3: tanpa TP tetap, SL -> entry di +1R lalu trailing k x ATR
             self.data["open"][-1].update({"exit": "trail", "trail_atr": p.get("trail_atr", 3.0), "atr": p["atr"],
-                                          "risk_pct": p.get("risk_pct"),
+                                          "risk_pct": p.get("risk_pct"), "partial_frac": p.get("partial_frac"),
+                                          "partial_r": p.get("partial_r"), "partial_done": False,
                                           "best": p["entry"], "day": None, "day_close": None,
                                           "families": (sig.get("setup") or {}).get("families")})
 
@@ -162,6 +163,8 @@ def walk_trail(t: dict, bars: list[list]) -> list[dict]:
         for i, lv in enumerate(t["tps"]):
             if not t["hit"][i] and ((hi >= lv) if bull else (lo <= lv)):
                 t["hit"][i] = True
+                if i == 0 and t.get("partial_frac"):
+                    t["partial_done"] = True     # 1/3 posisi diambil di TP1 (+1R)
                 events.append({"type": "mile", "n": i + 1, "price": lv, "ts": ts,
                                "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
         t["day_close"] = cl
@@ -283,7 +286,10 @@ def _status(t: dict, snap: dict | None = None) -> str:
 def total_result(t: dict, ev: dict) -> float | None:
     """Total hasil posisi (%) dengan keluar bertahap 1/3 di setiap TP. Sisa posisi dihitung di harga kejadian."""
     if t.get("exit") == "trail":
-        return None if ev.get("price") is None else _pct(t, ev["price"])
+        if ev.get("price") is None:
+            return None
+        f = float(t.get("partial_frac") or 0) if t.get("partial_done") else 0.0
+        return f * _pct(t, t["tps"][0]) + (1 - f) * _pct(t, ev["price"])
     hit = (ev.get("snap") or {}).get("hit") or t["hit"]
     tp_pct = [_pct(t, p) for p in t["tps"]]
     done = [tp_pct[i] for i, h in enumerate(hit) if h]
@@ -306,7 +312,10 @@ def _total_line(t: dict, ev: dict) -> str | None:
         return None
     if t.get("exit") == "trail":
         icon = "💰" if tot > 0 else "📉" if tot < 0 else "⚖️"
-        return f"{icon} <b>Hasil posisi: {tot:+.2f}% ({_r_of(t, ev['price']):+.2f}R)</b> (seluruh posisi)"
+        f = float(t.get("partial_frac") or 0) if t.get("partial_done") else 0.0
+        rr = f * _r_of(t, t["tps"][0]) + (1 - f) * _r_of(t, ev["price"])
+        note = f" (1/3 diambil di TP1, sisa keluar di {_f(ev['price'])})" if f else " (seluruh posisi)"
+        return f"{icon} <b>Hasil posisi: {tot:+.2f}% ({rr:+.2f}R)</b>{note}"
     n = sum((ev.get("snap") or {}).get("hit") or t["hit"])
     icon = "💰" if tot > 0 else "📉" if tot < 0 else "⚖️"
     if ev["type"] == "tp" and ev["n"] < 3:
@@ -329,13 +338,14 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
     age = _age(t["sent_ms"], ev.get("ts", now_ms))
     if ev["type"] == "mile":
         n = ev["n"]
-        lines = [f"📈 <b>+{n}R TERCAPAI</b> · <b>{sym}</b> · {label}",
+        lines = [(f"🎯 <b>TP1 (+1R) TERCAPAI</b> · <b>{sym}</b> · {label}" if n == 1 else
+                  f"📈 <b>+{n}R TERCAPAI</b> · <b>{sym}</b> · {label}"),
                  f"Harga menyentuh {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry {_f(t['entry'])}) "
                  f"{_when(ev['ts'])}",
-                 ("💡 Jika harga TUTUP hari ini di atas level ini, SL dipindah ke entry (bebas risiko)."
-                  if n == 1 and t["direction"] == "bullish" else
-                  "💡 Jika harga TUTUP hari ini di bawah level ini, SL dipindah ke entry (bebas risiko)."
-                  if n == 1 else "💡 Tidak ada TP tetap: biarkan profit berjalan, trailing stop yang menutup posisi."),
+                 ("💰 <b>Ambil 1/3 posisi sekarang</b> (TP1). Jika harga TUTUP hari ini di "
+                  + ("atas" if t["direction"] == "bullish" else "bawah")
+                  + " level ini, SL sisa posisi dipindah ke entry (bebas risiko)."
+                  if n == 1 else "💡 Sisa 2/3 posisi dibiarkan berjalan; trailing stop yang menutupnya."),
                  f"🛑 SL sekarang: <b>{_f(t['sl'])}</b> ({_pct(t, t['sl']):+.1f}%)"]
     elif ev["type"] == "trail":
         locked = _pct(t, ev["price"])

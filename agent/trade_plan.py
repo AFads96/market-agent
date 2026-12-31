@@ -214,15 +214,16 @@ def _format_trail(plan: dict, esc) -> list[str]:
     """Rencana strategi v3: tanpa TP tetap, keluar dengan trailing stop (terbukti di backtest)."""
     bull = plan["direction"] == "bullish"
     tf = lambda v: _f(v, "." if plan.get("market") == "idx" else ",")
-    k = plan.get("trail_atr", 3.0)
-    lines = ["", "📐 <b>Rencana Trading</b> (keluar dengan trailing stop)",
+    k = plan.get("trail_atr", 4.0)
+    lines = ["", "📐 <b>Rencana Trading</b> (TP1 + trailing stop)",
              f"   ▶️ <b>Entry (dieksekusi):</b> {tf(plan['entry'])}, harga saat sinyal dikirim",
              f"   🛑 <b>SL awal:</b> {tf(plan['sl'])} ({plan['sl_pct']:+.1f}%, {esc(plan.get('sl_kind', ''))}) = 1R"]
     marks = " · ".join(f"+{int(tp['rr'])}R {tf(tp['price'])} ({tp['pct']:+.1f}%)" for tp in plan["tps"])
     lines.append(f"   📏 <b>Penanda:</b> {marks}")
-    lines.append(f"   🔒 <b>Kelola:</b> harga TUTUP harian ≥ +1R → SL ke entry. Sesudah itu SL mengikuti "
-                 f"{k:g}x ATR dari harga tutup {'tertinggi' if bull else 'terendah'} (trailing). Tidak ada TP tetap: "
-                 f"posisi ditutup saat trailing stop tersentuh.")
+    tp1 = plan["tps"][0]
+    lines.append(f"   🎯 <b>TP1:</b> {tf(tp1['price'])} ({tp1['pct']:+.1f}%, +1R) → ambil 1/3 posisi")
+    lines.append(f"   🔒 <b>Kelola sisa 2/3:</b> harga TUTUP harian ≥ +1R → SL ke entry. Sesudah itu SL mengikuti "
+                 f"{k:g}x ATR dari harga tutup {'tertinggi' if bull else 'terendah'} (trailing), tanpa batas atas target.")
     risk_pct = plan.get("risk_pct") or 1.0
     size = plan.get("size_pct_for_risk") or (plan["size_pct_for_1pct_risk"] * risk_pct
                                              if plan.get("size_pct_for_1pct_risk") else None)

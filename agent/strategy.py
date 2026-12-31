@@ -9,8 +9,10 @@ bot sama dengan yang diuji. Hasil backtest walk-forward (data 2022-2026, OOS = J
   crypto     core ATAU breakout 55 hr   3x ATR            BUY & SELL  +0,25..+0,34R/trade, PF 1,6-2,2
   IDX        (tidak ada varian yang konsisten untung -> nonaktif)
 
-Keluar untuk semua: TANPA TP tetap. SL awal -> ke entry setelah +1R (harga tutup) -> trailing 3x ATR dari
-harga tutup terbaik. Pemenang dibiarkan berjalan; ini sumber utama keunggulan di backtest.
+Keluar (studi win rate 1 Jan 2027, 15 tahun data): ambil 1/3 posisi di +1R, SL ke entry setelah harga TUTUP
+>= +1R, sisa 2/3 trailing 4x ATR dari harga tutup terbaik. Win rate naik dari ±31% ke ±49% dengan rata-rata R
+hampir sama (saham AS +0,27R/trade, t 7,9, 3.250 trade 2010-2026). Crypto hanya BUY: SELL crypto rugi di
+15 tahun data (-0,15R/trade). Filter machine learning (meta-labeling) diuji dan TIDAK membantu (AUC 0,50).
 
 Sinyal dinilai pada candle harian TERAKHIR YANG SUDAH TUTUP (sama seperti backtest), entry di harga sekarang.
 """
@@ -26,13 +28,16 @@ from backtest import engine as E
 log = logging.getLogger(__name__)
 
 DEFAULT = {
-    "crypto": {"enabled": True, "families": ["core", "breakout"], "sl": 3.0, "sides": "both", "regime": False,
+    "crypto": {"enabled": True, "families": ["core", "breakout"], "sl": 3.0, "sides": "long", "regime": False,
                "top_n": 80},
     "us": {"enabled": True, "families": ["core"], "sl": "struct", "sides": "long", "regime": True},
     "commodity": {"enabled": True, "families": ["core"], "sl": "struct", "sides": "long", "regime": False},
     "idx": {"enabled": False, "families": ["core"], "sl": "struct", "sides": "long", "regime": True},
 }
 ET = timezone(timedelta(hours=-5))
+# token logam/komoditas & indeks di exchange crypto: bukan crypto (emas/perak sudah dipantau di pasar komoditas)
+NOT_CRYPTO = {"XAU", "XAG", "XPT", "XPD", "XCU", "PAXG", "XAUT", "US500", "XEWY", "XEWT", "EWY", "EWZ",
+              "EWT", "SPCX", "QQQ", "SPY", "USDY", "EUR"}
 
 
 def mcfg(cfg: dict, market: str) -> dict:
@@ -74,8 +79,9 @@ def evaluate(asset, df: pd.DataFrame, bench: pd.DataFrame | None, cfg: dict, pri
     c = override or mcfg(cfg, m)
     if not c.get("enabled", True) or df is None or len(df) < 230:
         return None
-    if m == "crypto" and getattr(asset, "tokenized_stock", ""):
-        return None   # saham tokenisasi tidak termasuk data uji crypto
+    if m == "crypto" and (getattr(asset, "tokenized_stock", "") or
+                          (asset.base or "").upper() in NOT_CRYPTO):
+        return None   # saham / logam tokenisasi tidak termasuk data uji crypto
     d = completed(_plain(df), m, now)
     b = completed(_plain(bench), "us" if m == "us" else m, now) if bench is not None and len(bench) else None
     if d is None or len(d) < 230:
@@ -112,7 +118,9 @@ def evaluate(asset, df: pd.DataFrame, bench: pd.DataFrame | None, cfg: dict, pri
         return {"skip": f"harga sudah lari {side * (p - sig_close) / atr:.1f}x ATR dari penutupan candle sinyal"}
     return {"direction": "bullish" if bull else "bearish", "families": fams, "sl": sl, "atr": atr,
             "atr_pct": atr / p * 100, "signal_close": sig_close, "signal_date": str(x.index[-1].date()),
-            "trail_atr": float((cfg.get("strategy") or {}).get("trail_atr", 3.0)), "price": p,
+            "trail_atr": float((cfg.get("strategy") or {}).get("trail_atr", 4.0)),
+            "partial_r": float((cfg.get("strategy") or {}).get("partial_r", 1.0)),
+            "partial_frac": float((cfg.get("strategy") or {}).get("partial_frac", 1 / 3)), "price": p,
             "sl_kind": "struktur" if c["sl"] == "struct" else f"{c['sl']:g}x ATR"}
 
 
@@ -128,13 +136,14 @@ def plan(setup: dict, market: str, pcfg: dict) -> dict:
     risk = abs(e - sl)
     sgn = 1 if bull else -1
     tps = []
-    for k, lab in ((1, "+1R: SL pindah ke entry"), (2, "+2R"), (3, "+3R")):
+    for k, lab in ((1, "TP1 +1R: ambil 1/3"), (2, "+2R"), (3, "+3R")):
         v = e + sgn * k * risk
         tps.append({"price": v, "label": lab, "pct": (v / e - 1) * 100, "rr": float(k)})
     cap = pcfg.get("max_sl_pct", {})
     cap = float(cap.get(market, 15)) if isinstance(cap, dict) else float(cap or 15)
     sl_pct = (sl / e - 1) * 100
     return {"exit": "trail", "trail_atr": setup["trail_atr"], "atr": setup["atr"], "entry_mode": "market",
+            "partial_r": setup.get("partial_r", 1.0), "partial_frac": setup.get("partial_frac", 1 / 3),
             "market_price": e, "market_sl_pct": sl_pct, "zone_rr": None, "zone_sl_pct": None,
             "direction": setup["direction"], "market": market, "max_sl_pct": cap, "entry": e,
             "entry_zone": (e, "harga sekarang"), "sl": sl, "sl_pct": sl_pct, "tps": tps,
@@ -156,13 +165,13 @@ def signal(setup: dict, cand: dict, conviction: str) -> dict:
         risks.append("RSI tinggi, wajar ada koreksi; SL & trailing yang melindungi")
     if not bull and (t.get("rsi14") or 100) <= 25:
         risks.append("RSI rendah, rawan pantulan tajam")
-    risks.append("strategi tren: win rate ±30-40%, untung datang dari sedikit trade besar; disiplin ikuti SL")
+    risks.append("win rate backtest ±50%: separuh trade kena SL; untung dari TP1 + sisa posisi yang dibiarkan berjalan")
     return {
         "symbol": a.symbol, "direction": setup["direction"], "conviction": conviction, "engine": "strategy",
         "headline": ("Setup BUY" if bull else "Setup SELL") + " terbukti backtest: "
                     + " + ".join(FAM_SHORT[f] for f in setup["families"]),
         "reason": reason,
-        "news_potential": "Ikuti tren selama trailing stop belum tersentuh; tidak ada batas atas target.",
+        "news_potential": "TP1 di +1R (ambil 1/3), sisa posisi ikut tren selama trailing stop belum tersentuh.",
         "technical": f"Tren {t.get('trend')}, RSI {t.get('rsi14')}, ATR {setup['atr_pct']:.1f}%"
                      + (f", volume {t['volume_ratio']}x" if t.get("volume_ratio") else ""),
         "key_levels": f"Invalid (SL {setup['sl_kind']}) di {setup['sl']:.6g}",
