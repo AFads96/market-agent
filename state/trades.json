@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -62,7 +62,7 @@
     false
    ],
    "sent_ms": 1797440558048,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 140,
    "entry_mode": "market",
    "filled": true,
@@ -128,7 +128,7 @@
     false
    ],
    "sent_ms": 1797520409470,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 174,
    "entry_mode": "market",
    "filled": true,
@@ -192,7 +192,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -258,7 +258,7 @@
     false
    ],
    "sent_ms": 1797563679841,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 187,
    "entry_mode": "market",
    "filled": true,
@@ -325,7 +325,7 @@
     false
    ],
    "sent_ms": 1797603215485,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 196,
    "entry_mode": "market",
    "filled": true,
@@ -391,7 +391,7 @@
     false
    ],
    "sent_ms": 1797605772857,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 202,
    "entry_mode": "market",
    "filled": true,
@@ -457,7 +457,7 @@
     false
    ],
    "sent_ms": 1797628396291,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 220,
    "entry_mode": "market",
    "filled": true,
@@ -521,7 +521,7 @@
     false
    ],
    "sent_ms": 1797632038312,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 226,
    "entry_mode": "market",
    "filled": true,
@@ -585,7 +585,7 @@
     false
    ],
    "sent_ms": 1797768814811,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 259,
    "entry_mode": "market",
    "filled": true,
@@ -649,7 +649,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -847,7 +847,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798736400000,
+   "checked_ms": 1798740000000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -916,7 +916,7 @@
     false
    ],
    "sent_ms": 1798737073782,
-   "checked_ms": 1798737073782,
+   "checked_ms": 1798740000000,
    "msg_id": 397,
    "entry_mode": "market",
    "filled": true,
@@ -961,8 +961,8 @@
    "atr": 61.737849489011204,
    "risk_pct": 0.25,
    "best": 3586.8,
-   "day": null,
-   "day_close": null,
+   "day": "2026-12-31",
+   "day_close": 3588.7,
    "families": [
     "core"
    ]
@@ -995,7 +995,7 @@
     false
    ],
    "sent_ms": 1798737076291,
-   "checked_ms": 1798737076291,
+   "checked_ms": 1798740000000,
    "msg_id": 399,
    "entry_mode": "market",
    "filled": true,
@@ -1040,8 +1040,8 @@
    "atr": 2.393171551260065e-07,
    "risk_pct": 0.25,
    "best": 3.7416e-06,
-   "day": null,
-   "day_close": null,
+   "day": "2026-12-31",
+   "day_close": 3.747e-06,
    "families": [
     "core"
    ]
@@ -1074,7 +1074,7 @@
     false
    ],
    "sent_ms": 1798737078996,
-   "checked_ms": 1798737078996,
+   "checked_ms": 1798740000000,
    "msg_id": 401,
    "entry_mode": "market",
    "filled": true,
@@ -1119,8 +1119,8 @@
    "atr": 0.00732075146618187,
    "risk_pct": 0.25,
    "best": 0.11009,
-   "day": null,
-   "day_close": null,
+   "day": "2026-12-31",
+   "day_close": 0.10884,
    "families": [
     "core"
    ]
@@ -1153,7 +1153,7 @@
     false
    ],
    "sent_ms": 1798737081145,
-   "checked_ms": 1798737081145,
+   "checked_ms": 1798740000000,
    "msg_id": 403,
    "entry_mode": "market",
    "filled": true,
@@ -1198,8 +1198,8 @@
    "atr": 1.4174882191356497,
    "risk_pct": 0.25,
    "best": 42.55,
-   "day": null,
-   "day_close": null,
+   "day": "2026-12-31",
+   "day_close": 42.5,
    "families": [
     "core"
    ]
@@ -7722,6 +7722,6 @@
  ],
  "meta": {
   "last_report": "2026-12-28",
-  "last_nosignal_ms": 1798693966632
+  "last_nosignal_ms": 1798740639168
  }
 }
