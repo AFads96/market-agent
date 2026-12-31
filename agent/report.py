@@ -37,6 +37,8 @@ def trade_r(t: dict) -> float | None:
     why = t.get("closed_reason") or ""
     if why.startswith("dibatalkan") or t.get("closed_price") is None:
         return None
+    if t.get("exit") == "trail":   # strategi v3: seluruh posisi keluar sekaligus
+        return _move_r(t, t["closed_price"])
     rr, hit = _rr(t), t["hit"]
     n = sum(hit)
     realized = sum(rr[i] for i in range(3) if hit[i]) / 3
@@ -53,6 +55,8 @@ def trade_pct(t: dict) -> float | None:
 
 def locked_r(t: dict) -> float:
     """Hasil MINIMUM yang sudah terkunci untuk posisi terbuka (SL sudah digeser)."""
+    if t.get("exit") == "trail":
+        return _move_r(t, t["sl"])
     rr, hit = _rr(t), t["hit"]
     n = sum(hit)
     if n == 0:
@@ -72,6 +76,8 @@ def _outcome(t: dict) -> str:
         return "TP2 → trailing"
     if why == "time stop":
         return "time stop"
+    if why == "trailing stop":
+        return "trailing stop"
     return why or "-"
 
 
@@ -246,7 +252,7 @@ def shadow_section(shadow_data: dict, real_data: dict | None = None, now: dateti
             continue
         rows.setdefault(t.get("shadow_reason") or "lainnya", []).append(r)
     n_open = len((shadow_data or {}).get("open", []))
-    L = [f"🧪 <b>Sinyal bayangan</b> (diblokir 1 hal, tidak dikirim; {days} hari)"]
+    L = [f"🧪 <b>Sinyal bayangan</b> (tidak dikirim, dilacak diam-diam; {days} hari)"]
     if not rows:
         L.append(f"Belum ada yang selesai dilacak ({n_open} masih berjalan).")
         return "\n".join(L)
@@ -257,7 +263,10 @@ def shadow_section(shadow_data: dict, real_data: dict | None = None, now: dateti
         L.append(f"Pembanding sinyal terkirim: rata-rata {base:+.2f}R per trade ({len(real)} trade)")
     for why, rs in sorted(rows.items(), key=lambda kv: -len(kv[1])):
         avg, wr = sum(rs) / len(rs), sum(r > 0 for r in rs) / len(rs) * 100
-        if len(rs) < 5:
+        if why.startswith("pembanding"):
+            verdict = ("sampel kecil" if len(rs) < 20 or base is None else
+                       "lebih baik dari sinyal terkirim" if avg > base else "lebih buruk dari sinyal terkirim")
+        elif len(rs) < 5:
             verdict = "sampel kecil"
         elif avg > max(0.2, (base or 0)):
             verdict = "⚠️ filter membuang pemenang, pertimbangkan dilonggarkan"

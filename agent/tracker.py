@@ -100,6 +100,11 @@ class TradeBook:
             "plan_v": PLAN_V,
             "journal": _journal(sig, cand),
         })
+        if p.get("exit") == "trail":   # strategi v3: tanpa TP tetap, SL -> entry di +1R lalu trailing k x ATR
+            self.data["open"][-1].update({"exit": "trail", "trail_atr": p.get("trail_atr", 3.0), "atr": p["atr"],
+                                          "risk_pct": p.get("risk_pct"),
+                                          "best": p["entry"], "day": None, "day_close": None,
+                                          "families": (sig.get("setup") or {}).get("families")})
 
     def close(self, t: dict, reason: str, price: float | None, when_ms: int):
         t.update({"closed_reason": reason, "closed_price": price, "closed_ms": when_ms})
@@ -112,8 +117,61 @@ class TradeBook:
 
 
 # ---------- logika TP / SL ----------
+def walk_trail(t: dict, bars: list[list]) -> list[dict]:
+    """Keluar strategi v3 (sama dengan backtest): SL dicek dulu tiap candle; setiap pergantian hari, harga TUTUP
+    hari sebelumnya memperbarui harga terbaik -> SL naik ke entry setelah +1R, lalu trailing k x ATR.
+    Penanda +1R/+2R/+3R hanya pemberitahuan (tidak ada penutupan sebagian)."""
+    bull = t["direction"] == "bullish"
+    sg = 1 if bull else -1
+    risk = abs(t["entry"] - t["sl_initial"])
+    events = []
+    first_full = -(-int(t["sent_ms"]) // TF_MS) * TF_MS
+    for b in bars:
+        ts, hi, lo, cl = int(b[0]), float(b[2]), float(b[3]), float(b[4])
+        if ts < first_full:
+            continue
+        day = datetime.fromtimestamp(ts / 1000, timezone.utc).strftime("%Y-%m-%d")
+        if t.get("day") and day != t["day"] and t.get("day_close") is not None:
+            # hari sebelumnya selesai: perbarui harga terbaik & trailing stop
+            dc = float(t["day_close"])
+            t["best"] = max(t["best"], dc) if bull else min(t["best"], dc)
+            new_sl = t["sl"]
+            if sg * (t["best"] - t["entry"]) >= risk:
+                new_sl = max(new_sl, t["entry"]) if bull else min(new_sl, t["entry"])
+            trail = t["best"] - sg * float(t.get("trail_atr", 3.0)) * float(t["atr"])
+            new_sl = max(new_sl, trail) if bull else min(new_sl, trail)
+            if sg * (new_sl - t["sl"]) > 1e-12:
+                old = t["sl"]
+                t["sl"] = new_sl
+                t["sl_kind"] = "break-even" if abs(new_sl - t["entry"]) < 1e-12 else \
+                    ("trailing" if sg * (new_sl - t["entry"]) > 0 else "trailing (masih rugi)")
+                # kabari hanya saat SL pertama kali sampai entry (bebas risiko), lalu tiap naik >= 1R lagi
+                last_n = t.get("sl_notified")
+                first_be = sg * (old - t["entry"]) < 0 <= sg * (new_sl - t["entry"])
+                if first_be or (last_n is not None and sg * (new_sl - last_n) >= 1.0 * risk):
+                    t["sl_notified"] = new_sl
+                    events.append({"type": "trail", "price": new_sl, "old": old, "ts": ts, "best": t["best"],
+                                   "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+        t["day"] = day
+        # SL lebih dulu (konservatif)
+        if (lo <= t["sl"]) if bull else (hi >= t["sl"]):
+            kind = "awal" if t["sl"] == t["sl_initial"] else t.get("sl_kind", "trailing")
+            events.append({"type": "sl", "price": t["sl"], "kind": kind, "ts": ts, "same_bar_tp": False,
+                           "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+            return events
+        for i, lv in enumerate(t["tps"]):
+            if not t["hit"][i] and ((hi >= lv) if bull else (lo <= lv)):
+                t["hit"][i] = True
+                events.append({"type": "mile", "n": i + 1, "price": lv, "ts": ts,
+                               "snap": {"hit": list(t["hit"]), "sl": t["sl"]}})
+        t["day_close"] = cl
+    return events
+
+
 def walk(t: dict, bars: list[list], cfg: dict) -> list[dict]:
     """bars = [[ts_ms, open, high, low, close, ...], ...] berurutan. Mengubah t, mengembalikan daftar kejadian."""
+    if t.get("exit") == "trail":
+        return walk_trail(t, bars)
     bull = t["direction"] == "bullish"
     events = []
     start = max(int(t["sent_ms"]), int(t.get("plan_ms") or 0))   # rencana diperbarui -> hitung dari saat itu
@@ -216,13 +274,16 @@ def _pct(t: dict, price: float) -> float:
 def _status(t: dict, snap: dict | None = None) -> str:
     _f = lambda v: _fp(v, "." if t.get("market") == "idx" else ",")
     hit, sl = (snap["hit"], snap["sl"]) if snap else (t["hit"], t["sl"])
-    parts = [("✅" if h else "⏳") + f" TP{i + 1} {_f(p)}" for i, (h, p) in enumerate(zip(hit, t["tps"]))]
+    tag = (lambda i: f"+{i + 1}R") if t.get("exit") == "trail" else (lambda i: f"TP{i + 1}")
+    parts = [("✅" if h else "⏳") + f" {tag(i)} {_f(p)}" for i, (h, p) in enumerate(zip(hit, t["tps"]))]
     head = "" if t.get("filled", True) else f"⏳ Entry {_f(t['entry'])} · "
     return head + " · ".join(parts) + f" · 🛑 SL {_f(sl)}"
 
 
 def total_result(t: dict, ev: dict) -> float | None:
     """Total hasil posisi (%) dengan keluar bertahap 1/3 di setiap TP. Sisa posisi dihitung di harga kejadian."""
+    if t.get("exit") == "trail":
+        return None if ev.get("price") is None else _pct(t, ev["price"])
     hit = (ev.get("snap") or {}).get("hit") or t["hit"]
     tp_pct = [_pct(t, p) for p in t["tps"]]
     done = [tp_pct[i] for i, h in enumerate(hit) if h]
@@ -234,10 +295,18 @@ def total_result(t: dict, ev: dict) -> float | None:
     return sum(done) / 3 + rest * _pct(t, ev["price"])
 
 
+def _r_of(t: dict, price: float) -> float:
+    risk = abs(t["entry"] - t["sl_initial"]) or 1e-12
+    return (price - t["entry"]) / risk * (1 if t["direction"] == "bullish" else -1)
+
+
 def _total_line(t: dict, ev: dict) -> str | None:
     tot = total_result(t, ev)
     if tot is None:
         return None
+    if t.get("exit") == "trail":
+        icon = "💰" if tot > 0 else "📉" if tot < 0 else "⚖️"
+        return f"{icon} <b>Hasil posisi: {tot:+.2f}% ({_r_of(t, ev['price']):+.2f}R)</b> (seluruh posisi)"
     n = sum((ev.get("snap") or {}).get("hit") or t["hit"])
     icon = "💰" if tot > 0 else "📉" if tot < 0 else "⚖️"
     if ev["type"] == "tp" and ev["n"] < 3:
@@ -258,7 +327,34 @@ def format_event(t: dict, ev: dict, now_ms: int) -> str:
     label = action_label(t["conviction"], t["direction"])
     sym = html.escape(t["symbol"])
     age = _age(t["sent_ms"], ev.get("ts", now_ms))
-    if ev["type"] == "tp":
+    if ev["type"] == "mile":
+        n = ev["n"]
+        lines = [f"📈 <b>+{n}R TERCAPAI</b> · <b>{sym}</b> · {label}",
+                 f"Harga menyentuh {_f(ev['price'])} ({_pct(t, ev['price']):+.1f}% dari entry {_f(t['entry'])}) "
+                 f"{_when(ev['ts'])}",
+                 ("💡 Jika harga TUTUP hari ini di atas level ini, SL dipindah ke entry (bebas risiko)."
+                  if n == 1 and t["direction"] == "bullish" else
+                  "💡 Jika harga TUTUP hari ini di bawah level ini, SL dipindah ke entry (bebas risiko)."
+                  if n == 1 else "💡 Tidak ada TP tetap: biarkan profit berjalan, trailing stop yang menutup posisi."),
+                 f"🛑 SL sekarang: <b>{_f(t['sl'])}</b> ({_pct(t, t['sl']):+.1f}%)"]
+    elif ev["type"] == "trail":
+        locked = _pct(t, ev["price"])
+        lines = [f"🔒 <b>SL DINAIKKAN</b> · <b>{sym}</b> · {label}" if t["direction"] == "bullish"
+                 else f"🔒 <b>SL DITURUNKAN</b> · <b>{sym}</b> · {label}",
+                 f"SL {_f(ev['old'])} ➜ <b>{_f(ev['price'])}</b> "
+                 f"({'trailing ' + format(t.get('trail_atr', 3), 'g') + 'x ATR dari harga tutup terbaik ' + _f(ev['best']) if abs(ev['price'] - t['entry']) > 1e-12 else 'break-even, di entry'})",
+                 (f"💰 Profit terkunci minimal <b>{locked:+.1f}% ({_r_of(t, ev['price']):+.2f}R)</b>" if locked > 0
+                  else "⚖️ Posisi sekarang bebas risiko (SL di entry)" if abs(locked) < 1e-9
+                  else f"Risiko berkurang: kerugian maksimal sekarang {locked:+.1f}% ({_r_of(t, ev['price']):+.2f}R)")]
+    elif ev["type"] == "sl" and t.get("exit") == "trail":
+        pct = _pct(t, ev["price"])
+        head = ("🛑 <b>STOP LOSS TERSENTUH</b>" if ev["kind"] == "awal" else
+                "⚖️ <b>KELUAR DI BREAK-EVEN</b>" if ev["kind"] == "break-even" else
+                "🏁 <b>KELUAR DI TRAILING STOP</b>")
+        lines = [f"{head} · <b>{sym}</b> · {label}", f"SL {_f(ev['price'])} tersentuh {_when(ev['ts'])}",
+                 f"{'📈' if pct > 0 else '📉' if pct < 0 else '➖'} <b>{pct:+.1f}%</b> dari entry {_f(t['entry'])}",
+                 _total_line(t, ev), "", "⛔ <b>Sinyal ditutup.</b> Tidak ada update lanjutan untuk sinyal ini."]
+    elif ev["type"] == "tp":
         n = ev["n"]
         lines = [f"🎯 <b>TP{n} TERCAPAI</b> · <b>{sym}</b> · {label}",
                  f"Target {_f(ev['price'])} tersentuh {_when(ev['ts'])}",
@@ -373,14 +469,17 @@ def run(book: TradeBook, cfg: dict, send, cx=None, charts: bool = True) -> dict:
             events = [{"type": "cancelled", "why": "not_filled", "days": cfg.get("limit_fill_days", 3), "ts": now,
                        "price": last_price}]
         elif not events and last_price is not None and t.get("filled", True) and not any(t["hit"]) \
+                and t.get("exit") != "trail" \
                 and _time_stop_days(t, cfg) and now - t["sent_ms"] > _time_stop_days(t, cfg) * 86400000:
             # time stop: TP1 belum tercapai dalam batas waktu -> keluar di harga sekarang (modal berputar)
             events = [{"type": "time", "price": last_price, "days": _time_stop_days(t, cfg), "ts": now}]
-        elif not events and last_price is not None and now - t["sent_ms"] > cfg.get("max_days", 30) * 86400000:
-            events = [{"type": "expired", "price": last_price, "days": cfg.get("max_days", 30), "ts": now}]
+        elif not events and last_price is not None and now - t["sent_ms"] > (
+                cfg.get("trail_max_days", 120) if t.get("exit") == "trail" else cfg.get("max_days", 30)) * 86400000:
+            md = cfg.get("trail_max_days", 120) if t.get("exit") == "trail" else cfg.get("max_days", 30)
+            events = [{"type": "expired", "price": last_price, "days": md, "ts": now}]
         for ev in events:
             text = format_event(t, ev, now)
-            png = event_chart(t, ev, cx) if charts and ev["type"] in ("tp", "sl", "time") else None
+            png = event_chart(t, ev, cx) if charts and ev["type"] in ("tp", "sl", "time", "mile") else None
             send(text, t.get("msg_id"), png)
             stats["update"] += 1
             log.info("PELACAK %s: %s%s", t["symbol"], ev["type"].upper(), f" {ev['n']}" if ev.get("n") else
@@ -391,6 +490,8 @@ def run(book: TradeBook, cfg: dict, send, cx=None, charts: bool = True) -> dict:
             reason = {"tp": "TP3", "expired": "kedaluwarsa", "cancelled": "dibatalkan",
                       "time": "time stop"}.get(final["type"]) \
                 or "SL " + final["kind"]
+            if t.get("exit") == "trail" and final["type"] == "sl" and final["kind"] != "awal":
+                reason = "trailing stop" if final["kind"] != "break-even" else "SL break-even"
             book.close(t, reason, final["price"], final.get("ts", now))
             stats["ditutup"] += 1
     return stats
@@ -465,7 +566,7 @@ def event_chart(t: dict, ev: dict, cx=None, df=None) -> bytes | None:
         sub = (f"{label} · entry {_f_any(t, t['entry'])} · {mark}"
                + (f" · total posisi {tot:+.2f}%" if tot is not None else "")
                + f" · {_when(ev['ts'])}")
-        plan = {"sl": snap["sl"] if ev["type"] in ("tp", "time") else ev["price"], "sl_initial": t.get("sl_initial"),
+        plan = {"exit": t.get("exit"), "sl": snap["sl"] if ev["type"] in ("tp", "time", "mile") else ev["price"], "sl_initial": t.get("sl_initial"),
                 "tps": [{"price": p} for p in t["tps"]], "hit": snap["hit"], "entry": t["entry"], "show_entry": True,
                 "sl_label": "SL baru" if (any(snap["hit"]) and ev["type"] == "tp") else "SL"}
         when = pd.Timestamp(ev["ts"], unit="ms")

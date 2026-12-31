@@ -185,6 +185,8 @@ from .fmt import price as _f  # noqa: E402
 def format_html(plan: dict, esc) -> list[str]:
     if not plan:
         return []
+    if plan.get("exit") == "trail":
+        return _format_trail(plan, esc)
     bull = plan["direction"] == "bullish"
     tf = lambda v: _f(v, "." if plan.get("market") == "idx" else ",")
     z = plan["entry_zone"]
@@ -205,4 +207,26 @@ def format_html(plan: dict, esc) -> list[str]:
         tips.append(f"risiko maks {risk_pct:g}% modal untuk kelas ini, ukuran posisi ±{size:.0f}% modal")
     tip = "; ".join(tips)
     lines.append("   💡 " + esc(tip[:1].upper() + tip[1:]))
+    return lines
+
+
+def _format_trail(plan: dict, esc) -> list[str]:
+    """Rencana strategi v3: tanpa TP tetap, keluar dengan trailing stop (terbukti di backtest)."""
+    bull = plan["direction"] == "bullish"
+    tf = lambda v: _f(v, "." if plan.get("market") == "idx" else ",")
+    k = plan.get("trail_atr", 3.0)
+    lines = ["", "📐 <b>Rencana Trading</b> (keluar dengan trailing stop)",
+             f"   ▶️ <b>Entry (dieksekusi):</b> {tf(plan['entry'])}, harga saat sinyal dikirim",
+             f"   🛑 <b>SL awal:</b> {tf(plan['sl'])} ({plan['sl_pct']:+.1f}%, {esc(plan.get('sl_kind', ''))}) = 1R"]
+    marks = " · ".join(f"+{int(tp['rr'])}R {tf(tp['price'])} ({tp['pct']:+.1f}%)" for tp in plan["tps"])
+    lines.append(f"   📏 <b>Penanda:</b> {marks}")
+    lines.append(f"   🔒 <b>Kelola:</b> harga TUTUP harian ≥ +1R → SL ke entry. Sesudah itu SL mengikuti "
+                 f"{k:g}x ATR dari harga tutup {'tertinggi' if bull else 'terendah'} (trailing). Tidak ada TP tetap: "
+                 f"posisi ditutup saat trailing stop tersentuh.")
+    risk_pct = plan.get("risk_pct") or 1.0
+    size = plan.get("size_pct_for_risk") or (plan["size_pct_for_1pct_risk"] * risk_pct
+                                             if plan.get("size_pct_for_1pct_risk") else None)
+    if size:
+        lines.append(f"   💡 Risiko maks {risk_pct:g}% modal untuk kelas ini → ukuran posisi ±{size:.0f}% modal. "
+                     f"Bot akan mengabari setiap SL dipindah.")
     return lines

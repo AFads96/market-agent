@@ -47,6 +47,24 @@ def build(signals: list[dict], by_sym: dict, n_assets: int, cands: list[dict], b
     now = now or datetime.now(WIB)
     per_mkt = Counter(c["asset"].market for c in cands)
     rated = [s for s in signals if s.get("confluence")]
+    stg = (context or {}).get("strategy")
+    if stg is not None:
+        MKN = {"crypto": "crypto", "us": "saham AS", "idx": "IDX", "commodity": "komoditas"}
+        L = [f"📭 <b>Tidak ada sinyal</b> · {now.strftime('%d %b %H:%M')} WIB",
+             f"Strategi v3 (lolos backtest) menilai {sum((stg.get('checked') or {}).values())} aset ("
+             + ", ".join(f"{MKN.get(k, k)} {v}" for k, v in (stg.get('checked') or {}).items())
+             + f") → {stg.get('setups', 0)} setup."]
+        if stg.get("skipped"):
+            L.append("Setup dilewati: " + ", ".join(f"{html.escape(k)} ({v})" for k, v in stg["skipped"].items()))
+        for why, n in Counter(b[1] for b in blocked).most_common(5):
+            L.append(f"• {html.escape(why)}: {n}")
+        for s in rated:
+            if s.get("conviction") == "skip" and (s["confluence"].get("veto")):
+                L.append(f"• {html.escape(s['symbol'])} ditahan: {html.escape(s['confluence']['veto'][0])}")
+        L += ["", "<i>Setup hanya muncul bila syarat yang terbukti di backtest terpenuhi pada candle harian yang "
+                  "sudah tutup. Hari tanpa sinyal itu normal: di backtest strategi ini rata-rata ±5 sinyal per minggu. "
+                  "Bukan nasihat keuangan.</i>"]
+        return "\n".join(L)
     L = [f"📭 <b>Tidak ada sinyal</b> · {now.strftime('%d %b %H:%M')} WIB",
          f"Dipindai {n_assets} aset → {len(cands)} kandidat ("
          + ", ".join(f"{MKT.get(m, m)} {n}" for m, n in per_mkt.items()) + f") → {len(rated)} dinilai 7 pilar"]

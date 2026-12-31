@@ -67,7 +67,8 @@ def render(df: pd.DataFrame, title: str, subtitle: str, levels: dict | None = No
             if plan.get("sl_initial") and abs(plan["sl_initial"] - plan["sl"]) > 1e-12:
                 lines.append(("SL awal", plan["sl_initial"], "#ff8a80", ":", 0.9))
             for i, tp in enumerate(plan["tps"], 1):
-                lines.append((f"TP{i}" + (" ✓" if hit[i - 1] else ""), tp["price"], "#00e676",
+                lines.append(((f"+{i}R" if plan.get("exit") == "trail" else f"TP{i}") + (" ✓" if hit[i - 1] else ""),
+                              tp["price"], "#00e676" if plan.get("exit") != "trail" else "#69f0ae",
                               "-" if not hit[i - 1] else "--", 1.1))
             if plan.get("show_entry"):
                 lines.append(("Entry", plan["entry"], "#90caf9", "-", 1.2))

@@ -24,6 +24,13 @@ def _fmt_price(p, market: str) -> str:
     return "$" + price(p, thousands=",")
 
 
+BACKTEST_TXT = {
+    "us": "rata-rata +0,28R per trade, menang ±29%, profit factor 1,5 (289 trade Jul 2025-Des 2026)",
+    "crypto": "rata-rata +0,25R s.d. +0,34R per trade, menang ±40%, profit factor 1,6-2,2 (Jul 2025-Des 2026)",
+    "commodity": "positif di semua periode uji, tetapi sampel kecil (14 trade Jul 2025-Des 2026)",
+}
+
+
 def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     a, t = cand["asset"], cand["tech"]
     e = lambda s: html.escape(str(s or "-"))
@@ -73,7 +80,13 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     link = sig.get("source_link")
     if link and str(link).startswith("http"):
         lines.append(f'🔗 <a href="{html.escape(link, quote=True)}">Sumber berita</a>')
-    engine = "🤖 Analisis: Claude AI" if sig.get("engine") == "claude" else "📐 Analisis: aturan otomatis (tanpa AI)"
+    if sig.get("engine") == "strategy":
+        bt = BACKTEST_TXT.get(a.market)
+        if bt:
+            lines.append(f"🧪 <b>Bukti backtest</b> (data 2022-2026, uji di data yang tidak dipakai memilih): {e(bt)}")
+    engine = ("🤖 Analisis: Claude AI" if sig.get("engine") == "claude" else
+              "📐 Strategi v3: aturan yang lolos backtest" if sig.get("engine") == "strategy"
+              else "📐 Analisis: aturan otomatis (tanpa AI)")
     lines += ["", f"<i>{engine}</i>", "<i>Bukan nasihat keuangan. Lakukan riset sendiri.</i>"]
     return "\n".join(lines)
 
@@ -166,5 +179,8 @@ def _plan_line(plan: dict | None) -> str:
         return ""
     from .fmt import price
     _f = lambda v: price(v, "." if plan.get("market") == "idx" else ",")
+    if plan.get("exit") == "trail":
+        return (f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · 🎯 tanpa TP tetap: "
+                f"SL ke entry di +1R ({_f(plan['tps'][0]['price'])}), lalu trailing {plan.get('trail_atr', 3):g}x ATR")
     tps = " · ".join(f"TP{i} {_f(tp['price'])}" for i, tp in enumerate(plan["tps"], 1))
     return f"\n▶️ Entry {_f(plan['entry'])} · 🛑 SL {_f(plan['sl'])} · {tps}"
