@@ -72,6 +72,69 @@ def stock_market_open(cfg: dict) -> bool:
 TVL_7D = [None]   # perubahan TVL DeFi 7 hari (untuk laporan 'tidak ada sinyal')
 
 
+STRATEGY_STATS: dict = {}
+BASELINE_Q: list = []   # (kandidat, setup) strategi pembanding untuk dilacak sebagai sinyal bayangan
+
+
+def strategy_on(cfg: dict) -> bool:
+    return bool((cfg.get("strategy") or {}).get("enabled", True))
+
+
+def scan_strategy(cfg: dict, assets: list, prices: dict, snaps: dict, mentioned: dict) -> list[dict]:
+    """Nilai setiap aset dengan aturan yang lolos backtest (agent/strategy.py). Kembalikan kandidat ber-setup."""
+    from collections import Counter
+
+    from agent import strategy
+
+    bench = {}
+    try:
+        yfb = universe.download_prices([universe.Asset("^GSPC", "^GSPC", "us")])
+        bench["us"] = yfb.get("^GSPC")
+    except Exception as e:
+        log.warning("Data S&P 500 untuk filter rezim gagal: %s", e)
+    btc = next((a for a in assets if a.is_crypto and a.base == "BTC"), None)
+    bench["crypto"] = prices.get(btc.yf_symbol) if btc else None
+    top_n = int(strategy.mcfg(cfg, "crypto").get("top_n", 80))
+    crypto_ok = {a.yf_symbol for a in sorted((a for a in assets if a.is_crypto and not getattr(a, "tokenized_stock", "")),
+                                             key=lambda a: -(a.vol_24h or 0))[:top_n]}
+    out, checked, skipped = [], Counter(), Counter()
+    for a in assets:
+        if a.is_crypto and a.yf_symbol not in crypto_ok:
+            continue
+        t = snaps.get(a.yf_symbol)
+        df = prices.get(a.yf_symbol)
+        if not t or df is None:
+            continue
+        checked[a.market] += 1
+        if a.market != "idx":   # pembanding (dilacak diam-diam): strategi lama, TP 1/2/3R, BUY & SELL
+            try:
+                bl = strategy.evaluate(a, df, bench.get(a.market), cfg, t.get("price"), override=strategy.BASELINE)
+                if bl and not bl.get("skip"):
+                    BASELINE_Q.append(({"asset": a, "tech": t, "news": [], "score": 0}, bl))
+            except Exception as e:
+                log.debug("Pembanding %s gagal: %s", a.symbol, e)
+        try:
+            st = strategy.evaluate(a, df, bench.get(a.market), cfg, t.get("price"))
+        except Exception as e:
+            log.debug("Strategi %s gagal: %s", a.symbol, e)
+            continue
+        if not st:
+            continue
+        if st.get("skip"):
+            skipped["harga sudah lari >1 ATR" if "lari" in st["skip"] else "harga sudah lewat SL"] += 1
+            log.info("SETUP DILEWATI %s: %s", a.symbol, st["skip"])
+            continue
+        log.info("SETUP %s %s (%s) · SL %s · candle %s", a.symbol, "BUY" if st["direction"] == "bullish" else "SELL",
+                 "+".join(st["families"]), f"{st['sl']:.6g}", st["signal_date"])
+        out.append({"asset": a, "tech": t, "score": 99.0, "triggers": ["setup terbukti: " + "+".join(st["families"])],
+                    "news": mentioned.get(a.yf_symbol, []), "setup": st})
+    STRATEGY_STATS.update({"checked": dict(checked), "setups": len(out), "skipped": dict(skipped)})
+    log.info("Strategi v3: %d aset dinilai (%s) -> %d setup%s", sum(checked.values()),
+             ", ".join(f"{k} {v}" for k, v in checked.items()), len(out),
+             (" | dilewati: " + ", ".join(f"{k} {v}" for k, v in skipped.items())) if skipped else "")
+    return out
+
+
 def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     scr, dcfg = cfg["screener"], cfg["derivatives"]
     idx_open = stock_market_open(cfg)
@@ -125,8 +188,12 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
     cands = []
     limits = {"idx": scr["max_candidates_stock"], "us": scr.get("max_candidates_us", 15),
               "commodity": 99, "crypto": scr["max_candidates_crypto"]}
-    for kind, pool in pools.items():
-        cands += sorted(pool, key=lambda c: c["score"], reverse=True)[: limits[kind]]
+    if strategy_on(cfg):
+        # Strategi v3 (terbukti backtest): HANYA aset dengan setup yang dianalisis lebih lanjut
+        cands = scan_strategy(cfg, assets, prices, snaps, mentioned)
+    else:
+        for kind, pool in pools.items():
+            cands += sorted(pool, key=lambda c: c["score"], reverse=True)[: limits[kind]]
     log.info("Kandidat: %d saham IDX, %d saham AS, %d komoditas, %d crypto",
              *(sum(c["asset"].market == m for c in cands) for m in ("idx", "us", "commodity", "crypto")))
 
@@ -223,8 +290,63 @@ def find_candidates(cfg: dict) -> tuple[list[dict], dict]:
         if ex:
             context["crypto_exchange"] = ex.name
     context["n_assets"] = len(assets)
+    if strategy_on(cfg):
+        context["strategy"] = dict(STRATEGY_STATS)
     context["defi_tvl_7d"] = TVL_7D[0]
     return cands, context
+
+
+def notify_pause(book, market: str, st: dict, dry_run: bool) -> None:
+    """Kabari SEKALI saat kill switch sebuah pasar aktif."""
+    from agent import quant
+    meta = book.data.setdefault("meta", {})
+    done = meta.setdefault("paused_notified", {})
+    key = f"{market}:{st['n']}"
+    if done.get(market) == key:
+        return
+    text = (f"⛔ <b>KILL SWITCH {quant.MK.get(market, market).upper()}</b>\n"
+            f"Hasil live strategi v3 di pasar ini: {st['n']} trade, total {st['sum_r']:+.1f}R, drawdown "
+            f"{st['dd_r']:.1f}R (batas {st['limit']:g}R, ≈ drawdown terburuk di backtest).\n"
+            f"Sinyal baru pasar ini <b>dihentikan</b> sampai ditinjau. Posisi berjalan tetap dilacak.\n"
+            f"<i>Untuk melanjutkan: isi quant.reset_after di config.yaml dengan tanggal hari ini.</i>")
+    if dry_run:
+        print(text)
+        return
+    if notifier.send_telegram(text):
+        done[market] = key
+
+
+def strategy_signals(cands: list[dict], cfg: dict) -> list[dict]:
+    """Sinyal strategi v3. Pilar 7 tetap dihitung & ditampilkan (informasi), tetapi TIDAK memblokir: backtest dan
+    jurnal 254 trade menunjukkan pilar tidak membedakan trade menang/kalah. Yang memblokir hanya laporan laba
+    <= 2 hari (risiko gap). Kelas: HIGH bila pilar juga sangat mendukung (skor >= 0,6 tanpa ❌), selain itu MODERATE."""
+    from agent import strategy
+
+    out = []
+    for c in cands:
+        st = c.get("setup")
+        if not st:
+            continue
+        s = strategy.signal(st, c, "low")
+        try:
+            res = confluence.evaluate(s, c, cfg)
+        except Exception as e:
+            log.warning("Pilar %s gagal dihitung: %s", s["symbol"], e)
+            res = {"checks": [], "ok": 0, "total": 0, "bad": 0, "veto": [], "score": None}
+        hi = (res.get("score") or 0) >= float(cfg.get("strategy", {}).get("high_min_score", 0.6)) and not res.get("bad")
+        conv = "high" if hi else "low"
+        earn = [v for v in res.get("veto") or [] if v.startswith("laporan laba")]
+        res = {**res, "conviction": "skip" if earn else conv, "veto": earn, "missing_mandatory": [],
+               "near_miss": ("veto: laporan laba dekat" if earn else None),
+               "risk_pct": float((cfg.get("quant") or {}).get("risk_pct", 0.25)), "min_rr": None}
+        s["confluence"] = res
+        s["conviction"] = res["conviction"]
+        log.info("%-12s %-7s STRATEGI -> %-8s | pilar %s/%s, skor %s%s", s["symbol"], s["direction"],
+                 conv_label(s["conviction"]), res.get("ok"), res.get("total"),
+                 f"{res['score']:+.2f}" if res.get("score") is not None else "-",
+                 f" | DITAHAN: {earn[0]}" if earn else "")
+        out.append(s)
+    return out
 
 
 def make_chart(s: dict, cand: dict, cfg: dict) -> bytes | None:
@@ -260,7 +382,8 @@ def add_shadows(shadow, queue, by_sym: dict, cfg: dict, dry_run: bool) -> None:
         r = rules.get(by_sym[s["symbol"]]["asset"].market)
         if r and s["direction"] not in r.get("directions", ["bullish", "bearish"]):
             continue   # arah yang memang tidak diperdagangkan di pasar ini (mis. SELL saham IDX)
-        if added >= max_new or len(shadow.data["open"]) >= max_open:
+        if added >= max_new or sum(1 for t in shadow.data["open"]
+                                   if not (t.get("shadow_reason") or "").startswith("pembanding")) >= max_open:
             break
         if any(t["direction"] == s["direction"] for t in shadow.open_for(s["symbol"])):
             continue
@@ -309,6 +432,36 @@ def send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, 
         log.info("Laporan 'tidak ada sinyal' terkirim")
 
 
+def add_baseline(shadow, cfg: dict, dry_run: bool) -> None:
+    """Uji langsung A/B: strategi LAMA (TP 1/2/3R, BUY & SELL) dilacak diam-diam berdampingan dengan v3 yang
+    dikirim. Laporan mingguan membandingkan keduanya dengan hasil nyata."""
+    from agent import strategy
+    scfg = cfg.get("shadow", {})
+    max_open = int(scfg.get("max_open_baseline", 200))
+    added = 0
+    n_open = sum(1 for t in shadow.data["open"] if t.get("shadow_reason") == strategy.BASELINE_REASON)
+    for cand, st in BASELINE_Q:
+        if n_open + added >= max_open:
+            break
+        a = cand["asset"]
+        if any(t["direction"] == st["direction"] and t.get("shadow_reason") == strategy.BASELINE_REASON
+               for t in shadow.open_for(a.symbol)):
+            continue
+        sig = strategy.signal(st, cand, "low")
+        sig["engine"] = "pembanding"
+        sig["plan"] = strategy.plan_fixed(st, a.market, cfg.get("trade_plan", {}))
+        cap = sig["plan"]["max_sl_pct"]
+        if abs(sig["plan"]["sl_pct"]) > cap + 1e-9:
+            continue
+        shadow.add(sig, cand, None, (a.exchange or LAST_EXCHANGE.name) if (a.is_crypto and LAST_EXCHANGE) else None)
+        shadow.data["open"][-1]["shadow_reason"] = strategy.BASELINE_REASON
+        added += 1
+    if added:
+        log.info("Pembanding (strategi lama) dicatat: %d posisi bayangan baru", added)
+        if not dry_run:
+            shadow.save()
+
+
 def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False):
     """Laporan kinerja mingguan ke Telegram (jurnal: win rate, R, per pasar/arah/tingkat/pilar)."""
     from agent import report
@@ -316,6 +469,11 @@ def send_report(book, cfg: dict, dry_run: bool, shadow=None, force: bool = False
         return
     try:
         text = report.build(book.data)
+        try:
+            from agent import quant
+            text += "\n\n" + quant.section(book.data, cfg)
+        except Exception as e:
+            log.warning("Bagian pengaman quant gagal dibuat: %s", e)
         if shadow is not None:
             try:
                 text += "\n\n" + report.shadow_section(shadow.data, book.data)
@@ -423,10 +581,13 @@ def main():
         return
 
     acfg, alcfg = cfg["analyst"], cfg["alerts"]
-    signals = analyst.analyze(cands, acfg, cfg["derivatives"], context)
     by_sym = {c["asset"].symbol: c for c in cands}
-    confluence.apply(signals, by_sym, cfg)
-    rules = cfg.get("signal_rules", {})
+    if strategy_on(cfg):
+        signals = strategy_signals(cands, cfg)
+    else:
+        signals = analyst.analyze(cands, acfg, cfg["derivatives"], context)
+        confluence.apply(signals, by_sym, cfg)
+    rules = {} if strategy_on(cfg) else cfg.get("signal_rules", {})
     for s in signals:
         c = by_sym.get(s.get("symbol"))
         r = rules.get(c["asset"].market) if c else None
@@ -447,7 +608,7 @@ def main():
                          action_label(s["conviction"], s["direction"]), ", ".join(miss))
                 s["conviction"] = "skip"
 
-    allowed = {"high", "low"} if acfg["send_low_conviction"] else {"high"}
+    allowed = {"high", "low"} if (acfg["send_low_conviction"] or strategy_on(cfg)) else {"high"}
     shadow_q = [(s, s["confluence"]["near_miss"]) for s in signals
                 if s.get("conviction") == "skip" and (s.get("confluence") or {}).get("near_miss")
                 and s.get("symbol") in by_sym]
@@ -500,6 +661,23 @@ def main():
                          s["symbol"], label, hits)
                 blocked.append((s, "posisi yang sama masih berjalan"))
                 continue
+            if s.get("setup"):
+                # pengaman quant: kill switch per pasar & batas risiko total portofolio
+                from agent import quant
+                mkt0 = by_sym[s["symbol"]]["asset"].market
+                stop = quant.paused(book.data, cfg).get(mkt0)
+                if stop:
+                    log.info("TERTAHAN kill switch %s: drawdown %.1fR >= batas %gR", mkt0, stop["dd_r"], stop["limit"])
+                    blocked.append((s, f"kill switch {quant.MK.get(mkt0, mkt0)} (drawdown melebihi batas backtest)"))
+                    notify_pause(book, mkt0, stop, args.dry_run)
+                    continue
+                h, nh = quant.heat(book.data)
+                q = quant.qcfg(cfg)
+                if h + q["risk_pct"] > q["max_portfolio_risk_pct"] + 1e-9:
+                    log.info("TERTAHAN batas risiko portofolio: %s (%.2f%% terbuka di %d posisi, maks %g%%)",
+                             s["symbol"], h, nh, q["max_portfolio_risk_pct"])
+                    blocked.append((s, "batas risiko total portofolio"))
+                    continue
             # batas posisi searah yang masih BERISIKO (belum TP1) per pasar: satu gerakan pasar tidak
             # boleh memukul terlalu banyak posisi sekaligus. Posisi yang sudah TP1 (SL di entry) tidak dihitung.
             caps = tcfg.get("max_open_same_direction", {})
@@ -530,8 +708,12 @@ def main():
             continue
         cand = by_sym[s["symbol"]]
         try:
-            s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
-                                         market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
+            if s.get("setup"):
+                from agent import strategy
+                s["plan"] = strategy.plan(s["setup"], cand["asset"].market, cfg.get("trade_plan", {}))
+            else:
+                s["plan"] = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
+                                             market=cand["asset"].market, pcfg=cfg.get("trade_plan", {}))
             if s["plan"]:
                 cap = s["plan"]["max_sl_pct"]
                 if abs(s["plan"]["sl_pct"]) > cap + 1e-9:
@@ -543,7 +725,12 @@ def main():
         except Exception as e:
             log.warning("Rencana trading %s gagal: %s", s["symbol"], e)
             s["plan"] = None
-        if s.get("plan"):
+        if s.get("plan") and s.get("setup"):
+            from agent import quant
+            s["plan"]["risk_pct"] = quant.risk_pct(cfg)
+            if s["plan"].get("size_pct_for_1pct_risk"):
+                s["plan"]["size_pct_for_risk"] = s["plan"]["size_pct_for_1pct_risk"] * s["plan"]["risk_pct"]
+        elif s.get("plan"):
             # Kelas keras: risiko modal per kelas + ruang gerak ke level lawan harus memenuhi RR minimum.
             cf = s.get("confluence") or {}
             s["plan"]["risk_pct"] = cf.get("risk_pct") or (1.0 if s["conviction"] == "high" else 0.5)
@@ -621,6 +808,8 @@ def main():
                 state.record(s["symbol"], s["direction"], s["conviction"])
     if shadow is not None and shadow_q:
         add_shadows(shadow, shadow_q, by_sym, cfg, args.dry_run)
+    if shadow is not None and BASELINE_Q:
+        add_baseline(shadow, cfg, args.dry_run)
     if sent == 0:
         send_no_signal(signals, by_sym, cands, blocked, book, shadow, context, cfg, args.dry_run)
     if not args.dry_run:

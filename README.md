@@ -412,3 +412,38 @@ Varian dipilih dari data **in-sample** (s.d. 30 Jun 2025) lalu diuji di **out-of
 
 Jalankan: tab **Actions → backtest → Run workflow** (±10–30 menit). Hasil tersimpan di
 `backtest/REPORT.md`, `backtest/results.json`, `backtest/trades_top.csv.gz`.
+
+## Strategi v3 (aktif sejak 27 Des 2026): berbasis hasil backtest
+
+Hasil backtest (`backtest/REPORT.md`, data 2022–2026, 128 aset) menunjukkan dua hal:
+1. **Cara keluar adalah sumber keunggulan.** TP tetap 1R/2R/3R + time stop hanya ±0R. Trailing stop
+   (biarkan profit berjalan) mengubah entry yang sama menjadi +0,2..+0,3R per trade di data uji.
+2. **7 pilar tidak memprediksi hasil** (jurnal 254 trade): pilar ✅ dan ❌ hasilnya sama.
+
+Karena itu keputusan sinyal sekarang memakai `agent/strategy.py`, yang memanggil logika yang SAMA dengan
+backtest (`backtest/engine.py`) pada candle harian terakhir yang sudah tutup:
+
+| Pasar | Masuk | SL | Arah | Uji out-of-sample |
+|---|---|---|---|---|
+| Saham AS | momentum searah tren (core) | struktur | BUY | +0,28R/trade, PF 1,5, 289 trade |
+| Komoditas | core | struktur | BUY | positif, sampel kecil |
+| Crypto (80 teratas) | core atau breakout 55 hari | 3×ATR | BUY & SELL | +0,25..+0,34R, PF 1,6–2,2 |
+| IDX | — | — | nonaktif | tidak ada varian yang konsisten untung |
+
+Keluar: SL awal → ke entry setelah harga **tutup** ≥ +1R → trailing 3×ATR dari harga tutup terbaik.
+Tidak ada TP tetap; +1R/+2R/+3R hanya penanda. Win rate ±30–40%: banyak rugi kecil, sedikit untung besar.
+Pilar tetap ditampilkan dan menentukan HIGH (skor ≥ 0,6 tanpa ❌, risiko 1%) atau MODERATE (0,5%).
+Satu-satunya yang menahan sinyal: laporan laba ≤ 2 hari. Atur di `config.yaml` bagian `strategy`
+(`enabled: false` = kembali ke sistem lama). Posisi lama tetap dikelola dengan aturan lamanya.
+
+## Mode quant (aktif bersama strategi v3)
+
+- **Risiko kecil**: 0,25% modal per trade (`quant.risk_pct`) sampai hasil live ≥ 50 trade.
+- **Batas risiko portofolio**: total risiko posisi v3 yang SL-nya belum di entry maks 2,5%; sinyal baru ditahan.
+- **Kill switch per pasar**: drawdown live (R) ≥ drawdown terburuk backtest → sinyal pasar itu berhenti, Anda
+  dikabari sekali. Lanjutkan dengan mengisi `quant.reset_after: "YYYY-MM-DD"`.
+- **Uji A/B langsung**: strategi lama (TP 1/2/3R, BUY & SELL) dilacak diam-diam sebagai pembanding; laporan
+  Senin menampilkan hasil keduanya berdampingan.
+- **Backtest diperluas**: saham & komoditas sejak 2010, crypto sejak 2019, dengan walk-forward per tahun
+  (varian dipilih hanya dari data sebelum tahun yang diuji) dan t-stat. Ekspor `backtest/paths.npz` untuk
+  studi win rate (ambil profit sebagian, filter masuk, lebar SL).

@@ -164,6 +164,7 @@ tracking:                        # pantau sinyal yang sudah dikirim sampai TP3 a
   move_sl_to_entry_after_tp1: true   # setelah TP1, SL digeser ke entry (break-even)
   move_sl_to_tp1_after_tp2: true     # setelah TP2, SL digeser ke TP1 (mengunci profit)
   max_days: 30                       # berhenti melacak jika 30 hari belum menyentuh TP3/SL
+  trail_max_days: 120                # strategi v3 (trailing): tutup paksa setelah 120 hari (sama dengan backtest)
   time_stop_days:                    # TIME STOP: TP1 belum tercapai dalam X hari -> tutup di harga sekarang
     crypto: 7                        # 7 hari
     us: 14                           # 14 hari kalender = 10 hari bursa
@@ -199,6 +200,7 @@ shadow:
   enabled: true
   max_new_per_run: 8
   max_open: 80
+  max_open_baseline: 200   # pembanding A/B: strategi lama (TP 1/2/3R) dilacak diam-diam di samping v3
 
 # Penyesuaian otomatis: tiap minggu (bersama laporan Senin) bot menilai hasil sinyal asli & bayangan, lalu
 # menggeser setelan SATU langkah dalam batas aman (anti-chase, skor berita, veto smart money, pilar wajib
@@ -213,3 +215,27 @@ tuning:
   skip_profitable_relax_pct: 40  # >40% SKIP untung setelah 7 hari -> longgarkan threshold satu tingkat
   relax_avg_r: 0.3       # longgarkan jika yang diblokir rata-rata >= +0.3R (dan menang >= 50%)
   tighten_avg_r: -0.3    # ketatkan jika yang dikirim rata-rata <= -0.3R
+
+# =============================================================================================================
+# STRATEGI v3 (terbukti backtest, lihat backtest/REPORT.md). Mengganti keputusan sinyal lama (analis + 7 pilar):
+# pilar tetap ditampilkan & menentukan HIGH/MODERATE, tetapi TIDAK memblokir (pilar tidak memprediksi hasil di
+# 254 trade nyata+bayangan). enabled: false = kembali ke sistem lama.
+strategy:
+  enabled: true
+  trail_atr: 3.0             # trailing stop: 3x ATR dari harga TUTUP terbaik; SL ke entry setelah tutup >= +1R
+  high_min_score: 0.6        # HIGH bila skor pilar >= 0,6 tanpa pilar ❌ (risiko 1%); selain itu MODERATE (0,5%)
+  crypto:    {enabled: true,  families: [core, breakout], sl: 3.0, sides: both, regime: false, top_n: 80}
+  us:        {enabled: true,  families: [core], sl: struct, sides: long, regime: true}
+  commodity: {enabled: true,  families: [core], sl: struct, sides: long, regime: false}
+  idx:       {enabled: false, families: [core], sl: struct, sides: long, regime: true}   # tidak ada varian untung di backtest
+
+# Pengaman ala quant untuk strategi v3 (lihat agent/quant.py & laporan Senin bagian "Pengaman quant").
+quant:
+  risk_pct: 0.25                 # risiko per trade (% modal) sampai hasil live >= 50 trade
+  max_portfolio_risk_pct: 2.5    # total risiko posisi v3 yang SL-nya belum di entry; lebih dari ini sinyal ditahan
+  kill_switch_r:                 # jeda pasar bila drawdown live (R) >= drawdown terburuk backtest
+    crypto: 20
+    us: 25
+    commodity: 8
+    idx: 15
+  reset_after: null              # isi "YYYY-MM-DD" untuk melanjutkan pasar yang dijeda (trade sebelumnya diabaikan)
