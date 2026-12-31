@@ -3670,7 +3670,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": 2.7,
-   "eval_7d_pct": null
+   "eval_7d_pct": -79.08
   },
   {
    "ts_ms": 1798074778519,
@@ -3996,7 +3996,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 19.99,
-   "eval_7d_pct": null
+   "eval_7d_pct": 39.63
   },
   {
    "ts_ms": 1798092044841,
@@ -4269,7 +4269,7 @@
     "pilar belum cukup: Tren, Rezim, Katalis"
    ],
    "eval_24h_pct": -4.85,
-   "eval_7d_pct": null
+   "eval_7d_pct": 3.18
   },
   {
    "ts_ms": 1798107257919,
@@ -4334,7 +4334,7 @@
     "Smart money berlawanan"
    ],
    "eval_24h_pct": 2.06,
-   "eval_7d_pct": null
+   "eval_7d_pct": 25.02
   },
   {
    "ts_ms": 1798114433730,
@@ -13453,7 +13453,7 @@
    "reasons": [
     "pilar belum cukup: Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 13.76,
    "eval_7d_pct": null
   },
   {
@@ -14183,7 +14183,7 @@
    "reasons": [
     "pilar belum cukup: Rezim, Katalis, Timing"
    ],
-   "eval_24h_pct": null,
+   "eval_24h_pct": 1.42,
    "eval_7d_pct": null
   },
   {
