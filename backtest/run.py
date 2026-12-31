@@ -58,14 +58,91 @@ def run_variant(assets, fam, ex, sl, side, reg) -> list[E.Trade]:
     return trades
 
 
+LIVE_V3 = {"us": ["core|trail|sl=struct|long|rezim=on"],
+           "commodity": ["core|trail|sl=struct|long|rezim=off"],
+           "crypto": ["core|trail|sl=3.0|both|rezim=off", "breakout|trail|sl=3.0|both|rezim=off"]}
+BASELINE = "core|live|sl=struct|both|rezim=off"
+
+
+def walk_forward(results, keep, first_year=2013, min_is=40) -> dict:
+    """Walk-forward berjangkar per pasar: tiap tahun Y, pilih varian terbaik HANYA dari trade sebelum 1 Jan Y,
+    lalu catat hasilnya di tahun Y. Gabungan tahun-tahun itu = kinerja out-of-sample yang jujur."""
+    out = {}
+    years = sorted({t.t_in.year for tr in keep.values() for t in tr})
+    for m in ("crypto", "us", "idx", "commodity"):
+        series, picks = [], []
+        for y in years:
+            if y < first_year:
+                continue
+            cut = pd.Timestamp(f"{y}-01-01")
+            best, best_key = None, None
+            for name, tr in keep.items():
+                past = [t for t in tr if t.market == m and t.t_in < cut]
+                if len(past) < min_is:
+                    continue
+                s = E.stats(past)
+                key = (s["avg_r"], s["sum_r"])
+                if best_key is None or key > best_key:
+                    best, best_key = name, key
+            if best is None:
+                continue
+            nxt = [t for t in keep[best] if t.market == m and t.t_in.year == y]
+            series += nxt
+            picks.append({"year": y, "variant": best, **E.stats(nxt)})
+        out[m] = {"total": E.stats(series), "years": picks}
+    return out
+
+
+def live_yearly(keep) -> dict:
+    """Kinerja per tahun aturan yang dipakai bot live (v3) dan strategi lama (pembanding)."""
+    res = {}
+    for m, names in LIVE_V3.items():
+        tr = [t for n in names for t in keep.get(n, []) if t.market == m]
+        res[f"v3 {m}"] = {"total": E.stats(tr), "years": E.by(tr, lambda t: t.t_in.year)}
+        b = [t for t in keep.get(BASELINE, []) if t.market == m]
+        res[f"lama {m}"] = {"total": E.stats(b), "years": E.by(b, lambda t: t.t_in.year)}
+    return res
+
+
+def _f2(s: dict) -> str:
+    if not s or not s.get("n"):
+        return "0 trade"
+    return (f"{s['n']} trade, menang {s['win']:.0f}%, rata {s['avg_r']:+.2f}R, t {s.get('t')}, "
+            f"PF {s.get('pf')}, DD {s['max_dd_r']:.0f}R")
+
+
+def report_wf(wf, live) -> str:
+    L = ["# Walk-forward (uji paling jujur)", "",
+         "Tiap tahun, varian dipilih hanya dari data sebelum tahun itu, lalu dinilai di tahun itu. "
+         "t ≥ 2 = kemungkinan nyata; t ≥ 3 = kuat walau sudah menguji banyak varian.", "",
+         "| Pasar | Gabungan out-of-sample |", "|---|---|"]
+    for m, v in wf.items():
+        L.append(f"| {m} | {_f2(v['total'])} |")
+    for m, v in wf.items():
+        if v["years"]:
+            L += ["", f"**{m}** per tahun: " + "; ".join(
+                f"{p['year']}: {p.get('sum_r', 0):+.0f}R/{p.get('n', 0)} (`{p['variant']}`)" for p in v["years"])]
+    L += ["", "## Aturan bot live (v3) vs strategi lama, per tahun", "", "| Aturan | Semua tahun | Per tahun (R) |",
+          "|---|---|---|"]
+    for k, v in live.items():
+        yrs = "; ".join(f"{y}: {s['sum_r']:+.0f}" for y, s in v["years"].items())
+        L.append(f"| {k} | {_f2(v['total'])} | {yrs} |")
+    return "\n".join(L) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--crypto", type=int, default=70)
+    ap.add_argument("--export-only", action="store_true", help="hanya ekspor jalur sinyal (tanpa 108 varian)")
     args = ap.parse_args()
     t0 = time.time()
     data = D.load_all(args.crypto, use_cache=not args.no_cache)
     assets = prepare(data)
+    from .export import export
+    export(assets, str(OUT / "paths.npz"))
+    if args.export_only:
+        return
     first = min(x.index[200] for _, _, x in assets if len(x) > 200)
     last = max(x.index[-1] for _, _, x in assets)
 
@@ -86,6 +163,9 @@ def main():
         keep[name] = tr
         if (k + 1) % 10 == 0:
             log.info("Varian %d/%d (%.0f dtk)", k + 1, len(grid), time.time() - t0)
+
+    wf = walk_forward(results, keep)
+    live = live_yearly(keep)
 
     # pilih berdasarkan IN-SAMPLE saja
     cand = [r for r in results if r["is"].get("n", 0) >= MIN_N_IS]
@@ -108,8 +188,9 @@ def main():
                                                                                      for m in ("crypto", "us", "idx", "commodity")},
             "seconds": round(time.time() - t0)}
     json.dump({"meta": meta, "results": results, "top_is": [r["name"] for r in top],
-               "proven": [r["name"] for r in proven]}, open(OUT / "results.json", "w"), indent=1, default=str)
-    (OUT / "REPORT.md").write_text(report(meta, results, baseline, top, proven))
+               "proven": [r["name"] for r in proven], "walk_forward": wf, "live_yearly": live},
+              open(OUT / "results.json", "w"), indent=1, default=str)
+    (OUT / "REPORT.md").write_text(report_wf(wf, live) + "\n" + report(meta, results, baseline, top, proven))
     log.info("Selesai dalam %.0f detik. Terbukti: %d varian", time.time() - t0, len(proven))
 
 

@@ -1,6 +1,6 @@
 """Unduh data harian untuk backtest (dijalankan di GitHub Actions; butuh akses internet).
 
-Crypto  : OKX (ccxt), pasangan USDT spot dengan volume terbesar, sejak START.
+Crypto  : OKX (ccxt), pasangan USDT spot dengan volume terbesar, sejak START_CRYPTO.
 Saham AS: Yahoo Finance (big cap tetap, lihat US).
 IDX     : Yahoo Finance (saham likuid, lihat IDX).
 Komoditas: emas, perak, minyak (Yahoo futures).
@@ -19,7 +19,8 @@ import pandas as pd
 
 log = logging.getLogger(__name__)
 
-START = "2022-01-01"
+START = "2010-01-01"          # saham & komoditas (Yahoo)
+START_CRYPTO = "2019-01-01"   # crypto (OKX); sebelum ini likuiditas/daftar koin terlalu berbeda
 CACHE = Path("backtest/cache")
 
 US = ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "BRK-B", "JPM", "V", "MA", "LLY", "UNH",
@@ -94,7 +95,7 @@ def okx_daily(symbols: list[str]) -> dict[str, pd.DataFrame]:
     import ccxt
 
     ex = ccxt.okx({"enableRateLimit": True})
-    since0 = ex.parse8601(START + "T00:00:00Z")
+    since0 = ex.parse8601(START_CRYPTO + "T00:00:00Z")
     out = {}
     for k, sym in enumerate(symbols):
         rows, since, now = [], since0, ex.milliseconds()

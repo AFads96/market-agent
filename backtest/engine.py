@@ -254,7 +254,7 @@ def _run(o, h, l, c, atr, i, side, e, sl0, risk, kind, tstop):
             if not be and side * (best - e) >= risk:
                 be = True
                 sl = max(sl, e) if side > 0 else min(sl, e)
-            trail = best - side * 3.0 * atr[j]
+            trail = best - side * 3.0 * atr[i]   # ATR saat masuk (sama dengan pelacak live)
             sl = max(sl, trail) if side > 0 else min(sl, trail)
         # 4) time stop (hanya exit live, jika belum ada TP)
         if kind == "live" and tp_hit == 0 and j - i >= tstop:
@@ -274,7 +274,10 @@ def stats(trades: list[Trade]) -> dict:
     eq = np.cumsum(r[order])
     dd = float((np.maximum.accumulate(np.concatenate([[0], eq])) - np.concatenate([[0], eq])).max())
     gw, gl = r[r > 0].sum(), -r[r < 0].sum()
+    sd = float(r.std(ddof=1)) if len(r) > 1 else 0.0
+    tstat = round(float(r.mean()) / (sd / math.sqrt(len(r))), 2) if sd > 0 else None
     return {"n": int(len(r)), "win": round(float((r > 0).mean() * 100), 1), "avg_r": round(float(r.mean()), 3),
+            "t": tstat,
             "sum_r": round(float(r.sum()), 1), "pf": round(float(gw / gl), 2) if gl > 0 else None,
             "max_dd_r": round(dd, 1), "avg_bars": round(float(np.mean([t.bars for t in trades])), 1)}
 
