@@ -1,76 +1,6 @@
 {
  "open": [
   {
-   "id": "95199ecf",
-   "symbol": "WEN/USDT",
-   "market": "crypto",
-   "data_symbol": "WEN/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 9.029,
-   "sl_initial": 8.55401,
-   "sl": 9.029,
-   "sl_kind": "break-even",
-   "tps": [
-    9.50399,
-    9.97898,
-    10.45397
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    true,
-    false,
-    false
-   ],
-   "sent_ms": 1796091944714,
-   "checked_ms": 1798646400000,
-   "msg_id": 77,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "plan_ms": 1796184162697
-  },
-  {
-   "id": "dfb5283b",
-   "symbol": "AMAT",
-   "market": "us",
-   "data_symbol": "AMAT",
-   "exchange": null,
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 331.63,
-   "sl_initial": 358.1604,
-   "sl": 331.63,
-   "sl_kind": "break-even",
-   "tps": [
-    305.0996,
-    278.5692,
-    252.03879999999998
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    true,
-    false,
-    false
-   ],
-   "sent_ms": 1796091951060,
-   "checked_ms": 1798646400000,
-   "msg_id": 81,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "plan_ms": 1796184162697
-  },
-  {
    "id": "28d7c2bf",
    "symbol": "NKE/USDT",
    "market": "crypto",
@@ -98,7 +28,7 @@
     false
    ],
    "sent_ms": 1796136267189,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 85,
    "entry_mode": "market",
    "filled": true,
@@ -133,7 +63,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -167,7 +97,7 @@
     false
    ],
    "sent_ms": 1797354755605,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 102,
    "entry_mode": "market",
    "filled": true,
@@ -234,7 +164,7 @@
     false
    ],
    "sent_ms": 1797440558048,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 140,
    "entry_mode": "market",
    "filled": true,
@@ -300,7 +230,7 @@
     false
    ],
    "sent_ms": 1797520409470,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 174,
    "entry_mode": "market",
    "filled": true,
@@ -364,7 +294,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -430,7 +360,7 @@
     false
    ],
    "sent_ms": 1797563679841,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 187,
    "entry_mode": "market",
    "filled": true,
@@ -497,7 +427,7 @@
     false
    ],
    "sent_ms": 1797603215485,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 196,
    "entry_mode": "market",
    "filled": true,
@@ -563,7 +493,7 @@
     false
    ],
    "sent_ms": 1797605772857,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 202,
    "entry_mode": "market",
    "filled": true,
@@ -629,7 +559,7 @@
     false
    ],
    "sent_ms": 1797628396291,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 220,
    "entry_mode": "market",
    "filled": true,
@@ -693,7 +623,7 @@
     false
    ],
    "sent_ms": 1797632038312,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 226,
    "entry_mode": "market",
    "filled": true,
@@ -757,7 +687,7 @@
     false
    ],
    "sent_ms": 1797768814811,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798663500000,
    "msg_id": 259,
    "entry_mode": "market",
    "filled": true,
@@ -821,7 +751,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -1019,7 +949,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798646400000,
+   "checked_ms": 1798693200000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -7390,10 +7320,86 @@
    "closed_reason": "time stop",
    "closed_price": 60.01,
    "closed_ms": 1798506797394
+  },
+  {
+   "id": "95199ecf",
+   "symbol": "WEN/USDT",
+   "market": "crypto",
+   "data_symbol": "WEN/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 9.029,
+   "sl_initial": 8.55401,
+   "sl": 9.029,
+   "sl_kind": "break-even",
+   "tps": [
+    9.50399,
+    9.97898,
+    10.45397
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    true,
+    false,
+    false
+   ],
+   "sent_ms": 1796091944714,
+   "checked_ms": 1798693200000,
+   "msg_id": 77,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697,
+   "closed_reason": "kedaluwarsa",
+   "closed_price": 9.879,
+   "closed_ms": 1798693898744
+  },
+  {
+   "id": "dfb5283b",
+   "symbol": "AMAT",
+   "market": "us",
+   "data_symbol": "AMAT",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 331.63,
+   "sl_initial": 358.1604,
+   "sl": 331.63,
+   "sl_kind": "break-even",
+   "tps": [
+    305.0996,
+    278.5692,
+    252.03879999999998
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    true,
+    false,
+    false
+   ],
+   "sent_ms": 1796091951060,
+   "checked_ms": 1798663500000,
+   "msg_id": 81,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "plan_ms": 1796184162697,
+   "closed_reason": "kedaluwarsa",
+   "closed_price": 291.260009765625,
+   "closed_ms": 1798693898744
   }
  ],
  "meta": {
   "last_report": "2026-12-28",
-  "last_nosignal_ms": 1798643517993
+  "last_nosignal_ms": 1798693966632
  }
 }
