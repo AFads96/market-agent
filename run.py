@@ -14,7 +14,7 @@ import sys
 import yaml
 
 from agent.fmt import action_label, conv_label
-from agent import analyst, confluence, news, notifier, skip_log, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
+from agent import analyst, confluence, rules_analyst, news, notifier, skip_log, smart_money, technicals, trade_plan, tracker, universe, x_sentiment
 from agent.state import AlertState
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -336,8 +336,26 @@ def strategy_signals(cands: list[dict], cfg: dict) -> list[dict]:
         hi = (res.get("score") or 0) >= float(cfg.get("strategy", {}).get("high_min_score", 0.6)) and not res.get("bad")
         conv = "high" if hi else "low"
         earn = [v for v in res.get("veto") or [] if v.startswith("laporan laba")]
+        gate = st.get("short_gate")
+        if gate:
+            # SELL crypto: hanya dikirim bila setup ketat + pilar sangat mendukung + berita negatif kuat
+            sc = strategy.mcfg(cfg, "crypto").get("short") or {}
+            fail = []
+            if gate.startswith("shadow:"):
+                fail.append(gate.split(":", 1)[1])
+            if (res.get("score") or 0) < float(sc.get("min_score", 0.6)):
+                fail.append(f"skor pilar {res.get('score') or 0:+.2f} < {float(sc.get('min_score', 0.6)):g}")
+            if (res.get("bad") or 0) > int(sc.get("max_bad", 1)):
+                fail.append(f"{res['bad']} pilar berlawanan (maks {int(sc.get('max_bad', 1))})")
+            if sc.get("require_news", True):
+                ns = rules_analyst.news_sentiment(c.get("news", []))
+                if -ns["score"] < float(sc.get("news_min_score", 2.0)):
+                    fail.append(f"berita belum negatif kuat (skor {ns['score']:+.1f})")
+            if fail:
+                earn = ["SELL crypto ketat: " + "; ".join(fail)]
         res = {**res, "conviction": "skip" if earn else conv, "veto": earn, "missing_mandatory": [],
-               "near_miss": ("veto: laporan laba dekat" if earn else None),
+               "near_miss": (("veto: laporan laba dekat" if earn[0].startswith("laporan laba") else
+                              "SELL crypto: tidak lolos syarat ketat") if earn else None),
                "risk_pct": float((cfg.get("quant") or {}).get("risk_pct", 0.25)), "min_rr": None}
         s["confluence"] = res
         s["conviction"] = res["conviction"]
@@ -389,6 +407,10 @@ def add_shadows(shadow, queue, by_sym: dict, cfg: dict, dry_run: bool) -> None:
             continue
         cand = by_sym[s["symbol"]]
         plan = s.get("plan")
+        if plan is None and s.get("setup"):
+            from agent import strategy
+            plan = strategy.plan(s["setup"], cand["asset"].market, cfg.get("trade_plan", {}))
+            plan["risk_pct"] = float((cfg.get("quant") or {}).get("risk_pct", 0.25))
         if plan is None:
             try:
                 plan = trade_plan.build(cand.get("df"), cand["tech"], s["direction"],
@@ -665,6 +687,8 @@ def main():
                 # pengaman quant: kill switch per pasar & batas risiko total portofolio
                 from agent import quant
                 mkt0 = by_sym[s["symbol"]]["asset"].market
+                if mkt0 == "crypto" and s["direction"] == "bearish":
+                    mkt0 = "crypto_short"
                 stop = quant.paused(book.data, cfg).get(mkt0)
                 if stop:
                     log.info("TERTAHAN kill switch %s: %d trade terakhir %.1fR <= -%gR", mkt0, min(stop["n"], stop["window"]),

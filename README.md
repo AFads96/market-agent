@@ -458,3 +458,14 @@ Satu-satunya yang menahan sinyal: laporan laba ≤ 2 hari. Atur di `config.yaml`
   juga tidak konsisten antara periode.
 - **Kill switch**: jeda pasar bila total 50 trade terakhir lebih buruk dari periode 50-trade terburuk backtest
   (saham AS −38R, komoditas −15R, crypto −10R).
+
+## SELL crypto (jalur ketat, eksperimen)
+
+SELL crypto umum rugi di 2019–2026, jadi SELL hanya dikirim bila SEMUA syarat terpenuhi:
+1. Breakdown ke low 55 hari (harga di bawah MA200, MA50 < MA200), SL 3×ATR. Backtest: dengan syarat 2,
+   41 trade, menang 73%, +0,35R (t 2,1, sampel kecil).
+2. BTC turun dalam 30 hari terakhir.
+3. Pilar longgar: skor pilar tidak negatif dan maksimal 1 pilar ❌.
+4. Berita negatif kuat (skor sentimen ≤ −2).
+Setup SELL yang tidak lolos dilacak diam-diam (sinyal bayangan) dan muncul di laporan Senin. Kill switch
+SELL crypto terpisah (−6R per 50 trade). Matikan dengan `strategy.crypto.short.enabled: false`.

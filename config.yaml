@@ -226,7 +226,21 @@ strategy:
   partial_r: 1.0             # TP1 di +1R ...
   partial_frac: 0.3333       # ... ambil 1/3 posisi (studi win rate: win rate ±31% -> ±49%, rata-rata R hampir sama)
   high_min_score: 0.6        # HIGH bila skor pilar >= 0,6 tanpa pilar ❌ (risiko 1%); selain itu MODERATE (0,5%)
-  crypto:    {enabled: true,  families: [core, breakout], sl: 3.0, sides: long, regime: false, top_n: 80}   # SELL crypto rugi di 15 thn data
+  crypto:
+    enabled: true
+    families: [core, breakout]   # BUY: momentum searah tren atau breakout 55 hari
+    sl: 3.0
+    sides: long                  # SELL crypto umum rugi di 2019-2026 -> hanya lewat jalur "short" ketat di bawah
+    regime: false
+    top_n: 80
+    short:                       # SELL crypto KETAT (eksperimen): semua syarat harus terpenuhi
+      enabled: true
+      families: [breakout]       # hanya breakdown ke low 55 hari (di bawah MA200, MA50 < MA200)
+      btc_ret30_max: 0.0         # BTC turun dalam 30 hari terakhir
+      min_score: 0.0             # pilar longgar: skor pilar tidak negatif (tidak condong melawan SELL) ...
+      max_bad: 1                 # ... dan maksimal 1 pilar ❌ (syarat 1 & 2 yang terbukti di backtest)
+      require_news: true         # berita harus negatif kuat ...
+      news_min_score: 2.0        # ... skor sentimen <= -2
   us:        {enabled: true,  families: [core], sl: struct, sides: long, regime: true}
   commodity: {enabled: true,  families: [core], sl: struct, sides: long, regime: false}
   idx:       {enabled: false, families: [core], sl: struct, sides: long, regime: true}   # tidak ada varian untung di backtest
@@ -238,6 +252,7 @@ quant:
   kill_switch_window: 50         # kill switch menilai 50 trade v3 terakhir per pasar ...
   kill_switch_r:                 # ... jeda bila totalnya <= -X R (lebih buruk dari periode 50-trade terburuk di backtest)
     crypto: 10
+    crypto_short: 6              # SELL crypto ketat (eksperimen) dinilai terpisah
     us: 38
     commodity: 15
     idx: 15
