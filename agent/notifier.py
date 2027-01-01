@@ -28,6 +28,8 @@ BACKTEST_TXT = {
     "us": "2010-2026: 3.250 trade, menang ±49%, rata-rata +0,27R/trade (t 7,9); 2022-2026 +0,31R",
     "crypto": "2019-2026 (BUY saja): 118 trade, menang ±55%, rata-rata +0,48R/trade (t 3,2)",
     "commodity": "2010-2026: 194 trade, menang ±49%, rata-rata +0,32R/trade (sampel kecil, t 1,9)",
+    "crypto_short": "SELL ketat (breakdown 55 hari + BTC turun 30 hari), 2019-2026: 41 trade, menang ±73%, "
+                    "+0,35R/trade (t 2,1; SAMPEL KECIL, eksperimen) + syarat live: pilar tidak melawan (maks 1 ❌) & berita negatif kuat",
 }
 
 
@@ -81,7 +83,7 @@ def format_message(sig: dict, cand: dict, context: dict | None = None) -> str:
     if link and str(link).startswith("http"):
         lines.append(f'🔗 <a href="{html.escape(link, quote=True)}">Sumber berita</a>')
     if sig.get("engine") == "strategy":
-        bt = BACKTEST_TXT.get(a.market)
+        bt = BACKTEST_TXT.get("crypto_short" if (a.market == "crypto" and sig["direction"] == "bearish") else a.market)
         if bt:
             lines.append(f"🧪 <b>Bukti backtest</b> (data 2022-2026, uji di data yang tidak dipakai memilih): {e(bt)}")
     engine = ("🤖 Analisis: Claude AI" if sig.get("engine") == "claude" else

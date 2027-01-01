@@ -13,12 +13,19 @@ from datetime import datetime, timezone
 
 from .report import trade_r
 
-MK = {"crypto": "crypto", "us": "saham AS", "idx": "IDX", "commodity": "komoditas"}
+MK = {"crypto": "crypto BUY", "crypto_short": "crypto SELL", "us": "saham AS", "idx": "IDX", "commodity": "komoditas"}
+
+
+def _mkey(t: dict) -> str:
+    """Kelompok kill switch: SELL crypto dinilai terpisah (eksperimen, sampel kecil)."""
+    m = t.get("market")
+    return "crypto_short" if (m == "crypto" and t.get("direction") == "bearish") else m
 
 
 def qcfg(cfg: dict) -> dict:
     return {"risk_pct": 0.25, "max_portfolio_risk_pct": 2.5,
-            "kill_switch_r": {"crypto": 10, "us": 38, "commodity": 15, "idx": 15}, "kill_switch_window": 50,
+            "kill_switch_r": {"crypto": 10, "crypto_short": 6, "us": 38, "commodity": 15, "idx": 15},
+            "kill_switch_window": 50,
             "reset_after": None,
             **(cfg.get("quant") or {})}
 
@@ -57,7 +64,7 @@ def drawdown(book_data: dict, cfg: dict) -> dict:
         r = trade_r(t)
         if r is None:
             continue
-        m = t.get("market")
+        m = _mkey(t)
         st = out.setdefault(m, {"n": 0, "sum_r": 0.0, "peak": 0.0, "dd_r": 0.0})
         st["n"] += 1
         st["sum_r"] += r
@@ -68,7 +75,7 @@ def drawdown(book_data: dict, cfg: dict) -> dict:
     for t in rows:
         r = trade_r(t)
         if r is not None:
-            recent.setdefault(t.get("market"), []).append(r)
+            recent.setdefault(_mkey(t), []).append(r)
     for m, st in out.items():
         st["limit"] = float(lim.get(m, 20)) if isinstance(lim, dict) else float(lim)
         st["recent_r"] = sum(recent.get(m, [])[-w:])

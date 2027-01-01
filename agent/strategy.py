@@ -29,7 +29,11 @@ log = logging.getLogger(__name__)
 
 DEFAULT = {
     "crypto": {"enabled": True, "families": ["core", "breakout"], "sl": 3.0, "sides": "long", "regime": False,
-               "top_n": 80},
+               "top_n": 80,
+               # SELL crypto KETAT: hanya breakdown 55 hari saat BTC turun 30 hari (backtest 2019-2026: 41 trade,
+               # menang 73%, +0,35R, sampel kecil) + syarat live: pilar tidak condong melawan & berita negatif kuat.
+               "short": {"enabled": True, "families": ["breakout"], "btc_ret30_max": 0.0, "min_score": 0.0, "max_bad": 1,
+                         "require_news": True, "news_min_score": 2.0}},
     "us": {"enabled": True, "families": ["core"], "sl": "struct", "sides": "long", "regime": True},
     "commodity": {"enabled": True, "families": ["core"], "sl": "struct", "sides": "long", "regime": False},
     "idx": {"enabled": False, "families": ["core"], "sl": "struct", "sides": "long", "regime": True},
@@ -100,6 +104,23 @@ def evaluate(asset, df: pd.DataFrame, bench: pd.DataFrame | None, cfg: dict, pri
         elif c.get("sides") == "both" and bool(sh.iloc[-1]):
             fams.append(fam)
             side = side or -1
+    short_gate = None
+    sc = c.get("short") or {}
+    if not side and m == "crypto" and sc.get("enabled"):
+        # kandidat SELL crypto: dinilai terpisah dengan syarat ketat
+        raw = [fam for fam in ("core", "breakout") if bool(E.signals(x, fam, m)[1].iloc[-1])]
+        if raw:
+            strict = [f for f in raw if f in sc.get("families", ["breakout"])]
+            btc30 = float(x.b_ret30.iloc[-1]) if x.b_ret30.iloc[-1] == x.b_ret30.iloc[-1] else None
+            btc_ok = btc30 is not None and btc30 < float(sc.get("btc_ret30_max", 0.0))
+            side, fams = -1, raw
+            if strict and btc_ok:
+                short_gate = "strict"
+                fams = strict
+            else:
+                why = ("bukan breakdown 55 hari" if not strict else
+                       f"BTC tidak sedang turun 30 hari ({btc30:+.1f}%)" if btc30 is not None else "data BTC kosong")
+                short_gate = "shadow:" + why
     if not side:
         return None
     row = x.iloc[-1]
@@ -117,6 +138,7 @@ def evaluate(asset, df: pd.DataFrame, bench: pd.DataFrame | None, cfg: dict, pri
     if side * (p - sig_close) > 1.0 * atr:
         return {"skip": f"harga sudah lari {side * (p - sig_close) / atr:.1f}x ATR dari penutupan candle sinyal"}
     return {"direction": "bullish" if bull else "bearish", "families": fams, "sl": sl, "atr": atr,
+            "short_gate": short_gate, "btc_ret30": float(x.b_ret30.iloc[-1]) if m == "crypto" else None,
             "atr_pct": atr / p * 100, "signal_close": sig_close, "signal_date": str(x.index[-1].date()),
             "trail_atr": float((cfg.get("strategy") or {}).get("trail_atr", 4.0)),
             "partial_r": float((cfg.get("strategy") or {}).get("partial_r", 1.0)),
@@ -125,6 +147,7 @@ def evaluate(asset, df: pd.DataFrame, bench: pd.DataFrame | None, cfg: dict, pri
 
 
 FAM_SHORT = {"core": "momentum searah tren", "breakout": "breakout 55 hari"}
+FAM_SHORT_SELL = {"core": "momentum turun searah tren", "breakout": "breakdown 55 hari (low terendah)"}
 FAM_TXT = {"core": "momentum searah tren (pemicu teknikal + tren 12 bulan + kekuatan relatif)",
            "breakout": "breakout 55 hari searah tren MA200"}
 
@@ -168,8 +191,8 @@ def signal(setup: dict, cand: dict, conviction: str) -> dict:
     risks.append("win rate backtest ±50%: separuh trade kena SL; untung dari TP1 + sisa posisi yang dibiarkan berjalan")
     return {
         "symbol": a.symbol, "direction": setup["direction"], "conviction": conviction, "engine": "strategy",
-        "headline": ("Setup BUY" if bull else "Setup SELL") + " terbukti backtest: "
-                    + " + ".join(FAM_SHORT[f] for f in setup["families"]),
+        "headline": ("Setup BUY terbukti backtest: " + " + ".join(FAM_SHORT[f] for f in setup["families"]) if bull
+                     else "Setup SELL (syarat ketat): " + " + ".join(FAM_SHORT_SELL[f] for f in setup["families"])),
         "reason": reason,
         "news_potential": "TP1 di +1R (ambil 1/3), sisa posisi ikut tren selama trailing stop belum tersentuh.",
         "technical": f"Tren {t.get('trend')}, RSI {t.get('rsi14')}, ATR {setup['atr_pct']:.1f}%"
