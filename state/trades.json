@@ -960,7 +960,7 @@
    "trail_atr": 3.0,
    "atr": 61.737849489011204,
    "risk_pct": 0.25,
-   "best": 3586.1,
+   "best": 3585.4,
    "day": "2027-01-01",
    "day_close": 3585.4,
    "families": [
@@ -1041,7 +1041,7 @@
    "risk_pct": 0.25,
    "best": 3.7416e-06,
    "day": "2027-01-01",
-   "day_close": 3.7298e-06,
+   "day_close": 3.7341e-06,
    "families": [
     "core"
    ]
@@ -1118,9 +1118,9 @@
    "trail_atr": 3.0,
    "atr": 0.00732075146618187,
    "risk_pct": 0.25,
-   "best": 0.10439,
+   "best": 0.10343,
    "day": "2027-01-01",
-   "day_close": 0.10343,
+   "day_close": 0.10367,
    "families": [
     "core"
    ]
@@ -1199,7 +1199,7 @@
    "risk_pct": 0.25,
    "best": 42.36,
    "day": "2027-01-01",
-   "day_close": 42.38,
+   "day_close": 42.39,
    "families": [
     "core"
    ]
