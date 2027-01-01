@@ -962,7 +962,7 @@
    "risk_pct": 0.25,
    "best": 3585.4,
    "day": "2027-01-01",
-   "day_close": 3584.7,
+   "day_close": 3584.5,
    "families": [
     "core"
    ]
@@ -1041,7 +1041,7 @@
    "risk_pct": 0.25,
    "best": 3.7416e-06,
    "day": "2027-01-01",
-   "day_close": 3.7622e-06,
+   "day_close": 3.7737e-06,
    "families": [
     "core"
    ]
@@ -1120,7 +1120,7 @@
    "risk_pct": 0.25,
    "best": 0.10343,
    "day": "2027-01-01",
-   "day_close": 0.10464,
+   "day_close": 0.10448,
    "families": [
     "core"
    ]
@@ -1199,7 +1199,7 @@
    "risk_pct": 0.25,
    "best": 42.36,
    "day": "2027-01-01",
-   "day_close": 42.37,
+   "day_close": 42.36,
    "families": [
     "core"
    ]

@@ -15058,6 +15058,19 @@
    ],
    "eval_24h_pct": null,
    "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798791038895,
+   "symbol": "FARTCOIN/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.06397,
+   "score": 0.4,
+   "reasons": [
+    "SELL crypto ketat: bukan breakdown 55 hari; berita belum negatif kuat (skor +0.0)"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
   }
  ]
 }

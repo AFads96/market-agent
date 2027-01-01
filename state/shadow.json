@@ -2586,7 +2586,7 @@
     false
    ],
    "sent_ms": 1798387431897,
-   "checked_ms": 1798789500000,
+   "checked_ms": 1798790400000,
    "msg_id": null,
    "entry_mode": "market",
    "filled": true,
@@ -5327,7 +5327,7 @@
    "partial_done": false,
    "best": 0.003694,
    "day": "2027-01-01",
-   "day_close": 0.003592,
+   "day_close": 0.003598,
    "families": [
     "core"
    ],
@@ -5409,7 +5409,7 @@
    "partial_done": false,
    "best": 2.82569,
    "day": "2027-01-01",
-   "day_close": 2.7999,
+   "day_close": 2.9015,
    "families": [
     "core"
    ],
@@ -5491,7 +5491,7 @@
    "partial_done": false,
    "best": 4.903,
    "day": "2027-01-01",
-   "day_close": 5.006,
+   "day_close": 5.009,
    "families": [
     "core"
    ],
@@ -5550,6 +5550,89 @@
     "kind": "perp"
    },
    "shadow_reason": "pembanding: strategi lama (TP 1/2/3R)"
+  },
+  {
+   "id": "8fa1d934",
+   "symbol": "FARTCOIN/USDT",
+   "market": "crypto",
+   "data_symbol": "FARTCOIN/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 0.06397,
+   "sl_initial": 0.0778107673307158,
+   "sl": 0.0778107673307158,
+   "sl_kind": "awal",
+   "tps": [
+    0.05012923266928419,
+    0.03628846533856839,
+    0.022447698007852582
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1798791038915,
+   "checked_ms": 1798791038915,
+   "msg_id": null,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": false,
+     "Rezim": true,
+     "Katalis": null,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 3,
+    "total": 6,
+    "bad": 1,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": -0.11,
+     "rs_btc": -6.66,
+     "btc_down": true
+    },
+    "engine": "strategy",
+    "missing_mandatory": [],
+    "regime": "bearish",
+    "score": 0.4,
+    "risk_pct": 0.25,
+    "rr_room": null,
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": 21.636340989082072,
+    "atr_pct": 9.36,
+    "rsi": 44.8,
+    "kind": "perp"
+   },
+   "exit": "trail",
+   "trail_atr": 4.0,
+   "atr": 0.006053589110238602,
+   "risk_pct": 0.25,
+   "partial_frac": 0.3333,
+   "partial_r": 1.0,
+   "partial_done": false,
+   "best": 0.06397,
+   "day": null,
+   "day_close": null,
+   "families": [
+    "core"
+   ],
+   "shadow_reason": "SELL crypto: tidak lolos syarat ketat"
   }
  ],
  "closed": [
