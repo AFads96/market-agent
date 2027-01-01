@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -192,7 +192,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -293,70 +293,6 @@
     "sl_pct": -7.515437114072143,
     "atr_pct": 5.01,
     "rsi": 70.7,
-    "kind": null
-   }
-  },
-  {
-   "id": "30a61a00",
-   "symbol": "AVGO",
-   "market": "us",
-   "data_symbol": "AVGO",
-   "exchange": null,
-   "direction": "bullish",
-   "conviction": "low",
-   "entry": 391.05,
-   "sl_initial": 364.46,
-   "sl": 364.46,
-   "sl_kind": "awal",
-   "tps": [
-    423.04,
-    444.23,
-    470.82
-   ],
-   "tp_rr": [
-    1.2030838661150798,
-    1.9999999999999978,
-    2.9999999999999956
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797628396291,
-   "checked_ms": 1798749900000,
-   "msg_id": 220,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "Aliran uang": true,
-     "Rezim": null,
-     "Katalis": true,
-     "Kekuatan relatif": true,
-     "Timing": null
-    },
-    "ok": 4,
-    "total": 6,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": 3.1,
-     "rs_btc": null,
-     "btc_down": null
-    },
-    "engine": "rules",
-    "missing_mandatory": [],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": -6.799641989515415,
-    "atr_pct": 4.83,
-    "rsi": 67.5,
     "kind": null
    }
   },
@@ -516,7 +452,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -714,7 +650,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -783,7 +719,7 @@
     false
    ],
    "sent_ms": 1798737073782,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 397,
    "entry_mode": "market",
    "filled": true,
@@ -829,7 +765,7 @@
    "risk_pct": 0.25,
    "best": 3585.4,
    "day": "2027-01-01",
-   "day_close": 3581.0,
+   "day_close": 3579.7,
    "families": [
     "core"
    ]
@@ -862,7 +798,7 @@
     false
    ],
    "sent_ms": 1798737076291,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 399,
    "entry_mode": "market",
    "filled": true,
@@ -908,7 +844,7 @@
    "risk_pct": 0.25,
    "best": 3.7416e-06,
    "day": "2027-01-01",
-   "day_close": 3.5795e-06,
+   "day_close": 3.5451e-06,
    "families": [
     "core"
    ]
@@ -941,7 +877,7 @@
     false
    ],
    "sent_ms": 1798737078996,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 401,
    "entry_mode": "market",
    "filled": true,
@@ -987,7 +923,7 @@
    "risk_pct": 0.25,
    "best": 0.10343,
    "day": "2027-01-01",
-   "day_close": 0.10499,
+   "day_close": 0.1033,
    "families": [
     "core"
    ]
@@ -1020,7 +956,7 @@
     false
    ],
    "sent_ms": 1798737081145,
-   "checked_ms": 1798837200000,
+   "checked_ms": 1798840800000,
    "msg_id": 403,
    "entry_mode": "market",
    "filled": true,
@@ -1066,7 +1002,7 @@
    "risk_pct": 0.25,
    "best": 42.36,
    "day": "2027-01-01",
-   "day_close": 42.26,
+   "day_close": 42.27,
    "families": [
     "core"
    ]
@@ -7724,10 +7660,77 @@
    "closed_reason": "time stop",
    "closed_price": 456.989990234375,
    "closed_ms": 1798816185034
+  },
+  {
+   "id": "30a61a00",
+   "symbol": "AVGO",
+   "market": "us",
+   "data_symbol": "AVGO",
+   "exchange": null,
+   "direction": "bullish",
+   "conviction": "low",
+   "entry": 391.05,
+   "sl_initial": 364.46,
+   "sl": 364.46,
+   "sl_kind": "awal",
+   "tps": [
+    423.04,
+    444.23,
+    470.82
+   ],
+   "tp_rr": [
+    1.2030838661150798,
+    1.9999999999999978,
+    2.9999999999999956
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797628396291,
+   "checked_ms": 1798749900000,
+   "msg_id": 220,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": true,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": 3.1,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "missing_mandatory": [],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": -6.799641989515415,
+    "atr_pct": 4.83,
+    "rsi": 67.5,
+    "kind": null
+   },
+   "closed_reason": "time stop",
+   "closed_price": 386.7099914550781,
+   "closed_ms": 1798841373438
   }
  ],
  "meta": {
   "last_report": "2026-12-28",
-  "last_nosignal_ms": 1798827041473
+  "last_nosignal_ms": 1798841443130
  }
 }
