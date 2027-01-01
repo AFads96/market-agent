@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -192,7 +192,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -228,139 +228,6 @@
     "atr_pct": 3.23,
     "rsi": 74.2,
     "kind": "spot"
-   }
-  },
-  {
-   "id": "d5f8c9c0",
-   "symbol": "COMP/USDT",
-   "market": "crypto",
-   "data_symbol": "COMP/USDT:USDT",
-   "exchange": "okx",
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 10.53,
-   "sl_initial": 11.8836,
-   "sl": 10.53,
-   "sl_kind": "break-even",
-   "tps": [
-    9.1764,
-    7.822799999999999,
-    6.469199999999999
-   ],
-   "tp_rr": [
-    1.0,
-    2.0,
-    3.0
-   ],
-   "hit": [
-    true,
-    false,
-    false
-   ],
-   "sent_ms": 1797563679841,
-   "checked_ms": 1798812000000,
-   "msg_id": 187,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "On-chain": null,
-     "Rezim": true,
-     "Katalis": true,
-     "Kekuatan relatif": true,
-     "Posisi": true,
-     "Timing": null
-    },
-    "ok": 4,
-    "total": 6,
-    "bad": 0,
-    "bonus": 1,
-    "filters": {
-     "tvl_net_7d": -2.37,
-     "ext_atr": -2.72,
-     "rs_btc": -12.18,
-     "btc_down": true
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "On-chain"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": true
-    },
-    "sl_pct": 12.854700854700862,
-    "atr_pct": 8.57,
-    "rsi": 25.2,
-    "kind": "perp"
-   }
-  },
-  {
-   "id": "90dbdb2d",
-   "symbol": "MSFT",
-   "market": "us",
-   "data_symbol": "MSFT",
-   "exchange": null,
-   "direction": "bearish",
-   "conviction": "low",
-   "entry": 439.2,
-   "sl_initial": 467.98,
-   "sl": 467.98,
-   "sl_kind": "awal",
-   "tps": [
-    410.42,
-    382.01,
-    352.86
-   ],
-   "tp_rr": [
-    0.999999999999998,
-    1.9871438498957588,
-    2.999999999999996
-   ],
-   "hit": [
-    false,
-    false,
-    false
-   ],
-   "sent_ms": 1797603215485,
-   "checked_ms": 1798749900000,
-   "msg_id": 196,
-   "entry_mode": "market",
-   "filled": true,
-   "plan_v": 2,
-   "journal": {
-    "pillars": {
-     "Tren": true,
-     "Aliran uang": null,
-     "Rezim": null,
-     "Katalis": true,
-     "Kekuatan relatif": true,
-     "Timing": true
-    },
-    "ok": 4,
-    "total": 6,
-    "bad": 0,
-    "bonus": 0,
-    "filters": {
-     "tvl_net_7d": null,
-     "ext_atr": -1.65,
-     "rs_btc": null,
-     "btc_down": null
-    },
-    "engine": "rules",
-    "missing_mandatory": [
-     "Aliran uang"
-    ],
-    "sub": {
-     "Smart money": null,
-     "Funding": null
-    },
-    "sl_pct": 6.5528233151183946,
-    "atr_pct": 3.54,
-    "rsi": 37.1,
-    "kind": null
    }
   },
   {
@@ -649,7 +516,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -847,7 +714,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -916,7 +783,7 @@
     false
    ],
    "sent_ms": 1798737073782,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 397,
    "entry_mode": "market",
    "filled": true,
@@ -962,7 +829,7 @@
    "risk_pct": 0.25,
    "best": 3585.4,
    "day": "2027-01-01",
-   "day_close": 3584.0,
+   "day_close": 3583.8,
    "families": [
     "core"
    ]
@@ -995,7 +862,7 @@
     false
    ],
    "sent_ms": 1798737076291,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 399,
    "entry_mode": "market",
    "filled": true,
@@ -1041,7 +908,7 @@
    "risk_pct": 0.25,
    "best": 3.7416e-06,
    "day": "2027-01-01",
-   "day_close": 3.7295e-06,
+   "day_close": 3.6654e-06,
    "families": [
     "core"
    ]
@@ -1074,7 +941,7 @@
     false
    ],
    "sent_ms": 1798737078996,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 401,
    "entry_mode": "market",
    "filled": true,
@@ -1120,7 +987,7 @@
    "risk_pct": 0.25,
    "best": 0.10343,
    "day": "2027-01-01",
-   "day_close": 0.10339,
+   "day_close": 0.10228,
    "families": [
     "core"
    ]
@@ -1153,7 +1020,7 @@
     false
    ],
    "sent_ms": 1798737081145,
-   "checked_ms": 1798812000000,
+   "checked_ms": 1798815600000,
    "msg_id": 403,
    "entry_mode": "market",
    "filled": true,
@@ -1199,7 +1066,7 @@
    "risk_pct": 0.25,
    "best": 42.36,
    "day": "2027-01-01",
-   "day_close": 42.35,
+   "day_close": 42.38,
    "families": [
     "core"
    ]
@@ -7718,6 +7585,145 @@
    "closed_reason": "kedaluwarsa",
    "closed_price": 32.265,
    "closed_ms": 1798737000875
+  },
+  {
+   "id": "d5f8c9c0",
+   "symbol": "COMP/USDT",
+   "market": "crypto",
+   "data_symbol": "COMP/USDT:USDT",
+   "exchange": "okx",
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 10.53,
+   "sl_initial": 11.8836,
+   "sl": 10.53,
+   "sl_kind": "break-even",
+   "tps": [
+    9.1764,
+    7.822799999999999,
+    6.469199999999999
+   ],
+   "tp_rr": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "hit": [
+    true,
+    false,
+    false
+   ],
+   "sent_ms": 1797563679841,
+   "checked_ms": 1798815600000,
+   "msg_id": 187,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "On-chain": null,
+     "Rezim": true,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Posisi": true,
+     "Timing": null
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 1,
+    "filters": {
+     "tvl_net_7d": -2.37,
+     "ext_atr": -2.72,
+     "rs_btc": -12.18,
+     "btc_down": true
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "On-chain"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": true
+    },
+    "sl_pct": 12.854700854700862,
+    "atr_pct": 8.57,
+    "rsi": 25.2,
+    "kind": "perp"
+   },
+   "closed_reason": "SL break-even",
+   "closed_price": 10.53,
+   "closed_ms": 1798815600000
+  },
+  {
+   "id": "90dbdb2d",
+   "symbol": "MSFT",
+   "market": "us",
+   "data_symbol": "MSFT",
+   "exchange": null,
+   "direction": "bearish",
+   "conviction": "low",
+   "entry": 439.2,
+   "sl_initial": 467.98,
+   "sl": 467.98,
+   "sl_kind": "awal",
+   "tps": [
+    410.42,
+    382.01,
+    352.86
+   ],
+   "tp_rr": [
+    0.999999999999998,
+    1.9871438498957588,
+    2.999999999999996
+   ],
+   "hit": [
+    false,
+    false,
+    false
+   ],
+   "sent_ms": 1797603215485,
+   "checked_ms": 1798749900000,
+   "msg_id": 196,
+   "entry_mode": "market",
+   "filled": true,
+   "plan_v": 2,
+   "journal": {
+    "pillars": {
+     "Tren": true,
+     "Aliran uang": null,
+     "Rezim": null,
+     "Katalis": true,
+     "Kekuatan relatif": true,
+     "Timing": true
+    },
+    "ok": 4,
+    "total": 6,
+    "bad": 0,
+    "bonus": 0,
+    "filters": {
+     "tvl_net_7d": null,
+     "ext_atr": -1.65,
+     "rs_btc": null,
+     "btc_down": null
+    },
+    "engine": "rules",
+    "missing_mandatory": [
+     "Aliran uang"
+    ],
+    "sub": {
+     "Smart money": null,
+     "Funding": null
+    },
+    "sl_pct": 6.5528233151183946,
+    "atr_pct": 3.54,
+    "rsi": 37.1,
+    "kind": null
+   },
+   "closed_reason": "time stop",
+   "closed_price": 456.989990234375,
+   "closed_ms": 1798816185034
   }
  ],
  "meta": {
