@@ -5300,7 +5300,7 @@
     "pilar belum cukup: Tren, On-chain, Rezim"
    ],
    "eval_24h_pct": 13.9,
-   "eval_7d_pct": null
+   "eval_7d_pct": -78.22
   },
   {
    "ts_ms": 1798164819659,
@@ -15066,6 +15066,32 @@
    "market": "crypto",
    "price": 0.06397,
    "score": 0.4,
+   "reasons": [
+    "SELL crypto ketat: bukan breakdown 55 hari; berita belum negatif kuat (skor +0.0)"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798848640787,
+   "symbol": "SSV/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 1.574,
+   "score": 0.9,
+   "reasons": [
+    "SELL crypto ketat: bukan breakdown 55 hari; berita belum negatif kuat (skor +0.0)"
+   ],
+   "eval_24h_pct": null,
+   "eval_7d_pct": null
+  },
+  {
+   "ts_ms": 1798848640787,
+   "symbol": "SKYAI/USDT",
+   "direction": "bearish",
+   "market": "crypto",
+   "price": 0.01836,
+   "score": 0.75,
    "reasons": [
     "SELL crypto ketat: bukan breakdown 55 hari; berita belum negatif kuat (skor +0.0)"
    ],

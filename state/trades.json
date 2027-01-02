@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -192,7 +192,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -388,7 +388,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -586,7 +586,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -655,7 +655,7 @@
     false
    ],
    "sent_ms": 1798737073782,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 397,
    "entry_mode": "market",
    "filled": true,
@@ -699,9 +699,9 @@
    "trail_atr": 3.0,
    "atr": 61.737849489011204,
    "risk_pct": 0.25,
-   "best": 3585.4,
-   "day": "2027-01-01",
-   "day_close": 3578.6,
+   "best": 3580.1,
+   "day": "2027-01-02",
+   "day_close": 3577.9,
    "families": [
     "core"
    ]
@@ -734,7 +734,7 @@
     false
    ],
    "sent_ms": 1798737076291,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 399,
    "entry_mode": "market",
    "filled": true,
@@ -779,8 +779,8 @@
    "atr": 2.393171551260065e-07,
    "risk_pct": 0.25,
    "best": 3.7416e-06,
-   "day": "2027-01-01",
-   "day_close": 3.4741e-06,
+   "day": "2027-01-02",
+   "day_close": 3.471e-06,
    "families": [
     "core"
    ]
@@ -795,8 +795,8 @@
    "conviction": "low",
    "entry": 0.11009,
    "sl_initial": 0.11838225439854562,
-   "sl": 0.11838225439854562,
-   "sl_kind": "awal",
+   "sl": 0.11009,
+   "sl_kind": "break-even",
    "tps": [
     0.10179774560145437,
     0.09350549120290874,
@@ -813,7 +813,7 @@
     false
    ],
    "sent_ms": 1798737078996,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 401,
    "entry_mode": "market",
    "filled": true,
@@ -857,12 +857,13 @@
    "trail_atr": 3.0,
    "atr": 0.00732075146618187,
    "risk_pct": 0.25,
-   "best": 0.10343,
-   "day": "2027-01-01",
-   "day_close": 0.09931,
+   "best": 0.09927,
+   "day": "2027-01-02",
+   "day_close": 0.09804,
    "families": [
     "core"
-   ]
+   ],
+   "sl_notified": 0.11009
   },
   {
    "id": "f8cacf57",
@@ -892,7 +893,7 @@
     false
    ],
    "sent_ms": 1798737081145,
-   "checked_ms": 1798844400000,
+   "checked_ms": 1798848000000,
    "msg_id": 403,
    "entry_mode": "market",
    "filled": true,
@@ -936,8 +937,8 @@
    "trail_atr": 3.0,
    "atr": 1.4174882191356497,
    "risk_pct": 0.25,
-   "best": 42.36,
-   "day": "2027-01-01",
+   "best": 42.26,
+   "day": "2027-01-02",
    "day_close": 42.24,
    "families": [
     "core"
