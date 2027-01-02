@@ -28,7 +28,7 @@
     false
    ],
    "sent_ms": 1796411510810,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 168,
    "entry_mode": "market",
    "filled": true,
@@ -192,7 +192,7 @@
     false
    ],
    "sent_ms": 1797524045638,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 178,
    "entry_mode": "market",
    "filled": true,
@@ -388,7 +388,7 @@
     false
    ],
    "sent_ms": 1797783209897,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 266,
    "entry_mode": "market",
    "filled": true,
@@ -586,7 +586,7 @@
     false
    ],
    "sent_ms": 1798492360650,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 369,
    "entry_mode": "market",
    "filled": true,
@@ -655,7 +655,7 @@
     false
    ],
    "sent_ms": 1798737073782,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 397,
    "entry_mode": "market",
    "filled": true,
@@ -701,7 +701,7 @@
    "risk_pct": 0.25,
    "best": 3577.9,
    "day": "2027-01-02",
-   "day_close": 3564.1,
+   "day_close": 3564.0,
    "families": [
     "core"
    ]
@@ -734,7 +734,7 @@
     false
    ],
    "sent_ms": 1798737076291,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 399,
    "entry_mode": "market",
    "filled": true,
@@ -780,7 +780,7 @@
    "risk_pct": 0.25,
    "best": 3.7416e-06,
    "day": "2027-01-02",
-   "day_close": 3.423e-06,
+   "day_close": 3.4216e-06,
    "families": [
     "core"
    ]
@@ -813,7 +813,7 @@
     false
    ],
    "sent_ms": 1798737078996,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 401,
    "entry_mode": "market",
    "filled": true,
@@ -859,7 +859,7 @@
    "risk_pct": 0.25,
    "best": 0.09804,
    "day": "2027-01-02",
-   "day_close": 0.09305,
+   "day_close": 0.09327,
    "families": [
     "core"
    ],
@@ -893,7 +893,7 @@
     false
    ],
    "sent_ms": 1798737081145,
-   "checked_ms": 1798869600000,
+   "checked_ms": 1798873200000,
    "msg_id": 403,
    "entry_mode": "market",
    "filled": true,
@@ -939,7 +939,7 @@
    "risk_pct": 0.25,
    "best": 42.24,
    "day": "2027-01-02",
-   "day_close": 41.97,
+   "day_close": 41.95,
    "families": [
     "core"
    ]
